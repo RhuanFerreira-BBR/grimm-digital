@@ -122,14 +122,27 @@ Headings (`##` and `###`) automatically generate the Table of Contents and ancho
 
 ## Deploy Flow & Required GitHub Secrets
 
-Three GitHub Actions workflows live under `.github/workflows/`:
+### Primary Production Deploy (Hostinger Git Integration)
 
-1. **`ci.yml`** — Runs `pnpm typecheck`, `pnpm lint`, and `pnpm build` on every pull request targeting `main`.
+Production deploys automatically on every push to `main` via **Hostinger's native Git integration**:
+
+- **Preset:** `Next.js`
+- **Node.js version:** `22.x`
+- **Package manager:** `pnpm`
+- **Build command:** `pnpm run build`
+- **Output directory:** `.next` (Hostinger Node.js Web App preset)
+- **Environment variables:** optional — `NEXT_PUBLIC_SITE_URL` (`https://grimmdev.com`) and `NEXT_PUBLIC_FORMSPREE_ENDPOINT` (`https://formspree.io/f/xbgyapql`) already have production defaults in `src/lib/site.ts`. Do **not** set `NEXT_PUBLIC_BASE_PATH` on the root domain.
+
+### GitHub Actions Workflows
+
+Three workflows live under `.github/workflows/`:
+
+1. **`ci.yml`** — Runs `pnpm typecheck`, `pnpm lint`, and `pnpm build` on every push to `main` and every pull request targeting `main`.
 2. **`preview.yml`** — On push to any branch other than `main`, builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>`, writes `out/.nojekyll`, and deploys to **GitHub Pages** for review.
    - Repository requirement: Enable **Settings → Pages → Source: GitHub Actions**.
-3. **`deploy.yml`** — On push to `main` (or manual dispatch), validates, builds the root static export (`out/`), and syncs to **Hostinger** via `wlixcc/SFTP-Deploy-Action@v1.2.6` with `delete_remote_files: true` to purge stale files.
+3. **`deploy.yml`** — **Manual SFTP fallback** (`workflow_dispatch` only). Builds the static export (`out/`) and syncs to Hostinger shared hosting via `wlixcc/SFTP-Deploy-Action@v1.2.6` with `delete_remote_files: true` if you ever switch away from Hostinger's native Git integration.
 
-### Required GitHub Secrets (for `deploy.yml`)
+### Required GitHub Secrets (only if using manual SFTP `deploy.yml`)
 
 Configure these under **Settings → Secrets and variables → Actions → Secrets**:
 

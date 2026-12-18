@@ -1,13 +1,10 @@
-name: Deploy to Hostinger (SFTP)
+name: Deploy to Hostinger (Manual SFTP Fallback)
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 concurrency:
-  group: production-deploy
+  group: production-sftp-deploy
   cancel-in-progress: false
 
 jobs:
