@@ -1,0 +1,86 @@
+---
+title: 'Arquitetura de Commerce Headless com Shopify sem Complexidade Artificial'
+description: 'Quando faz sentido desacoplar a storefront, como desenhar cache seletivo sobre a Storefront GraphQL API e manter o checkout previsível sob carga.'
+date: '2026-04-10'
+locale: 'pt-br'
+tags: ['Headless', 'Shopify', 'Arquitetura']
+cover: '/images/plates/plate-commerce-scale.webp'
+coverAlt: 'Gravura de balança de mercador e engrenagens de precisão representando comércio headless'
+coverCaption: 'FIG. 04 — ENGENHARIA DE COMMERCE HEADLESS'
+draftNotice: 'Este é um rascunho de exemplo incluído na entrega inicial do site da Grimm. Substitua ou edite este arquivo em content/blog/pt-br/ antes da publicação definitiva.'
+---
+
+Desacoplar uma loja virtual raramente deve ser a primeira escolha por moda. Temas bem construídos em Shopify resolvem grande parte das operações de varejo com menos peças móveis. O ponto de virada aparece quando o negócio exige navegação editorial própria, catálogos com variantes multidimensionais, busca facetada instantânea ou integração profunda com sistemas legados de estoque e preço.
+
+Neste rascunho técnico, resumimos os princípios que adotamos ao projetar storefronts headless em React e TypeScript sobre a Shopify Storefront API.
+
+## Separando Leitura Editorial de Estado Transacional
+
+O erro mais comum em projetos headless é tratar toda a página de produto como um bloco dinâmico que depende de chamadas em tempo real ao servidor. Na prática, uma página de produto mistura dois ritmos completamente diferentes:
+
+- **Conteúdo estável:** título, narrativa editorial, fotografias em alta resolução, tabela técnica e categorias mudam poucas vezes por semana.
+- **Estado volátil:** disponibilidade por SKU, preço promocional regional e itens no carrinho mudam a cada minuto.
+
+Separar essas duas camadas permite servir a estrutura principal com cache agressivo na borda e hidratar apenas o bloco de disponibilidade e compra.
+
+## Consultas Enxutas na Storefront GraphQL API
+
+A flexibilidade do GraphQL cobra caro quando queries crescem sem disciplina e trazem dezenas de campos não utilizados. Definimos fragmentos tipados por componente e validamos a resposta antes de entregá-la à interface.
+
+```ts
+export interface ProductCardNode {
+  id: string;
+  handle: string;
+  title: string;
+  availableForSale: boolean;
+  priceRange: {
+    minVariantPrice: {
+      amount: string;
+      currencyCode: string;
+    };
+  };
+}
+
+export const COLLECTION_PRODUCTS_QUERY = /* GraphQL */ `
+  query CollectionProducts($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      title
+      products(first: $first) {
+        nodes {
+          id
+          handle
+          title
+          availableForSale
+          priceRange {
+            minVariantPrice {
+              amount
+              currencyCode
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+```
+
+### Invalidação Orientada a Webhooks
+
+Em vez de derrubar todo o cache da loja quando um preço muda, conectamos webhooks de produto e coleção para revalidar apenas as chaves afetadas. Assim a navegação permanece instantânea mesmo em campanhas de alto tráfego.
+
+## Busca Facetada e Variantes Complexas
+
+Quando um catálogo ultrapassa milhares de combinações de cor, material, dimensão e compatibilidade, depender apenas de filtros nativos de coleção limita a experiência. Uma camada dedicada de indexação mantém os filtros responsivos em milissegundos, preservando URLs compartilháveis e indexáveis por buscadores.
+
+### Mantendo o Checkout no Fluxo Nativo
+
+Salvo exigências regulatórias muito específicas, delegamos o checkout final à infraestrutura nativa do Shopify. Isso elimina o custo de manter fluxos de pagamento, antifraude e conformidade PCI na camada customizada, concentrando o investimento de engenharia onde a marca realmente se diferencia: descoberta, velocidade e narrativa de produto.
+
+## Checklist de Produção
+
+Antes de virar o tráfego para uma storefront desacoplada, validamos quatro frentes:
+
+1. **Resiliência de carrinho:** persistência limpa do `cartId` e recuperação graciosa quando um carrinho expira.
+2. **Semântica e acessibilidade:** seletores de variante operáveis por teclado e anúncios claros de disponibilidade para leitores de tela.
+3. **Orçamento de JavaScript:** manter o bundle inicial enxuto para que dispositivos móveis médios carreguem a página de produto sem travamentos.
+4. **Observabilidade:** logs estruturados nas integrações de ERP e alertas claros para falhas silenciosas de sincronização de catálogo.

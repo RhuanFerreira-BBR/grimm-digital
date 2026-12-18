@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grimm — Contos sombrios, código luminoso</title>
+  <meta name="description" content="Grimm é um estúdio independente de engenharia de software em Porto Alegre, Brasil. Desenvolvemos plataformas web, e-commerce headless, Shopify, Adobe Experience Manager (AEM) e aplicações React/TypeScript.">
+  <meta property="og:title" content="Grimm — Contos sombrios, código luminoso">
+  <meta property="og:description" content="Estúdio independente de software em Porto Alegre. Web, e-commerce headless, AEM, Shopify, React/TypeScript e performance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grimmdev.com">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#0A0A0B',
+        'surface': '#0A0A0B',
+        'on-surface': '#EDE6DA',
+        'surface-soft': '#121214',
+        'on-surface-soft': '#EDE6DA',
+        'surface-raised': '#17181A',
+        'on-surface-raised': '#EDE6DA',
+        'bone': '#EDE6DA',
+        'bone-muted': '#A8A298',
+        'bone-subtle': '#807D76',
+        'hairline': '#2A2927',
+        'candle': '#D9A441',
+        'on-candle': '#0A0A0B',
+        'wax': '#8A1F2D',
+        'on-wax': '#EDE6DA',
+        'moss': '#5A6650',
+        'on-moss': '#EDE6DA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '96px',
+        'section-lg': '144px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'display-xl-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-md-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '16px', letterSpacing: '0.14em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '600ms',
+        'candle-pulse': '1000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'candle-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'candle-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes candleFlicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .candle-cursor {
+      animation: candleFlicker 1s steps(2, start) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .candle-cursor { animation: none; }
+    }
+    .drop-cap::first-letter {
+      font-family: "Fraunces", serif;
+      float: left;
+      font-size: 3.75rem;
+      line-height: 0.85;
+      padding-right: 0.75rem;
+      padding-top: 0.25rem;
+      color: #D9A441;
+      font-weight: 500;
+    }
+    .ink-vignette {
+      background: radial-gradient(ellipse at 50% 35%, transparent 48%, rgba(10, 10, 11, 0.72) 100%);
+    }
+    .candle-halo {
+      background: radial-gradient(circle at 50% 45%, rgba(217, 164, 65, 0.12), transparent 68%);
+    }
+    .wax-seal-shadow {
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-candle selection:text-on-candle relative">
+
+  <!-- Subtle Paper Grain & Soft Ink Vignette -->
+  <svg class="pointer-events-none fixed inset-0 w-full h-full z-10 opacity-[0.035]" aria-hidden="true">
+    <filter id="grimm-paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grimm-paper-grain)"></rect>
+  </svg>
+  <div class="pointer-events-none fixed inset-0 z-10 ink-vignette" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Editorial Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-hairline">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#topo" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <!-- Minimalist Grimm Seal Mark -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+            <circle cx="14" cy="14" r="13" stroke="#EDE6DA" stroke-opacity="0.3" stroke-width="1"></circle>
+            <circle cx="14" cy="14" r="10" stroke="#D9A441" stroke-opacity="0.6" stroke-width="1"></circle>
+            <path d="M14 7.5C14 7.5 16.5 10.6 16.5 12.6C16.5 14 15.4 15 14 15C12.6 15 11.5 14 11.5 12.6C11.5 10.6 14 7.5 14 7.5Z" fill="#D9A441"></path>
+            <rect x="13" y="16" width="2" height="5" rx="0.5" fill="#EDE6DA"></rect>
+          </svg>
+          <span class="font-display text-headline-sm tracking-widest uppercase text-bone">GRIMM<span class="text-candle">.</span></span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#capitulos" class="font-label text-label-lg text-bone-muted hover:text-candle transition-colors duration-state-change py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">Capítulos</a>
+          <a href="#oficio" class="font-label text-label-lg text-bone-muted hover:text-candle transition-colors duration-state-change py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">Ofício</a>
+          <a href="#processo" class="font-label text-label-lg text-bone-muted hover:text-candle transition-colors duration-state-change py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">Processo</a>
+          <a href="#trabalhos" class="font-label text-label-lg text-bone-muted hover:text-candle transition-colors duration-state-change py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">Trabalhos</a>
+          <a href="#contato" class="font-label text-label-lg text-bone-muted hover:text-candle transition-colors duration-state-change py-gutter-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">Contato</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#contato" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-transparent text-bone border border-hairline font-label text-label-lg rounded-sm transition-colors duration-state-change ease-state-change hover:border-candle hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+            <span data-design-text-token="label-lg">Falar com a Grimm</span>
+          </a>
+
+          <!-- Mobile Hamburger Button (44px target) -->
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-soft text-bone border border-hairline rounded-sm transition-colors duration-state-change ease-state-change hover:border-candle hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-screen Mobile Menu (Book Table of Contents) -->
+    <div id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Sumário de navegação" class="fixed inset-0 z-50 bg-surface flex flex-col justify-between p-gutter-lg">
+      <div class="flex items-center justify-between h-16 border-b border-hairline pb-gutter-md">
+        <span class="font-mono text-mono-sm uppercase text-candle">SUMÁRIO // GRIMM</span>
+        <button id="mobile-menu-close" type="button" aria-label="Fechar menu" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-surface-soft text-bone border border-hairline rounded-sm transition-colors duration-state-change hover:border-candle hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav aria-label="Navegação mobile" class="flex flex-col gap-gutter-sm my-auto">
+        <a href="#capitulos" class="mobile-nav-link min-h-[44px] py-gutter-sm border-b border-hairline flex items-center justify-between font-display text-headline-md-mobile text-bone hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <span>I. Capítulos</span>
+          <span class="material-symbols-outlined text-[20px] text-candle" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#oficio" class="mobile-nav-link min-h-[44px] py-gutter-sm border-b border-hairline flex items-center justify-between font-display text-headline-md-mobile text-bone hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <span>II. Ofício</span>
+          <span class="material-symbols-outlined text-[20px] text-candle" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#processo" class="mobile-nav-link min-h-[44px] py-gutter-sm border-b border-hairline flex items-center justify-between font-display text-headline-md-mobile text-bone hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <span>III. Processo</span>
+          <span class="material-symbols-outlined text-[20px] text-candle" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#trabalhos" class="mobile-nav-link min-h-[44px] py-gutter-sm border-b border-hairline flex items-center justify-between font-display text-headline-md-mobile text-bone hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <span>IV. Trabalhos</span>
+          <span class="material-symbols-outlined text-[20px] text-candle" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#contato" class="mobile-nav-link min-h-[44px] py-gutter-sm border-b border-hairline flex items-center justify-between font-display text-headline-md-mobile text-bone hover:text-candle focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+          <span>Epílogo. Contato</span>
+          <span class="material-symbols-outlined text-[20px] text-candle" aria-hidden="true">arrow_forward</span>
+        </a>
+      </nav>
+
+      <div class="pt-gutter-md border-t border-hairline font-mono text-mono-xs uppercase text-bone-muted">
+        contato@grimmdev.com · Porto Alegre, BR
+      </div>
+    </div>
+
+    <main id="topo" class="flex-1">
+
+      <!-- HERO: Conto sombrio editorial + terminal -->
+      <section class="py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-center">
+
+          <!-- Left Column: Editorial Headline + CTA + Terminal -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-candle">PRÓLOGO // GRIMMDEV.COM</span>
+              <span class="h-px flex-1 max-w-[64px] bg-hairline" aria-hidden="true"></span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-bone text-balance">Contos sombrios, código <em class="italic text-candle">luminoso</em>.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-bone-muted max-w-prose text-pretty">Construímos produtos digitais, e-commerce headless e plataformas web sob medida. Atmosfera de livro antigo, precisão de engenharia em produção.</p>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#contato" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md bg-candle text-on-candle font-label text-label-lg rounded-sm transition-colors duration-state-change ease-state-change hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+                <span data-design-text-token="label-lg">Começar um projeto</span>
+              </a>
+
+              <a href="#capitulos" class="group inline-flex items-center gap-gutter-sm min-h-[44px] font-label text-label-lg text-bone hover:text-candle transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">
+                <span class="border-b border-hairline group-hover:border-candle pb-0.5">Ver os capítulos</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Decorative Terminal Signature -->
+            <div class="mt-gutter-md bg-surface-soft border border-hairline rounded-sm overflow-hidden max-w-xl">
+              <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-hairline bg-surface-raised">
+                <div class="flex items-center gap-gutter-xs" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-hairline"></span>
+                </div>
+                <span class="font-mono text-mono-xs uppercase text-bone-muted">~/grimm — zsh</span>
+              </div>
+              <div class="p-gutter-md font-mono text-mono-sm flex flex-col gap-gutter-xs">
+                <p class="text-bone"><span class="text-candle">$</span> grimm build --producao</p>
+                <p class="text-bone-muted"><span class="text-candle">✓</span> aem · shopify · react-ts compilados</p>
+                <p class="text-bone flex items-center gap-gutter-xs">
+                  <span class="text-candle">$</span>
+                  <span>aguardando próximo capítulo</span>
+                  <span class="inline-block w-2 h-4 bg-candle candle-cursor" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Framed Antique Book Plate with faint Candle Halo -->
+          <div class="lg:col-span-5 relative">
+            <div class="pointer-events-none absolute -inset-6 candle-halo" aria-hidden="true"></div>
+            <figure class="relative bg-surface-soft border border-hairline rounded-md p-gutter-sm">
+              <div class="border border-hairline rounded-sm overflow-hidden bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDESQl4Rw4yw2uXZlOd68EjI6k-V86QW4HbiwjWyK83Zbe3HbZ9K5LIedoKHMWi0Af-fOreI4R3qcwCuzgWJJG6L4C7GS_e8PmBBbpjiFr28_vEsgJMzu8Mck1sPVUSVz5xTxrD8zLvVIKWsQsySeleenkLmTKzX3UWkdeBKLcbgF-j_SOwIj3slhN8wb6CBYIi-d4gcS0GDg8f1TSgKmpc9R-VWzEV6vN3CIiviEzuJUbr6Kx_yG6TRZVkGw" alt="Gravura em madeira de um caminho por floresta sombria levando a uma torre de pedra com uma janela iluminada por luz âmbar" class="w-full aspect-[3/4] object-cover block">
+              </div>
+              <figcaption class="pt-gutter-md pb-gutter-xs px-gutter-xs flex items-center justify-between gap-gutter-md">
+                <span class="font-mono text-mono-xs uppercase text-bone-muted">FIG. 01 — A TORRE NA FLORESTA</span>
+                <span class="font-mono text-mono-xs uppercase bg-moss text-on-moss px-gutter-sm py-0.5 rounded-sm">PRANCHA I</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CAPÍTULO I: SERVIÇOS (Sumário de Livro / Table of Contents) -->
+      <section id="capitulos" class="border-t border-hairline py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-candle">CAPÍTULO I — SERVIÇOS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bone text-balance">
+                O que <em class="italic text-candle">construímos</em> na escuridão.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-bone-muted max-w-md text-pretty">
+              Especialidades técnicas organizadas como o índice de uma edição definitiva.
+            </p>
+          </div>
+
+          <!-- Book Table of Contents List (Clickable links to Contato) -->
+          <div class="border-t border-hairline">
+            <!-- Row I -->
+            <a href="#contato" class="group py-gutter-lg border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-soft px-gutter-md -mx-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+              <div class="md:col-span-1">
+                <span class="font-mono text-mono-sm text-candle">I.</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-headline text-headline-sm text-bone group-hover:text-candle transition-colors duration-state-change">Desenvolvimento Web &amp; Produtos</h3>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md text-bone-muted">Aplicações React e TypeScript de alta legibilidade, arquitetura modular e código sustentável.</p>
+              </div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-gutter-sm">
+                <span class="font-mono text-mono-xs uppercase text-bone-subtle">REACT · TS</span>
+                <span class="material-symbols-outlined text-[18px] text-bone-subtle group-hover:text-candle group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Row II -->
+            <a href="#contato" class="group py-gutter-lg border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-soft px-gutter-md -mx-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+              <div class="md:col-span-1">
+                <span class="font-mono text-mono-sm text-candle">II.</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-headline text-headline-sm text-bone group-hover:text-candle transition-colors duration-state-change">E-commerce &amp; Headless</h3>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md text-bone-muted">Lojas Shopify e storefronts desacopladas com foco em velocidade, catálogo complexo e conversão.</p>
+              </div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-gutter-sm">
+                <span class="font-mono text-mono-xs uppercase text-bone-subtle">SHOPIFY</span>
+                <span class="material-symbols-outlined text-[18px] text-bone-subtle group-hover:text-candle group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Row III -->
+            <a href="#contato" class="group py-gutter-lg border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-soft px-gutter-md -mx-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+              <div class="md:col-span-1">
+                <span class="font-mono text-mono-sm text-candle">III.</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-headline text-headline-sm text-bone group-hover:text-candle transition-colors duration-state-change">Adobe Experience Manager</h3>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md text-bone-muted">Componentes reutilizáveis, Edge Delivery Services e governança editorial para grandes portais.</p>
+              </div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-gutter-sm">
+                <span class="font-mono text-mono-xs uppercase text-bone-subtle">AEM CLOUD</span>
+                <span class="material-symbols-outlined text-[18px] text-bone-subtle group-hover:text-candle group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <!-- Row IV -->
+            <a href="#contato" class="group py-gutter-lg border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center transition-colors duration-state-change hover:bg-surface-soft px-gutter-md -mx-gutter-md rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+              <div class="md:col-span-1">
+                <span class="font-mono text-mono-sm text-candle">IV.</span>
+              </div>
+              <div class="md:col-span-4">
+                <h3 class="font-headline text-headline-sm text-bone group-hover:text-candle transition-colors duration-state-change">Performance &amp; Acessibilidade</h3>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md text-bone-muted">Auditoria técnica, Core Web Vitals e conformidade WCAG AA sem sacrificar a identidade visual.</p>
+              </div>
+              <div class="md:col-span-2 flex items-center md:justify-end gap-gutter-sm">
+                <span class="font-mono text-mono-xs uppercase text-bone-subtle">WCAG · SPEED</span>
+                <span class="material-symbols-outlined text-[18px] text-bone-subtle group-hover:text-candle group-hover:translate-x-1 transition-all duration-state-change" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO II: OFÍCIO, SOBRE A GRIMM & STACK -->
+      <section id="oficio" class="border-t border-hairline py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+
+          <!-- Left Column: Plate II + Sobre a Grimm -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+            <figure class="bg-surface-soft border border-hairline rounded-md p-gutter-sm">
+              <div class="border border-hairline rounded-sm overflow-hidden bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ25kr07A46aREqCNsDrmxMPyekuKN89fGFwea5I-E0B-0vq765Qv9DB1u1DTUI5cyQmKNJOeNjn5yAZWSlIew6LGvHRIWds5Zo8wWwSSZLaCQVNkCkIs0BEMRhcDBn8l9hwtRyeGEo3oniRpxabSUkdabQkS2PUaHyPKbQGzRbnAc1QhmIUKE3ptFFPblDHNZsDHLO_Dkh3hKTLLqpAgkqjd8Zl9DAPNELvoc6xF_HK5qcpAOG3WnLiQE" alt="Gravura de uma chave de ferro antiga e uma vela acesa sobre um manuscrito aberto" class="w-full aspect-[4/3] object-cover block">
+              </div>
+              <figcaption class="pt-gutter-md pb-gutter-xs px-gutter-xs flex items-center justify-between gap-gutter-md">
+                <span class="font-mono text-mono-xs uppercase text-bone-muted">FIG. 02 — A CHAVE E A VELA</span>
+                <span class="font-mono text-mono-xs uppercase bg-moss text-on-moss px-gutter-sm py-0.5 rounded-sm shrink-0 whitespace-nowrap">PRANCHA II</span>
+              </figcaption>
+            </figure>
+
+            <!-- Sobre a Grimm -->
+            <aside class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-2 h-2 rounded-full bg-moss" aria-hidden="true"></span>
+                <span class="font-mono text-mono-xs uppercase text-candle">SOBRE A GRIMM · PORTO ALEGRE, BR</span>
+              </div>
+              <p class="font-body text-body-md text-bone-muted text-pretty">
+                Somos um estúdio independente de software sediado em Porto Alegre, Brasil. Unimos engenharia e direção editorial para construir produtos web, e-commerce headless, plataformas AEM, lojas Shopify e aplicações em React e TypeScript com foco em performance.
+              </p>
+            </aside>
+          </div>
+
+          <!-- Right Column: Drop Cap Editorial + 4 Stack Cards -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-candle">CAPÍTULO II — OFÍCIO &amp; STACK</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bone text-balance">
+                Não tenha medo do escuro. Tenha medo de site <em class="italic text-candle">lento</em>.
+              </h2>
+              <p class="drop-cap font-body text-body-lg text-bone-muted max-w-prose text-pretty">
+                Nosso ofício nasce do contraste entre o cuidado editorial de uma página composta à mão e a disciplina de sistemas modernos. Cada interface é enxuta, legível e construída com ferramentas que dominamos em profundidade.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-candle">01 // FRONTEND</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-bone">React &amp; TypeScript</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-bone-muted">Interfaces tipadas, design systems vivos e componentes previsíveis.</p>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-candle">02 // COMMERCE</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-bone">Shopify &amp; AEM</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-bone-muted">Arquiteturas enterprise e lojas headless preparadas para escala.</p>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-candle">03 // BACKEND</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-bone">Node.js &amp; APIs</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-bone-muted">Integrações desacopladas, microsserviços e camadas de borda confiáveis.</p>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-candle">04 // QUALIDADE</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-bone">Performance &amp; Acessibilidade</h3>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-bone-muted">Core Web Vitals rigorosos, semântica limpa e contraste WCAG AA.</p>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CAPÍTULO III: PROCESSO EM QUATRO ATOS -->
+      <section id="processo" class="border-t border-hairline py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm">
+          <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-candle">CAPÍTULO III — MÉTODO</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bone text-balance">
+              Quatro atos até a <em class="italic text-candle">produção</em>.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="font-mono text-mono-sm uppercase text-candle">ATO I</span>
+              <h3 class="font-headline text-headline-sm text-bone">Escuta &amp; Corte</h3>
+              <p class="font-body text-body-md text-bone-muted">Entendemos o problema real, cortamos excessos e definimos o escopo exato.</p>
+            </article>
+
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="font-mono text-mono-sm uppercase text-candle">ATO II</span>
+              <h3 class="font-headline text-headline-sm text-bone">Arquitetura</h3>
+              <p class="font-body text-body-md text-bone-muted">Desenhamos tokens, fluxos e estrutura técnica antes da primeira linha de código.</p>
+            </article>
+
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="font-mono text-mono-sm uppercase text-candle">ATO III</span>
+              <h3 class="font-headline text-headline-sm text-bone">Forja &amp; Código</h3>
+              <p class="font-body text-body-md text-bone-muted">Implementação contínua com revisão de acessibilidade, contraste e performance.</p>
+            </article>
+
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-md h-full">
+              <span class="font-mono text-mono-sm uppercase text-candle">ATO IV</span>
+              <h3 class="font-headline text-headline-sm text-bone">Entrega</h3>
+              <p class="font-body text-body-md text-bone-muted">Deploy limpo, documentação clara e autonomia total para o seu time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPÍTULO IV: TRABALHOS -->
+      <section id="trabalhos" class="border-t border-hairline py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-candle">CAPÍTULO IV — TRABALHOS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bone text-balance">
+                Obras entregues em <em class="italic text-candle">produção</em>.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-bone-muted max-w-md text-pretty">
+              Recortes de arquitetura e engenharia sem vitrine de vaidade.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Work Card I -->
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-sm flex flex-col gap-gutter-md h-full">
+              <div class="border border-hairline rounded-sm overflow-hidden bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDc6NGt8XRJlsIv7DBzDU-8mCzAoE96cf4JNwYtgNphL3xUWdg3DU4GafDcLuk-3UCgFVGnGnSclYIVKIqZXB3swF_09GauyRIRft6-4cpnxYUZsZT1Nm1XLqrM_I0Tm9ZJeXdzCQrNNjEay0CUOD3r85dqZgMNrbQHTt4nIkPzeoCbdmtlF4vIYNStkVwCh9d_3UWWtV9thW7xndo905LWJqZMKwRpIEOD_P4dK-E3EsRJrQ0nf7LXNHQK" alt="Gravura de esfera armilar e arcos góticos representando arquitetura web global" class="w-full aspect-[4/3] object-cover block">
+              </div>
+              <div class="px-gutter-sm pb-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-xs uppercase text-candle">AEM · EDGE DELIVERY</span>
+                  <span class="font-mono text-mono-xs uppercase bg-moss text-on-moss px-gutter-sm py-0.5 rounded-sm shrink-0 whitespace-nowrap">FIG. 03</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-bone">Plataforma Global AEM</h3>
+                <p class="font-body text-body-md text-bone-muted">Arquitetura multi-região, biblioteca de componentes editoriais e publicação contínua em escala internacional.</p>
+              </div>
+            </article>
+
+            <!-- Work Card II -->
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-sm flex flex-col gap-gutter-md h-full">
+              <div class="border border-hairline rounded-sm overflow-hidden bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAA0BheK3Ft8b4_xySZT5SZbDBXUDWyTucmeXZ1-Pn2dYmDNcfT5VOfy5yM_uTUNPqtx9hz2z8-jcNh-abeGM58PIFmPrIaZPQDnjLdSEblyLDKR4IzbMEwP_r9iAmx3B_qftgZGL6V9vdtDtlz5hSXWx39Fr9prVV8L4bYI_UQjyWF85_XZomYBhqQaYk-Plkayj6uzFgNeSldkhweWAQXIz1TIEM7NJyxdZaPPGYVDIqrCeBDDmy7brsclMrljTaY" alt="Gravura de balança de mercador e engrenagens de precisão representando comércio headless" class="w-full aspect-[4/3] object-cover block">
+              </div>
+              <div class="px-gutter-sm pb-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-xs uppercase text-candle">SHOPIFY · HEADLESS</span>
+                  <span class="font-mono text-mono-xs uppercase bg-moss text-on-moss px-gutter-sm py-0.5 rounded-sm shrink-0 whitespace-nowrap">FIG. 04</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-bone">Storefront Commerce Headless</h3>
+                <p class="font-body text-body-md text-bone-muted">Loja desacoplada com catálogo complexo, busca instantânea em React e checkout de alta disponibilidade.</p>
+              </div>
+            </article>
+
+            <!-- Work Card III -->
+            <article class="bg-surface-soft border border-hairline rounded-md p-gutter-sm flex flex-col gap-gutter-md h-full">
+              <div class="border border-hairline rounded-sm overflow-hidden bg-surface">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAWqQm1KN6m4Yc-lCg-Et3KaBcKRRhb22sNh9EnoZQkPubhk52LfJUBvIzpxci-d9z3oWDf3ekB3aJumOXuAktVMDxqhzwdJvjbGUc9MKlM8TiBOCwTP8Mnxa4AAmGshrkQ3KmsQAPoAkZoRtw_J1e66KZ503UjcttyFtQxYCpH1vmoyxF9dXQOW-OOHLjg6dRGJvAOpJdnQ5fC7AvQjRlXVeYld-6IlUHZslyQf9pEN5nnyeNxCk" alt="Gravura de tipos móveis de impressão e rosa dos ventos representando distribuição global de fontes" class="w-full aspect-[4/3] object-cover block">
+              </div>
+              <div class="px-gutter-sm pb-gutter-md flex flex-col gap-gutter-sm flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-xs uppercase text-candle">EDGE · PERFORMANCE</span>
+                  <span class="font-mono text-mono-xs uppercase bg-moss text-on-moss px-gutter-sm py-0.5 rounded-sm shrink-0 whitespace-nowrap">FIG. 05</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-bone">CDN Estática de Fontes</h3>
+                <p class="font-body text-body-md text-bone-muted">Distribuição global de ativos tipográficos com cache imutável, compressão WOFF2 e latência mínima.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EPÍLOGO: CONTATO COM SELO DE CERA ORGÂNICO -->
+      <section id="contato" class="border-t border-hairline py-section-sm md:py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-section-sm items-start">
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <!-- Stamped Organic Wax Seal -->
+            <div class="inline-flex items-center gap-gutter-lg">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true" class="shrink-0 wax-seal-shadow">
+                <!-- Organic irregular wax edge -->
+                <path d="M40 5C46.8 4.4 53.5 7.7 59.2 11.4C65.1 15.1 72 19.5 74.1 26.4C76.4 33.5 73.9 41.4 72.4 48.6C70.9 55.9 69.9 64.1 63.9 69C57.9 73.9 49.3 74.3 41.5 74.8C33.8 75.3 25.1 76 18.6 71.5C12.1 67 9.3 58.8 7.1 51.1C5 43.5 4 35.3 6.8 27.9C9.5 20.5 16 15.3 22.3 10.9C28 6.9 33.5 5.5 40 5Z" fill="#8A1F2D"></path>
+                <!-- Recessed inner stamp shadow -->
+                <circle cx="40" cy="40" r="25" fill="#731723" stroke="#5A101A" stroke-width="2"></circle>
+                <!-- Subtle upper-left specular relief -->
+                <path d="M22 25A22 22 0 0 1 56 24" stroke="#B6394A" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"></path>
+                <!-- Candle flame above embossed G -->
+                <path d="M40 18C40 18 43.2 21.8 43.2 24.4C43.2 26.2 41.8 27.5 40 27.5C38.2 27.5 36.8 26.2 36.8 24.4C36.8 21.8 40 18 40 18Z" fill="#D9A441"></path>
+                <!-- Embossed G -->
+                <text x="40" y="54" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="600" fill="#4E0D16" transform="translate(0,1)">G</text>
+                <text x="40" y="54" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="25" font-weight="600" fill="#EDE6DA">G</text>
+              </svg>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm uppercase text-candle">EPÍLOGO — CONTATO</span>
+                <span class="font-mono text-mono-xs uppercase text-bone-subtle">SELO DE AUTORIA</span>
+              </div>
+            </div>
+
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-bone text-balance">
+              Pronto para escrever o próximo <em class="italic text-candle">capítulo</em>?
+            </h2>
+
+            <p class="font-body text-body-lg text-bone-muted max-w-prose text-pretty">
+              Compartilhe o contexto do seu produto, loja ou plataforma. Conversamos direto com quem vai arquitetar e construir a solução.
+            </p>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-xs font-mono text-mono-sm text-bone-muted">
+              <a href="mailto:contato@grimmdev.com" class="hover:text-candle transition-colors duration-state-change w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 rounded-sm">contato@grimmdev.com</a>
+              <span>grimmdev.com · grimmdev.com.br</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form id="grimm-contact-form" class="bg-surface-soft border border-hairline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-bone-muted">Seu nome</span>
+                <input type="text" required placeholder="Como devemos chamar você" class="w-full min-h-[44px] px-gutter-md py-gutter-sm bg-surface border border-hairline rounded-sm text-body-md text-bone placeholder:text-bone-subtle focus:border-candle focus:ring-0 focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs uppercase text-bone-muted">E-mail</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-bone-subtle absolute left-3 pointer-events-none">mail</span>
+                  <input type="email" required placeholder="voce@empresa.com.br" inputmode="email" class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm bg-surface border border-hairline rounded-sm text-body-md text-bone placeholder:text-bone-subtle focus:border-candle focus:ring-0 focus:outline-none transition-colors duration-state-change">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-xs uppercase text-bone-muted">Sobre o projeto</span>
+                <textarea rows="3" required placeholder="Stack atual, prazo ou desafio principal" class="w-full px-gutter-md py-gutter-sm bg-surface border border-hairline rounded-sm text-body-md text-bone placeholder:text-bone-subtle focus:border-candle focus:ring-0 focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+
+              <div class="pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-md bg-candle text-on-candle font-label text-label-lg rounded-sm transition-colors duration-state-change ease-state-change hover:bg-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2">
+                  <span data-design-text-token="label-lg">Contar sua história</span>
+                  <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change ease-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+
+              <p id="form-feedback" hidden class="font-mono text-mono-sm text-candle border-t border-hairline pt-gutter-md">
+                ✓ Mensagem registrada. Retornaremos em breve.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-hairline py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-section-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-display text-headline-sm tracking-widest uppercase text-bone">GRIMM<span class="text-candle">.</span></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-wax" aria-hidden="true"></span>
+          <span class="font-mono text-mono-xs uppercase text-bone-subtle">grimmdev.com</span>
+        </div>
+        <p class="font-mono text-mono-xs uppercase text-bone-muted">
+          © 2026 GRIMM — CONTOS SOMBRIOS, CÓDIGO LUMINOSO
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('grimm-contact-form');
+      var feedback = document.getElementById('form-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.hidden = false;
+          form.reset();
+        });
+      }
+
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var menu = document.getElementById('mobile-menu');
+      var links = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenu(open) {
+        if (!menu || !openBtn) return;
+        menu.hidden = !open;
+        openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && closeBtn) {
+          closeBtn.focus();
+        } else if (!open) {
+          openBtn.focus();
+        }
+      }
+
+      if (openBtn && closeBtn && menu) {
+        openBtn.addEventListener('click', function () { setMenu(true); });
+        closeBtn.addEventListener('click', function () { setMenu(false); });
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () { setMenu(false); });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !menu.hidden) {
+            setMenu(false);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,56 @@
+name: Deploy to Hostinger (SFTP)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & SFTP Sync to Hostinger
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck & Lint
+        run: |
+          pnpm typecheck
+          pnpm lint
+
+      - name: Build static export
+        env:
+          NEXT_PUBLIC_SITE_URL: https://grimmdev.com
+          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_FORMSPREE_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xbgyapql' }}
+        run: pnpm build
+
+      - name: Sync out/ to Hostinger via SFTP (deleting stale files)
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.SFTP_HOST }}
+          username: ${{ secrets.SFTP_USER }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          ssh_private_key: ${{ secrets.SFTP_SSH_KEY }}
+          port: ${{ secrets.SFTP_PORT || '65002' }}
+          local_path: './out/*'
+          remote_path: ${{ secrets.SFTP_REMOTE_PATH }}
+          delete_remote_files: true

@@ -1,0 +1,87 @@
+---
+title: 'Building a Static Font CDN That Never Blocks First Paint'
+description: 'How to subset proprietary typefaces into WOFF2, ship immutable cache headers at the edge, and eliminate layout shift with metric-adjusted fallbacks.'
+date: '2026-04-12'
+locale: 'en'
+tags: ['Performance', 'Typography', 'Edge CDN']
+cover: '/images/plates/plate-fonts-compass.webp'
+coverAlt: 'Woodcut engraving of movable printing type and a compass rose symbolizing global font distribution'
+coverCaption: 'FIG. 05 — STATIC TYPOGRAPHY AT THE EDGE'
+draftNotice: 'This is a sample draft shipped with the initial Grimm site build. Replace or edit this file in content/blog/en/ before publishing.'
+---
+
+Typography is one of the fastest ways to make a web property feel unmistakable—and one of the easiest ways to ruin Largest Contentful Paint and Cumulative Layout Shift. When a proprietary typeface is served from a slow origin or loaded through a third-party stylesheet chain, the browser spends critical milliseconds negotiating TLS connections before it can even discover the font URL.
+
+This note walks through the architecture behind a dedicated static font CDN: self-hosted WOFF2 subsets, hash-versioned filenames, immutable caching, and metric-matched fallback stacks.
+
+## Why Third-Party Font Chains Stall Rendering
+
+Every extra origin in the critical rendering path introduces a DNS lookup, TCP handshake, and TLS negotiation. A classic stylesheet-based font loader hides the actual `.woff2` files two network round-trips deep:
+
+1. The browser parses HTML and requests the external CSS file.
+2. Only after downloading and parsing that CSS does the browser discover the `@font-face` URLs.
+3. The font files are fetched from a second hostname, often with short cache lifetimes on the stylesheet itself.
+
+Moving font binaries to an edge-backed static host collapses that chain and gives you direct control over compression, CORS headers, and cache invalidation.
+
+## Subsetting WOFF2 by Unicode Range
+
+Full desktop OpenType fonts frequently exceed 250 KB per weight because they carry glyph tables for dozens of scripts a site never renders. Splitting each typeface into Latin and Latin-Extended WOFF2 subsets cuts payload sizes sharply while preserving diacritics for languages like Portuguese.
+
+```bash
+# Produce a lean Latin WOFF2 subset with fonttools
+pyftsubset Fraunces-Regular.ttf \
+  --output-file="fraunces-regular.latin.v1.woff2" \
+  --flavor=woff2 \
+  --layout-features='kern,liga,clig,calt' \
+  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F"
+```
+
+### Naming Files for Forever Caching
+
+Never overwrite a font file at the same URL. Include a content hash or explicit revision token in the filename so edge nodes and browsers can cache the asset for a full year without revalidation:
+
+```http
+Cache-Control: public, max-age=31536000, immutable
+Access-Control-Allow-Origin: *
+Timing-Allow-Origin: *
+Content-Type: font/woff2
+```
+
+Because WOFF2 is already Brotli-compressed, disable double compression on `.woff2` responses at the CDN layer to avoid wasting CPU cycles at the edge.
+
+## Eliminating CLS with Metric-Adjusted Fallbacks
+
+Even a fast font swap causes a visible jump if the fallback system font has a different x-height or average character width. CSS font descriptors let you align the fallback metrics to your webfont so paragraphs occupy the exact same vertical height before and after swap.
+
+```css
+@font-face {
+  font-family: 'BrandSerif-Fallback';
+  src: local('Georgia');
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'BrandSerif';
+  src: url('/fonts/brand-serif-500.a8c1f2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+### Preloading Only What Renders Above the Fold
+
+Limit `<link rel="preload" as="font">` to the single weight and subset required for the hero headline. Preloading every italic and bold variant competes with the hero image for bandwidth on constrained mobile connections.
+
+## Operational Checklist Before Going Live
+
+Before switching a multi-region portal to a static font CDN, verify four details:
+
+- Confirm `crossorigin="anonymous"` is present on every font preload tag, otherwise the browser downloads the font twice.
+- Verify `font-display: swap` across all faces so text remains readable on slow links.
+- Audit rendered glyph coverage on real Portuguese and English pages to ensure no character falls back awkwardly.
+- Measure CLS and LCP in field telemetry rather than relying solely on local desktop runs.

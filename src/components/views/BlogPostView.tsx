@@ -1,0 +1,210 @@
+import Link from 'next/link';
+import { AlertTriangle, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { EngravingPlate } from '@/components/EngravingPlate';
+import { MdxContent } from '@/components/MdxContent';
+import type { BlogPost, BlogPostSummary } from '@/lib/blog';
+import { formatDate, getBlogPostRoute, getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { buildBlogPostingJsonLd } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
+
+interface BlogPostViewProps {
+  locale: Locale;
+  post: BlogPost;
+  adjacent: { prev: BlogPostSummary | null; next: BlogPostSummary | null };
+}
+
+export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps) {
+  const dict = getDictionary(locale);
+  const blogRoute = getRoute(locale, 'blog');
+  const postUrl = absoluteUrl(getBlogPostRoute(locale, post.slug));
+
+  const jsonLd = buildBlogPostingJsonLd({
+    title: post.title,
+    description: post.description,
+    date: post.date,
+    locale,
+    url: postUrl,
+    tags: post.tags,
+    image: post.cover,
+  });
+
+  const showToc = post.headings.length >= 2;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <article className="py-12 md:py-20">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+          {/* Back link */}
+          <div className="mb-8">
+            <Link
+              href={blogRoute}
+              className="group inline-flex items-center gap-2 min-h-[44px] font-mono text-xs uppercase tracking-[0.14em] text-bone-muted hover:text-candle transition-colors duration-200"
+            >
+              <ArrowLeft
+                className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <span>{dict.blogPage.backToBlog}</span>
+            </Link>
+          </div>
+
+          {/* Article Header */}
+          <header className="max-w-3xl flex flex-col gap-5 mb-10">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+              <time dateTime={post.date}>
+                {dict.blogPage.publishedOn} {formatDate(post.date, locale)}
+              </time>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1.5 text-bone-muted">
+                <Clock className="w-3.5 h-3.5 text-candle" strokeWidth={1.5} aria-hidden="true" />
+                {post.readingTimeMinutes} {dict.blogPage.readingTimeSuffix}
+              </span>
+            </div>
+
+            <h1 className="font-display text-[36px] leading-[1.1] md:text-[56px] md:leading-[1.06] tracking-[-0.02em] font-medium text-bone text-balance">
+              {post.title}
+            </h1>
+
+            <p className="text-lg text-bone-muted leading-relaxed text-pretty">
+              {post.description}
+            </p>
+
+            {post.tags.length > 0 && (
+              <div
+                className="flex flex-wrap items-center gap-2 pt-1"
+                aria-label={dict.blogPage.tagsLabel}
+              >
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-xs uppercase tracking-[0.14em] bg-surface-soft border border-hairline text-bone-muted px-2.5 py-1 rounded-sm"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {post.draftNotice && (
+              <div
+                role="note"
+                className="mt-2 bg-surface-soft border border-wax rounded-sm p-4 flex items-start gap-3"
+              >
+                <AlertTriangle
+                  className="w-5 h-5 text-wax shrink-0 mt-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <div className="flex flex-col gap-1">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
+                    {dict.blogPage.draftBannerTitle}
+                  </span>
+                  <p className="text-sm text-bone leading-relaxed">{post.draftNotice}</p>
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* Optional Cover Engraving Plate */}
+          {post.cover && (
+            <div className="max-w-4xl mb-12">
+              <EngravingPlate
+                src={post.cover}
+                alt={post.coverAlt ?? post.title}
+                width={880}
+                height={660}
+                aspectClass="aspect-[16/9]"
+                caption={post.coverCaption ?? post.title.toUpperCase()}
+                badge={dict.locale.toUpperCase()}
+                priority
+              />
+            </div>
+          )}
+
+          {/* Content + Table of Contents */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start border-t border-hairline pt-10">
+            {showToc && (
+              <aside
+                aria-label={dict.blogPage.tocTitle}
+                className="lg:col-span-4 lg:order-2 lg:sticky lg:top-28 bg-surface-soft border border-hairline rounded-md p-6"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle block mb-4">
+                  {dict.blogPage.tocTitle}
+                </span>
+                <nav aria-label={dict.blogPage.tocTitle}>
+                  <ul className="flex flex-col gap-2">
+                    {post.headings.map((heading) => (
+                      <li
+                        key={heading.id}
+                        className={heading.level === 3 ? 'pl-4 border-l border-hairline' : ''}
+                      >
+                        <a
+                          href={`#${heading.id}`}
+                          className="block py-1 text-sm text-bone-muted hover:text-candle transition-colors duration-200 leading-snug"
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </aside>
+            )}
+
+            <div className={showToc ? 'lg:col-span-8 lg:order-1' : 'lg:col-span-10'}>
+              <MdxContent source={post.content} />
+            </div>
+          </div>
+
+          {/* Previous / Next Post Navigation */}
+          {(adjacent.prev || adjacent.next) && (
+            <nav
+              aria-label="Post navigation"
+              className="mt-16 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-6"
+            >
+              <div>
+                {adjacent.prev && (
+                  <Link
+                    href={getBlogPostRoute(locale, adjacent.prev.slug)}
+                    className="group bg-surface-soft border border-hairline rounded-md p-6 flex flex-col gap-2 hover:border-candle/50 transition-colors duration-200"
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-candle">
+                      <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                      {dict.blogPage.previousPost}
+                    </span>
+                    <span className="font-headline text-xl text-bone group-hover:text-candle transition-colors duration-200">
+                      {adjacent.prev.title}
+                    </span>
+                  </Link>
+                )}
+              </div>
+
+              <div>
+                {adjacent.next && (
+                  <Link
+                    href={getBlogPostRoute(locale, adjacent.next.slug)}
+                    className="group bg-surface-soft border border-hairline rounded-md p-6 flex flex-col gap-2 sm:items-end sm:text-right hover:border-candle/50 transition-colors duration-200"
+                  >
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-candle">
+                      {dict.blogPage.nextPost}
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <span className="font-headline text-xl text-bone group-hover:text-candle transition-colors duration-200">
+                      {adjacent.next.title}
+                    </span>
+                  </Link>
+                )}
+              </div>
+            </nav>
+          )}
+        </div>
+      </article>
+    </>
+  );
+}

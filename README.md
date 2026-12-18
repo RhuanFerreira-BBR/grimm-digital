@@ -1,0 +1,184 @@
+# Grimm — Production Website (`grimmdev.com`)
+
+Production static website for **Grimm**, an independent software engineering studio in Porto Alegre, Brazil. Built strictly following the Grimm Brand Guideline (`reference/grimm-brand-guideline.md`) and approved Google Stitch layouts (`reference/*.html`).
+
+> _Dark tales, bright code._ / _Contos sombrios, código luminoso._
+
+---
+
+## Stack
+
+- **Framework:** Next.js 15 (App Router) configured with `output: 'export'` and `trailingSlash: true` (100% static HTML/CSS/JS output in `out/`, zero server runtime)
+- **UI & Language:** React 19, TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`)
+- **Styling:** Tailwind CSS v4 with brand tokens defined as CSS variables in `src/app/globals.css`
+- **Fonts (self-hosted, zero runtime CDN):** `@fontsource/fraunces` (normal + italic), `@fontsource/inter`, `@fontsource/jetbrains-mono`
+- **Icons:** `lucide-react`
+- **Blog Engine:** Build-time MDX compiled via `@mdx-js/mdx`, `gray-matter`, `remark-gfm`, `rehype-slug`, and `rehype-pretty-code` (`shiki` with `vesper` theme)
+- **Forms:** Client-side Zod validation + honeypot anti-spam (`_gotcha`), posting JSON to Formspree (`NEXT_PUBLIC_FORMSPREE_ENDPOINT`, defaulting to `https://formspree.io/f/xbgyapql`)
+- **Quality:** ESLint 9 + Prettier 3 + `pnpm`
+
+---
+
+## Routes & Internationalization
+
+English is the default locale at the root; Brazilian Portuguese lives under `/pt-br`.
+
+| Page       | English (default) | Português (BR)        |
+| ---------- | ----------------- | --------------------- |
+| Home       | `/`               | `/pt-br/`             |
+| Services   | `/services/`      | `/pt-br/servicos/`    |
+| Work       | `/work/`          | `/pt-br/trabalhos/`   |
+| Blog index | `/blog/`          | `/pt-br/blog/`        |
+| Blog post  | `/blog/[slug]/`   | `/pt-br/blog/[slug]/` |
+| Contact    | `/contact/`       | `/pt-br/contato/`     |
+
+- Every page emits `canonical`, `hreflang` alternates (`en`, `pt-BR`, `x-default` → EN), localized Open Graph, and Twitter Card metadata.
+- `sitemap.xml` and `robots.txt` are statically generated at build time covering both locales.
+- **Host-level redirect note:** `grimmdev.com.br` should be configured with a `301` redirect to `https://grimmdev.com/pt-br/` at the DNS/Hostinger panel level (no application code required).
+
+---
+
+## Running Locally
+
+### Prerequisites
+
+- Node.js 22+
+- `pnpm` (`corepack enable` or `npm install -g pnpm`)
+
+### Commands
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start development server (http://localhost:3000)
+pnpm dev
+
+# Typecheck and lint
+pnpm typecheck
+pnpm lint
+
+# Check formatting
+pnpm format:check
+
+# Build static export into out/
+pnpm build
+```
+
+To preview the static `out/` directory locally as a plain static site:
+
+```bash
+npx serve out
+```
+
+To test the GitHub Pages subpath build locally:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/grimm-digital pnpm build
+```
+
+### Environment Variables
+
+See `.env.example`:
+
+- `NEXT_PUBLIC_SITE_URL` — Canonical site origin (default: `https://grimmdev.com`).
+- `NEXT_PUBLIC_BASE_PATH` — Optional subpath prefix for GitHub Pages preview (default: empty).
+- `NEXT_PUBLIC_FORMSPREE_ENDPOINT` — Formspree POST endpoint (default: `https://formspree.io/f/xbgyapql`).
+
+---
+
+## Adding a Blog Post
+
+Blog posts are `.mdx` files stored by locale:
+
+- English posts: `content/blog/en/<slug>.mdx` → `/blog/<slug>/`
+- Portuguese posts: `content/blog/pt-br/<slug>.mdx` → `/pt-br/blog/<slug>/`
+
+### Frontmatter Schema
+
+Every post is validated with Zod at build time (`src/lib/blog.ts`):
+
+```mdx
+---
+title: 'Your Post Title'
+description: 'One or two direct sentences summarizing the engineering topic.'
+date: '2026-05-01'
+locale: 'en' # 'en' or 'pt-br' — must match its folder
+tags: ['Performance', 'Architecture']
+cover: '/images/plates/plate-fonts-compass.webp' # optional
+coverAlt: 'Descriptive alt text for the cover engraving' # optional
+coverCaption: 'FIG. 07 — CAPTION IN MONO' # optional
+translationSlug: 'slug-in-other-locale' # optional, links language switcher + hreflang directly
+# draftNotice: 'Remove this field for published articles.'
+---
+
+Write standard Markdown / GFM with fenced code blocks (`ts`, `css`, `bash`, `http`, etc.).
+Headings (`##` and `###`) automatically generate the Table of Contents and anchor links.
+```
+
+> **Note:** Two sample drafts are shipped (`content/blog/en/static-font-cdn-architecture.mdx` and `content/blog/pt-br/arquitetura-commerce-headless.mdx`), clearly flagged with `draftNotice`. Replace or edit them before production launch.
+
+---
+
+## Deploy Flow & Required GitHub Secrets
+
+Three GitHub Actions workflows live under `.github/workflows/`:
+
+1. **`ci.yml`** — Runs `pnpm typecheck`, `pnpm lint`, and `pnpm build` on every pull request targeting `main`.
+2. **`preview.yml`** — On push to any branch other than `main`, builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>`, writes `out/.nojekyll`, and deploys to **GitHub Pages** for review.
+   - Repository requirement: Enable **Settings → Pages → Source: GitHub Actions**.
+3. **`deploy.yml`** — On push to `main` (or manual dispatch), validates, builds the root static export (`out/`), and syncs to **Hostinger** via `wlixcc/SFTP-Deploy-Action@v1.2.6` with `delete_remote_files: true` to purge stale files.
+
+### Required GitHub Secrets (for `deploy.yml`)
+
+Configure these under **Settings → Secrets and variables → Actions → Secrets**:
+
+| Secret             | Required               | Description                                                                               |
+| ------------------ | ---------------------- | ----------------------------------------------------------------------------------------- |
+| `SFTP_HOST`        | Yes                    | Hostinger SFTP hostname or IP (e.g. `srv123.hstgr.io`)                                    |
+| `SFTP_USER`        | Yes                    | Hostinger SFTP username (e.g. `u123456789`)                                               |
+| `SFTP_PASSWORD`    | One of password or key | Hostinger SFTP password (if set, takes precedence over SSH key)                           |
+| `SFTP_SSH_KEY`     | One of password or key | Private SSH key authorized in Hostinger hPanel                                            |
+| `SFTP_PORT`        | Optional               | SFTP port (defaults to `65002`, Hostinger's standard shared-hosting port)                 |
+| `SFTP_REMOTE_PATH` | Yes                    | Target directory on Hostinger (e.g. `/home/u123456789/domains/grimmdev.com/public_html/`) |
+
+Optional Actions **Variable** (not secret):
+
+- `NEXT_PUBLIC_FORMSPREE_ENDPOINT` — Overrides the default Formspree URL if needed.
+
+> **Hostinger warning:** Because `delete_remote_files: true` cleans `SFTP_REMOTE_PATH` before uploading, keep any host-managed configuration or domain redirects configured in hPanel (or keep `public_html` dedicated to this static bundle).
+
+---
+
+## Assets & Pending Assets
+
+### Logos & Favicons (from `reference/logo/`, used as-is)
+
+- `public/logo/grimm-wordmark-dark.svg`, `grimm-wordmark-light.svg`, `grimm-wordmark-mono-dark.svg`
+- `public/logo/grimm-lockup-dark.svg`, `grimm-seal-wax.svg`, `grimm-seal-line.svg`
+- `public/favicon.svg`, `public/favicon-32x32.png`, `public/apple-touch-icon.png`, `public/icon-512.png`
+- Branded Open Graph images generated at `1200×630`: `public/og-image.png` (EN) and `public/og-image-pt.png` (PT-BR).
+
+### Pending Assets (Stitch Image Replacement Log)
+
+When attempting to download the 5 `lh3.googleusercontent.com/aida/...` image URLs from `reference/home.html` and `reference/trabalhos.html`, Google returned an authenticated sign-in HTML page (`<!doctype html>`) instead of image binaries.
+
+To ensure the production build has zero broken or hotlinked images while matching the brand's woodcut engraving language, bespoke dark woodcut engraving plates were generated, resized, and optimized as local WebP files. If the studio prefers to swap in original Stitch exports or commissioned woodcuts later, replace the files below keeping the same filenames and aspect ratios:
+
+- `public/images/plates/plate-tower-forest.webp` (`760×1013`, 3:4) — Hero (`FIG. 01`)
+- `public/images/plates/plate-key-candle.webp` (`880×660`, 4:3) — Home Craft section (`FIG. 02`)
+- `public/images/plates/plate-aem-armillary.webp` (`880×660`, 4:3) — Work Case I: Global AEM Platform (`FIG. 03`)
+- `public/images/plates/plate-commerce-scale.webp` (`880×660`, 4:3) — Work Case II: Headless Commerce (`FIG. 04`)
+- `public/images/plates/plate-fonts-compass.webp` (`880×660`, 4:3) — Work Case III: Static Font CDN (`FIG. 05`)
+- `public/images/plates/plate-services-lantern.webp` (`1200×675`, 16:9) — Services interlude plate (`FIG. 06`, added to break text as requested)
+
+---
+
+## Architectural Decisions Documented
+
+1. **Separate Root Layouts per Locale (`(en)` and `(pt-br)`):** Using Next.js route groups allows `<html lang="en">` on root English routes and `<html lang="pt-BR">` on Portuguese routes in the exported static HTML, improving accessibility and SEO without needing middleware.
+2. **Self-hosted `@fontsource` over `next/font/google`:** `@fontsource/fraunces`, `@fontsource/inter`, and `@fontsource/jetbrains-mono` bundle WOFF2 assets locally from `node_modules` at build time, eliminating both runtime CDN requests and build-time network flakiness against Google Fonts.
+3. **`trailingSlash: true` + `assetPath()` helper:** Exporting `/services/index.html`, `/pt-br/servicos/index.html`, etc. guarantees clean URLs on both Hostinger Apache shared hosting and GitHub Pages. All `public/` image/SVG references pass through `assetPath()` so `NEXT_PUBLIC_BASE_PATH` works cleanly on GitHub Pages previews.
+4. **WCAG AA Contrast Tuning for Muted Mono Labels:** Kept the exact 5-color palette (`#0A0A0B`, `#EDE6DA`, `#D9A441`, `#8A1F2D`, `#5A6650`) and elevated the subtle caption tone (`--grimm-bone-subtle`) to `#969086` (~5.8:1 contrast on `#121214`) so even 12px mono captions pass WCAG AA comfortably.
+5. **Blog Language Switcher Fallback:** On blog post pages, the `EN | PT` header switcher checks `translationSlug` in frontmatter; if no direct translation exists, it links cleanly to the target locale's blog index (`/blog/` or `/pt-br/blog/`) so the switcher never hits a 404.
+6. **Honest Copy & Form UX:** Removed response-time promises from the contact confirmation message, kept zero client names or invented metrics, and structured Work cases into explicit `Problem`, `Architecture`, and `Stack` blocks.

@@ -1,0 +1,305 @@
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/fraunces/500.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/400-italic.css';
+@import '@fontsource/fraunces/500-italic.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import 'tailwindcss';
+
+:root {
+  --font-fraunces: 'Fraunces';
+  --font-inter: 'Inter';
+  --font-jetbrains-mono: 'JetBrains Mono';
+
+  --grimm-ink: #0a0a0b;
+  --grimm-ink-soft: #121214;
+  --grimm-ink-raised: #17181a;
+  --grimm-bone: #ede6da;
+  --grimm-bone-70: rgba(237, 230, 218, 0.72);
+  --grimm-bone-50: rgba(237, 230, 218, 0.58);
+  --grimm-bone-muted: #aba49a;
+  --grimm-bone-subtle: #969086;
+  --grimm-line: rgba(237, 230, 218, 0.14);
+  --grimm-hairline: #2a2927;
+  --grimm-candle: #d9a441;
+  --grimm-candle-bright: #e3b55c;
+  --grimm-wax: #8a1f2d;
+  --grimm-moss: #5a6650;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --container: 1200px;
+}
+
+@theme inline {
+  --color-ink: var(--grimm-ink);
+  --color-surface: var(--grimm-ink);
+  --color-surface-soft: var(--grimm-ink-soft);
+  --color-surface-raised: var(--grimm-ink-raised);
+  --color-bone: var(--grimm-bone);
+  --color-bone-muted: var(--grimm-bone-muted);
+  --color-bone-subtle: var(--grimm-bone-subtle);
+  --color-hairline: var(--grimm-hairline);
+  --color-candle: var(--grimm-candle);
+  --color-candle-bright: var(--grimm-candle-bright);
+  --color-on-candle: var(--grimm-ink);
+  --color-wax: var(--grimm-wax);
+  --color-on-wax: var(--grimm-bone);
+  --color-moss: var(--grimm-moss);
+  --color-on-moss: var(--grimm-bone);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-headline: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+@layer base {
+  html {
+    background-color: var(--grimm-ink);
+    color: var(--grimm-bone);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--grimm-ink);
+    color: var(--grimm-bone);
+    font-family:
+      var(--font-inter),
+      system-ui,
+      -apple-system,
+      sans-serif;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--grimm-candle);
+    color: var(--grimm-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--grimm-candle);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Atmospheric layers (decorative only, non-interactive) */
+.ink-vignette {
+  background: radial-gradient(ellipse at 50% 35%, transparent 48%, rgba(10, 10, 11, 0.72) 100%);
+}
+
+.candle-halo {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 164, 65, 0.12), transparent 68%);
+}
+
+.candle-halo-soft {
+  background: radial-gradient(circle at 50% 50%, rgba(217, 164, 65, 0.1), transparent 65%);
+}
+
+.wax-seal-shadow {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+/* Editorial Drop Cap */
+.drop-cap::first-letter {
+  font-family: var(--font-fraunces), Georgia, serif;
+  float: left;
+  font-size: 3.75rem;
+  line-height: 0.85;
+  padding-right: 0.75rem;
+  padding-top: 0.25rem;
+  color: var(--grimm-candle);
+  font-weight: 500;
+}
+
+/* Controlled Motion */
+@keyframes terminalCursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes candleGlowBreathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.candle-cursor {
+  animation: terminalCursorBlink 1s steps(2, start) infinite;
+}
+
+.candle-flame-flicker {
+  animation: candleGlowBreathe 3.2s ease-in-out infinite;
+}
+
+/* Scroll reveal */
+.grimm-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0, 0, 1),
+    transform 600ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.grimm-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .candle-cursor,
+  .candle-flame-flicker {
+    animation: none;
+  }
+
+  .grimm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* MDX Editorial Typography & Shiki Code Blocks */
+.grimm-prose {
+  color: var(--grimm-bone-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+.grimm-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.grimm-prose h2 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  color: var(--grimm-bone);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--grimm-hairline);
+  scroll-margin-top: 6rem;
+}
+
+.grimm-prose h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  color: var(--grimm-bone);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  font-weight: 500;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.grimm-prose p {
+  text-wrap: pretty;
+}
+
+.grimm-prose strong {
+  color: var(--grimm-bone);
+  font-weight: 500;
+}
+
+.grimm-prose a {
+  color: var(--grimm-bone);
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 164, 65, 0.55);
+  text-underline-offset: 4px;
+  transition: color 200ms ease-out;
+}
+
+.grimm-prose a:hover {
+  color: var(--grimm-candle);
+}
+
+.grimm-prose ul,
+.grimm-prose ol {
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grimm-prose ul {
+  list-style-type: disc;
+}
+
+.grimm-prose ol {
+  list-style-type: decimal;
+}
+
+.grimm-prose li::marker {
+  color: var(--grimm-candle);
+}
+
+.grimm-prose blockquote {
+  border-left: 2px solid var(--grimm-candle);
+  background-color: var(--grimm-ink-soft);
+  padding: 1rem 1.25rem;
+  border-radius: 0 4px 4px 0;
+  color: var(--grimm-bone);
+  font-style: italic;
+}
+
+.grimm-prose :not(pre) > code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  color: var(--grimm-bone);
+  background-color: var(--grimm-ink-raised);
+  border: 1px solid var(--grimm-hairline);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+.grimm-prose figure[data-rehype-pretty-code-figure] {
+  margin: 1.75rem 0;
+  border: 1px solid var(--grimm-hairline);
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #101012;
+}
+
+.grimm-prose pre {
+  margin: 0;
+  padding: 1.125rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  background-color: #101012 !important;
+}
+
+.grimm-prose pre code {
+  display: grid;
+  font-family: inherit;
+}
+
+.grimm-prose pre [data-line] {
+  padding: 0 0.25rem;
+}

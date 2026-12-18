@@ -1,0 +1,101 @@
+import Link from 'next/link';
+import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { assetPath, CONTACT_EMAIL } from '@/lib/site';
+
+interface SiteFooterProps {
+  locale: Locale;
+}
+
+export function SiteFooter({ locale }: SiteFooterProps) {
+  const dict = getDictionary(locale);
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-hairline py-12 bg-surface">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          {/* Brand lockup + wax seal */}
+          <div className="md:col-span-5 flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <img
+                src={assetPath('/logo/grimm-seal-wax.svg')}
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 shrink-0"
+                loading="lazy"
+              />
+              <img
+                src={assetPath('/logo/grimm-wordmark-dark.svg')}
+                alt="GRIMM."
+                width={118}
+                height={18}
+                className="h-[18px] w-auto block"
+                loading="lazy"
+              />
+              <span className="w-1.5 h-1.5 rounded-full bg-wax" aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+                grimmdev.com
+              </span>
+            </div>
+            <p className="text-sm text-bone-muted max-w-sm leading-relaxed">
+              {dict.brand.tagline} {dict.footer.location}.
+            </p>
+          </div>
+
+          {/* Navigation Column */}
+          <div className="md:col-span-3 flex flex-col gap-3">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
+              {dict.footer.navigationTitle}
+            </span>
+            <ul className="flex flex-col gap-1.5">
+              {(
+                [
+                  { key: 'services', label: dict.nav.services },
+                  { key: 'work', label: dict.nav.work },
+                  { key: 'blog', label: dict.nav.blog },
+                  { key: 'contact', label: dict.nav.contact },
+                ] as const
+              ).map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={getRoute(locale, item.key)}
+                    className="inline-flex items-center min-h-[36px] text-sm text-bone-muted hover:text-candle transition-colors duration-200"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div className="md:col-span-4 flex flex-col gap-3">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
+              {dict.footer.contactTitle}
+            </span>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono text-sm text-bone hover:text-candle transition-colors duration-200 w-fit"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+              {dict.footer.domainsNote}
+            </span>
+          </div>
+        </div>
+
+        <div className="pt-6 border-t border-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-bone-muted">
+            © {year} {dict.brand.footerSignature}
+          </p>
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+            {dict.footer.location}
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
