@@ -90,7 +90,8 @@ See `.env.example`:
 - `NEXT_PUBLIC_BASE_PATH` — Optional subpath prefix for GitHub Pages preview (leave unset on the root domain).
 - `NEXT_PUBLIC_FORMSPREE_ENDPOINT` — Formspree POST endpoint (default: `https://formspree.io/f/xbgyapql`).
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — Optional WhatsApp number with country code (e.g. `+5551999999999`). Renders a discreet channel link on the Contact page and Footer when set; renders nothing when empty.
-- `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` — Optional Plausible Analytics domain (e.g. `grimmdev.com`). Loads `https://plausible.io/js/script.js` with `defer` only when set; loads nothing when empty (no cookie banner, no Google Analytics).
+
+> **Analytics:** Plausible Analytics is embedded in the root layout `<head>` via its script-based setup (`pa-Adf8EIh-rbbpblaARPHMx.js`) and loads **only in production builds** (`NODE_ENV === 'production'`), never in local development. No cookie banner is required.
 
 ---
 

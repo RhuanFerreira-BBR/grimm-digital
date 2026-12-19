@@ -1,18 +1,27 @@
 import type { ReactNode } from 'react';
-import Script from 'next/script';
 import { getDictionary, type Locale } from '@/lib/i18n';
-import { PLAUSIBLE_DOMAIN } from '@/lib/site';
 
 interface DocumentShellProps {
   locale: Locale;
   children: ReactNode;
 }
 
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+
+const PLAUSIBLE_INIT_SCRIPT = `window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init();`;
+
 export function DocumentShell({ locale, children }: DocumentShellProps) {
   const dict = getDictionary(locale);
 
   return (
     <html lang={dict.htmlLang}>
+      {IS_PRODUCTION ? (
+        // eslint-disable-next-line @next/next/no-head-element
+        <head>
+          <script async src="https://plausible.io/js/pa-Adf8EIh-rbbpblaARPHMx.js" />
+          <script dangerouslySetInnerHTML={{ __html: PLAUSIBLE_INIT_SCRIPT }} />
+        </head>
+      ) : null}
       <body className="bg-surface text-bone font-body antialiased relative min-h-screen">
         {/* Skip to content link for keyboard & screen-reader users */}
         <a
@@ -30,15 +39,6 @@ export function DocumentShell({ locale, children }: DocumentShellProps) {
         <div className="pointer-events-none fixed inset-0 z-10 ink-vignette" aria-hidden="true" />
 
         <div className="min-h-screen flex flex-col relative z-20">{children}</div>
-
-        {PLAUSIBLE_DOMAIN ? (
-          <Script
-            defer
-            data-domain={PLAUSIBLE_DOMAIN}
-            src="https://plausible.io/js/script.js"
-            strategy="afterInteractive"
-          />
-        ) : null}
       </body>
     </html>
   );

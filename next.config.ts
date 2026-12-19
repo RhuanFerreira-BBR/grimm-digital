@@ -36,10 +36,29 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: true,
   async redirects() {
+    const wwwHost = [{ type: 'host' as const, value: 'www.grimmdev.com' }];
     return [
       {
+        source: '/',
+        has: wwwHost,
+        destination: 'https://grimmdev.com/',
+        statusCode: 301,
+      },
+      {
+        source: '/:path((?!.*\\.[^/]+$).+[^/])/',
+        has: wwwHost,
+        destination: 'https://grimmdev.com/:path/',
+        statusCode: 301,
+      },
+      {
+        source: '/:path((?!.*\\.[^/]+$).+[^/])',
+        has: wwwHost,
+        destination: 'https://grimmdev.com/:path/',
+        statusCode: 301,
+      },
+      {
         source: '/:path*',
-        has: [{ type: 'host', value: 'www.grimmdev.com' }],
+        has: wwwHost,
         destination: 'https://grimmdev.com/:path*',
         statusCode: 301,
       },

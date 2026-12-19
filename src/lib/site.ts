@@ -10,8 +10,6 @@ export const FORMSPREE_ENDPOINT =
 
 export const CONTACT_EMAIL = 'contato@grimmdev.com';
 
-export const PLAUSIBLE_DOMAIN = (process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || '').trim();
-
 const RAW_WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').trim();
 
 export const WHATSAPP_DIGITS = RAW_WHATSAPP_NUMBER.replace(/\D/g, '');
