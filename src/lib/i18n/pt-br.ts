@@ -757,9 +757,46 @@ export const ptBrDictionary: Dictionary = {
       architecture:
         'Unificamos dezenas de propriedades regionais de marcas globais de consumo sob uma biblioteca única de blocos editoriais em Adobe Experience Manager com Edge Delivery Services e publicação automatizada na borda.',
       problem: 'Código duplicado entre mercados e publicação lenta para times locais.',
-      stack: 'AEM Cloud Service, Edge Delivery, TypeScript e Web Components.',
+      stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
       imageAlt: 'Gravura de esfera armilar e arcos góticos representando arquitetura web global',
+      detail: {
+        metaTitle: 'Estudo de Caso: Plataforma Global AEM — Grimm',
+        metaDescription:
+          'Como a Grimm unificou dezenas de propriedades regionais em Adobe Experience Manager sob uma biblioteca única de blocos em Edge Delivery Services com governança editorial.',
+        headlineStart: 'Uma biblioteca de blocos, ',
+        headlineEmphasis: 'todos',
+        headlineEnd: ' os mercados.',
+        context:
+          'Uma marca global de consumo operava dezenas de propriedades regionais em Adobe Experience Manager, cada uma com componentes duplicados, soluções locais e ciclos lentos de publicação para os times locais.',
+        problemFull:
+          'Os mesmos padrões editoriais eram reconstruídos mercado a mercado. Uma correção em um país não chegava aos outros, a consistência da marca dependia de revisão manual e editores locais esperavam desenvolvimento para mudanças que deveriam ser tarefa de autoria.',
+        architectureFull:
+          'Unificamos as propriedades sob uma biblioteca única de blocos reutilizáveis em AEM com Edge Delivery Services: blocos semânticos e acessíveis autorados a partir de documentos, taxonomias localizadas e regras de governança que permitem aos times locais publicar dentro das diretrizes da marca sem tocar em código.',
+        decisions: [
+          'Blocos como unidade de reuso, não templates de página, para os mercados comporem páginas sem bifurcar componentes.',
+          'Orçamentos de acessibilidade e performance por bloco, não auditoria depois do lançamento.',
+          'Governança editorial desenhada com o time de conteúdo: o que é global, o que é local e quem pode mudar cada coisa.',
+        ],
+        stackFull:
+          'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
+        stackTags: [
+          'AEM Cloud Service',
+          'Edge Delivery Services',
+          'TypeScript',
+          'Web Components',
+          'GraphQL',
+        ],
+        outcome:
+          'Uma biblioteca para manter em vez de dezenas de variantes, times locais publicando sem ticket de desenvolvimento para mudanças de rotina e experiência editorial consistente entre mercados e idiomas.',
+        relatedServiceKey: 'aem',
+        ctaTitleStart: 'Opera AEM em vários ',
+        ctaTitleEmphasis: 'mercados',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Compartilhe o cenário atual da sua plataforma AEM e os gargalos editoriais. Conversa direta com quem arquiteta e constrói bibliotecas de blocos.',
+        ctaButton: 'Falar com a Grimm',
+      },
     },
     {
       id: 'headless-commerce',
@@ -774,10 +811,40 @@ export const ptBrDictionary: Dictionary = {
       architecture:
         'Arquitetura desacoplada sobre Shopify Storefront GraphQL API com interface em React e TypeScript, camadas de cache seletivo por coleção e integração assíncrona com catálogo e ERP.',
       problem: 'Tema monolítico rígido incapaz de sustentar busca facetada e variantes complexas.',
-      stack: 'Shopify Plus, Storefront GraphQL, React, TypeScript e Node.js.',
+      stack: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
       image: '/images/plates/plate-commerce-scale.webp',
       imageAlt:
         'Gravura de balança de mercador e engrenagens de precisão representando comércio headless',
+      detail: {
+        metaTitle: 'Estudo de Caso: Storefront Commerce Headless — Grimm',
+        metaDescription:
+          'Storefront desacoplada sobre a Shopify Storefront API em React, TypeScript e Node.js, com busca facetada sobre a taxonomia real e camada editorial autônoma.',
+        headlineStart: 'Uma loja tão rápida quanto a ',
+        headlineEmphasis: 'marca',
+        headlineEnd: ' é ousada.',
+        context:
+          'Uma operação de commerce em Shopify tinha superado o tema: catálogo extenso, busca facetada e variantes complexas espremidos em um template monolítico que brigava com cada decisão de design.',
+        problemFull:
+          'O tema não sustentava a estrutura do catálogo nem a identidade editorial. Busca e filtros eram lentos e limitados, a lógica de variantes era frágil e cada página de campanha exigia cirurgia no tema.',
+        architectureFull:
+          'Storefront desacoplada sobre a Shopify Storefront API: frontend React e TypeScript, GraphQL para catálogo e carrinho, serviços Node.js para integrações e camada editorial que permite ao marketing publicar páginas de campanha sem envolver desenvolvimento.',
+        decisions: [
+          'Storefront API como fonte única da verdade do commerce; sem dado de produto duplicado no frontend.',
+          'Busca facetada desenhada sobre a taxonomia real do catálogo, não filtros genéricos.',
+          'Orçamento de performance por rota, com estratégia de imagem e fonte decidida antes do primeiro componente.',
+        ],
+        stackFull: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
+        stackTags: ['Shopify', 'Storefront GraphQL API', 'React', 'TypeScript', 'Node.js'],
+        outcome:
+          'Uma loja que carrega a identidade da marca sem limitação de tema, navegação fluida em catálogo extenso e páginas de campanha publicadas pelo marketing em vez de entrar na fila de desenvolvimento.',
+        relatedServiceKey: 'headless',
+        ctaTitleStart: 'O tema Shopify ficou ',
+        ctaTitleEmphasis: 'pequeno',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Conte sobre o seu catálogo, variantes e gargalos da loja atual. Ajudamos a avaliar onde o headless realmente compensa e construímos a solução limpa.',
+        ctaButton: 'Falar com a Grimm',
+      },
     },
     {
       id: 'static-font-cdn',
@@ -792,10 +859,40 @@ export const ptBrDictionary: Dictionary = {
       architecture:
         'Infraestrutura dedicada na borda para servir famílias tipográficas proprietárias com versionamento imutável por hash, subsetting WOFF2 por unicode-range e fallback métrico sem bloqueio de renderização.',
       problem: 'Salto de layout (CLS) e atraso de pintura por fontes pesadas servidas da origem.',
-      stack: 'Edge CDN, WOFF2, Cache-Control imutável e HTTP/3.',
+      stack: 'Edge CDN, WOFF2, Cache-Control imutável, HTTP/3.',
       image: '/images/plates/plate-fonts-compass.webp',
       imageAlt:
         'Gravura de tipos móveis de impressão e rosa dos ventos representando distribuição global de fontes',
+      detail: {
+        metaTitle: 'Estudo de Caso: CDN Estática de Fontes — Grimm',
+        metaDescription:
+          'CDN estática dedicada a fontes servindo 80 faces em 26 famílias com subsetting WOFF2, cache imutável de um ano na borda e eliminação de salto de layout (CLS).',
+        headlineStart: 'Tipografia sem o ',
+        headlineEmphasis: 'salto de layout',
+        headlineEnd: '.',
+        context:
+          'Vários sites de marca carregavam fontes web proprietárias de servidores de origem, pagando em salto de layout, primeira pintura lenta e cache inconsistente entre propriedades.',
+        problemFull:
+          'Arquivos de fonte pesados servidos da origem causavam CLS e atrasavam a renderização do texto, e cada site resolvia de um jeito, então nenhuma correção se propagava.',
+        architectureFull:
+          'Uma CDN estática dedicada a fontes: 80 faces em 26 famílias, subsetting WOFF2, servida da borda com cache imutável de um ano e versões fixadas por tag, consumida por todas as propriedades a partir de uma fonte única compartilhada.',
+        decisions: [
+          'Cache imutável com URLs versionadas: a fonte baixa uma vez e nunca revalida.',
+          'Subsetting por família e peso, enviando só os glifos que cada idioma usa.',
+          'Fonte única compartilhada para todas as propriedades, fim da divergência por site.',
+        ],
+        stackFull: 'Edge CDN, WOFF2, Cache-Control imutável, HTTP/3.',
+        stackTags: ['Edge CDN', 'WOFF2', 'Cache-Control Imutável', 'HTTP/3'],
+        outcome:
+          'Fonte deixa de ser variável de performance: sem salto de layout por troca tardia, primeira pintura mais rápida e um lugar só para atualizar uma família em todos os sites de uma vez.',
+        relatedServiceKey: 'performance',
+        ctaTitleStart: 'As fontes estão pesando nas suas ',
+        ctaTitleEmphasis: 'páginas',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Envie o contexto da sua tipografia e dos seus Core Web Vitals. Auditamos o caminho de renderização e entregamos a solução definitiva.',
+        ctaButton: 'Falar com a Grimm',
+      },
     },
   ],
   workPage: {
@@ -816,6 +913,27 @@ export const ptBrDictionary: Dictionary = {
       problem: 'PROBLEMA',
       architecture: 'ARQUITETURA',
       stack: 'STACK',
+      readCaseCta: 'Ler estudo de caso completo',
+    },
+    detailLabels: {
+      backToWork: 'Todos os trabalhos',
+      contextEyebrow: '01 // CONTEXTO',
+      contextTitle: 'Contexto',
+      problemEyebrow: '02 // PROBLEMA',
+      problemTitle: 'O gargalo técnico',
+      architectureEyebrow: '03 // ARQUITETURA',
+      architectureTitle: 'Arquitetura',
+      decisionsEyebrow: '04 // ESCOLHAS',
+      decisionsTitle: 'Decisões que importaram',
+      stackEyebrow: '05 // STACK',
+      stackTitle: 'Stack em operação',
+      outcomeEyebrow: '06 // RESULTADO',
+      outcomeTitle: 'Resultado',
+      relatedServiceEyebrow: '07 // DISCIPLINA RELACIONADA',
+      relatedServiceTitle: 'Conheça o serviço correspondente',
+      relatedServiceCta: 'Ler capítulo do serviço',
+      closingEyebrow: 'EPÍLOGO — CONTATO',
+      closingSealCaption: 'SELO DE AUTORIA',
     },
     emptyState: 'Nenhum trabalho encontrado para este filtro.',
     closingEyebrow: 'EPÍLOGO — PRÓXIMO CAPÍTULO',

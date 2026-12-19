@@ -4,6 +4,8 @@ export type RouteKey = 'home' | 'services' | 'howWeWork' | 'work' | 'blog' | 'co
 
 export type ServiceKey = 'web' | 'headless' | 'aem' | 'performance';
 
+export type WorkKey = 'aem-platform' | 'headless-commerce' | 'static-font-cdn';
+
 export type WorkCategory = 'all' | 'aem' | 'headless' | 'performance';
 
 export interface ServiceFaqItem {
@@ -51,8 +53,29 @@ export interface MethodAct {
   description: string;
 }
 
+export interface WorkCaseDetail {
+  metaTitle: string;
+  metaDescription: string;
+  headlineStart: string;
+  headlineEmphasis: string;
+  headlineEnd: string;
+  context: string;
+  problemFull: string;
+  architectureFull: string;
+  decisions: string[];
+  stackFull: string;
+  stackTags: string[];
+  outcome: string;
+  relatedServiceKey: ServiceKey;
+  ctaTitleStart: string;
+  ctaTitleEmphasis: string;
+  ctaTitleEnd: string;
+  ctaBody: string;
+  ctaButton: string;
+}
+
 export interface WorkCase {
-  id: string;
+  id: WorkKey;
   category: Exclude<WorkCategory, 'all'>;
   fig: string;
   plateCaption: string;
@@ -65,6 +88,7 @@ export interface WorkCase {
   stack: string;
   image: string;
   imageAlt: string;
+  detail: WorkCaseDetail;
 }
 
 export interface Dictionary {
@@ -279,6 +303,27 @@ export interface Dictionary {
       problem: string;
       architecture: string;
       stack: string;
+      readCaseCta: string;
+    };
+    detailLabels: {
+      backToWork: string;
+      contextEyebrow: string;
+      contextTitle: string;
+      problemEyebrow: string;
+      problemTitle: string;
+      architectureEyebrow: string;
+      architectureTitle: string;
+      decisionsEyebrow: string;
+      decisionsTitle: string;
+      stackEyebrow: string;
+      stackTitle: string;
+      outcomeEyebrow: string;
+      outcomeTitle: string;
+      relatedServiceEyebrow: string;
+      relatedServiceTitle: string;
+      relatedServiceCta: string;
+      closingEyebrow: string;
+      closingSealCaption: string;
     };
     emptyState: string;
     closingEyebrow: string;

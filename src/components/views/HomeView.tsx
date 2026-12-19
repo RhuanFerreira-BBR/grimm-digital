@@ -4,7 +4,7 @@ import { ContactForm } from '@/components/ContactForm';
 import { DecorativeTerminal } from '@/components/DecorativeTerminal';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, getRoute, getServiceRoute, type Locale } from '@/lib/i18n';
+import { getDictionary, getRoute, getServiceRoute, getWorkRoute, type Locale } from '@/lib/i18n';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { assetPath, CONTACT_EMAIL } from '@/lib/site';
 
@@ -308,7 +308,7 @@ export function HomeView({ locale }: HomeViewProps) {
             {dict.workCases.map((work) => (
               <Link
                 key={work.id}
-                href={`${workRoute}#${work.id}`}
+                href={getWorkRoute(locale, work.id)}
                 className="group bg-surface-soft border border-hairline rounded-md p-2 flex flex-col gap-4 h-full transition-all duration-200 hover:border-candle/50 hover:-translate-y-0.5"
               >
                 <div className="border border-hairline rounded-sm overflow-hidden bg-surface">

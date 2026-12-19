@@ -8,7 +8,9 @@ import {
   getDictionary,
   getRoute,
   getServiceRoute,
+  getWorkRoute,
   SERVICE_KEYS,
+  WORK_KEYS,
   type Locale,
   type RouteKey,
 } from '@/lib/i18n';
@@ -46,6 +48,13 @@ function buildStaticAlternateMap(): Record<string, { en: string; 'pt-br': string
   for (const key of SERVICE_KEYS) {
     const enPath = getServiceRoute('en', key);
     const ptPath = getServiceRoute('pt-br', key);
+    map[enPath] = { en: enPath, 'pt-br': ptPath };
+    map[ptPath] = { en: enPath, 'pt-br': ptPath };
+  }
+
+  for (const key of WORK_KEYS) {
+    const enPath = getWorkRoute('en', key);
+    const ptPath = getWorkRoute('pt-br', key);
     map[enPath] = { en: enPath, 'pt-br': ptPath };
     map[ptPath] = { en: enPath, 'pt-br': ptPath };
   }
@@ -138,7 +147,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
 
   const isActive = (href: string, key: RouteKey) => {
     const target = normalizePath(href);
-    if (key === 'blog' || key === 'services') {
+    if (key === 'blog' || key === 'services' || key === 'work') {
       return pathname === target || pathname.startsWith(target);
     }
     return pathname === target;

@@ -23,20 +23,23 @@ Production static website for **Grimm**, an independent software engineering stu
 
 English is the default locale at the root; Brazilian Portuguese lives under `/pt-br`.
 
-| Page                        | English (default)                      | Português (BR)                                |
-| --------------------------- | -------------------------------------- | --------------------------------------------- |
-| Home                        | `/`                                    | `/pt-br/`                                     |
-| Services index              | `/services/`                           | `/pt-br/servicos/`                            |
-| Web Development             | `/services/web-development/`           | `/pt-br/servicos/desenvolvimento-web/`        |
-| Headless Commerce           | `/services/headless-commerce/`         | `/pt-br/servicos/commerce-headless/`          |
-| Adobe Experience Manager    | `/services/adobe-experience-manager/`  | `/pt-br/servicos/adobe-experience-manager/`   |
-| Performance & Accessibility | `/services/performance-accessibility/` | `/pt-br/servicos/performance-acessibilidade/` |
-| How we work                 | `/how-we-work/`                        | `/pt-br/como-trabalhamos/`                    |
-| Work                        | `/work/`                               | `/pt-br/trabalhos/`                           |
-| Blog index                  | `/blog/`                               | `/pt-br/blog/`                                |
-| Blog post                   | `/blog/[slug]/`                        | `/pt-br/blog/[slug]/`                         |
-| Contact                     | `/contact/`                            | `/pt-br/contato/`                             |
-| 404 (noindex)               | `/404/`                                | `/pt-br/404/`                                 |
+| Page                        | English (default)                      | Português (BR)                                   |
+| --------------------------- | -------------------------------------- | ------------------------------------------------ |
+| Home                        | `/`                                    | `/pt-br/`                                        |
+| Services index              | `/services/`                           | `/pt-br/servicos/`                               |
+| Web Development             | `/services/web-development/`           | `/pt-br/servicos/desenvolvimento-web/`           |
+| Headless Commerce           | `/services/headless-commerce/`         | `/pt-br/servicos/commerce-headless/`             |
+| Adobe Experience Manager    | `/services/adobe-experience-manager/`  | `/pt-br/servicos/adobe-experience-manager/`      |
+| Performance & Accessibility | `/services/performance-accessibility/` | `/pt-br/servicos/performance-acessibilidade/`    |
+| How we work                 | `/how-we-work/`                        | `/pt-br/como-trabalhamos/`                       |
+| Work index                  | `/work/`                               | `/pt-br/trabalhos/`                              |
+| Global AEM Platform         | `/work/global-aem-platform/`           | `/pt-br/trabalhos/plataforma-global-aem/`        |
+| Headless Commerce Case      | `/work/headless-commerce-storefront/`  | `/pt-br/trabalhos/storefront-commerce-headless/` |
+| Static Font CDN Case        | `/work/static-font-cdn/`               | `/pt-br/trabalhos/cdn-estatica-de-fontes/`       |
+| Blog index                  | `/blog/`                               | `/pt-br/blog/`                                   |
+| Blog post                   | `/blog/[slug]/`                        | `/pt-br/blog/[slug]/`                            |
+| Contact                     | `/contact/`                            | `/pt-br/contato/`                                |
+| 404 (noindex)               | `/404/`                                | `/pt-br/404/`                                    |
 
 - Every page emits `canonical`, `hreflang` alternates (`en`, `pt-BR`, `x-default` → EN), localized Open Graph, and Twitter Card metadata.
 - `sitemap.xml` and `robots.txt` are statically generated at build time covering both locales.

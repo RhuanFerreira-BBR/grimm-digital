@@ -1,6 +1,14 @@
 import { enDictionary } from './en';
 import { ptBrDictionary } from './pt-br';
-import type { Dictionary, Locale, RouteKey, ServiceItem, ServiceKey } from './types';
+import type {
+  Dictionary,
+  Locale,
+  RouteKey,
+  ServiceItem,
+  ServiceKey,
+  WorkCase,
+  WorkKey,
+} from './types';
 
 export type {
   Dictionary,
@@ -11,7 +19,9 @@ export type {
   ServiceItem,
   ServiceKey,
   WorkCase,
+  WorkCaseDetail,
   WorkCategory,
+  WorkKey,
 } from './types';
 
 export const DEFAULT_LOCALE: Locale = 'en';
@@ -21,6 +31,11 @@ export const SERVICE_KEYS: readonly ServiceKey[] = [
   'headless',
   'aem',
   'performance',
+] as const;
+export const WORK_KEYS: readonly WorkKey[] = [
+  'aem-platform',
+  'headless-commerce',
+  'static-font-cdn',
 ] as const;
 
 export const ROUTES: Record<Locale, Record<RouteKey, string>> = {
@@ -57,6 +72,19 @@ export const SERVICE_SLUGS: Record<Locale, Record<ServiceKey, string>> = {
   },
 };
 
+export const WORK_SLUGS: Record<Locale, Record<WorkKey, string>> = {
+  en: {
+    'aem-platform': 'global-aem-platform',
+    'headless-commerce': 'headless-commerce-storefront',
+    'static-font-cdn': 'static-font-cdn',
+  },
+  'pt-br': {
+    'aem-platform': 'plataforma-global-aem',
+    'headless-commerce': 'storefront-commerce-headless',
+    'static-font-cdn': 'cdn-estatica-de-fontes',
+  },
+};
+
 export function getDictionary(locale: Locale): Dictionary {
   return locale === 'pt-br' ? ptBrDictionary : enDictionary;
 }
@@ -75,6 +103,20 @@ export function getServiceByKey(locale: Locale, key: ServiceKey): ServiceItem {
   const found = dict.services.find((item) => item.id === key);
   if (!found) {
     throw new Error(`Unknown service key "${key}" for locale "${locale}"`);
+  }
+  return found;
+}
+
+export function getWorkRoute(locale: Locale, key: WorkKey): string {
+  const slug = WORK_SLUGS[locale][key];
+  return locale === 'pt-br' ? `/pt-br/trabalhos/${slug}/` : `/work/${slug}/`;
+}
+
+export function getWorkByKey(locale: Locale, key: WorkKey): WorkCase {
+  const dict = getDictionary(locale);
+  const found = dict.workCases.find((item) => item.id === key);
+  if (!found) {
+    throw new Error(`Unknown work key "${key}" for locale "${locale}"`);
   }
   return found;
 }

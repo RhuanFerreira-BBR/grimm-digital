@@ -2,7 +2,14 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, getRoute, getServiceByKey, type Locale, type ServiceKey } from '@/lib/i18n';
+import {
+  getDictionary,
+  getRoute,
+  getServiceByKey,
+  getWorkRoute,
+  type Locale,
+  type ServiceKey,
+} from '@/lib/i18n';
 import { buildServiceJsonLd } from '@/lib/seo';
 import { assetPath } from '@/lib/site';
 
@@ -18,7 +25,6 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
   const labels = dict.serviceDetailPage;
 
   const servicesRoute = getRoute(locale, 'services');
-  const workRoute = getRoute(locale, 'work');
   const contactRoute = getRoute(locale, 'contact');
   const relatedWork =
     dict.workCases.find((c) => c.id === detail.relatedWorkId) ?? dict.workCases[0];
@@ -208,7 +214,7 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
             </div>
 
             <Link
-              href={`${workRoute}#${relatedWork.id}`}
+              href={getWorkRoute(locale, relatedWork.id)}
               className="group bg-surface-soft border border-hairline rounded-md p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-6 items-center transition-colors duration-200 hover:border-candle/50"
             >
               <div className="md:col-span-4 border border-hairline rounded-sm overflow-hidden bg-surface">

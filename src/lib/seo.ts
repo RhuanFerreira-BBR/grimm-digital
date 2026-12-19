@@ -4,10 +4,13 @@ import {
   getRoute,
   getServiceByKey,
   getServiceRoute,
+  getWorkByKey,
+  getWorkRoute,
   type Locale,
   type RouteKey,
   type ServiceFaqItem,
   type ServiceKey,
+  type WorkKey,
 } from './i18n';
 import { absoluteUrl, assetPath, CONTACT_EMAIL, SITE_URL } from './site';
 
@@ -125,6 +128,20 @@ export function buildServicePageMetadata(locale: Locale, serviceKey: ServiceKey)
   });
 }
 
+export function buildWorkPageMetadata(locale: Locale, workKey: WorkKey): Metadata {
+  const work = getWorkByKey(locale, workKey);
+  return buildPageMetadata({
+    locale,
+    title: work.detail.metaTitle,
+    description: work.detail.metaDescription,
+    pathname: getWorkRoute(locale, workKey),
+    enPathname: getWorkRoute('en', workKey),
+    ptPathname: getWorkRoute('pt-br', workKey),
+    type: 'article',
+    ogImage: work.image,
+  });
+}
+
 export function buildOrganizationJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
   return {
@@ -204,6 +221,29 @@ export function buildServiceJsonLd(locale: Locale, serviceKey: ServiceKey) {
         name: 'Worldwide (Remote)',
       },
     ],
+  };
+}
+
+export function buildWorkCaseJsonLd(locale: Locale, workKey: WorkKey) {
+  const dict = getDictionary(locale);
+  const work = getWorkByKey(locale, workKey);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: work.title,
+    headline: `${work.detail.headlineStart}${work.detail.headlineEmphasis}${work.detail.headlineEnd}`,
+    description: work.detail.metaDescription,
+    url: absoluteUrl(getWorkRoute(locale, workKey)),
+    inLanguage: dict.htmlLang,
+    image: absoluteUrl(work.image),
+    keywords: work.detail.stackTags.join(', '),
+    about: work.eyebrow,
+    creator: {
+      '@type': 'Organization',
+      name: dict.brand.name,
+      url: SITE_URL,
+      email: CONTACT_EMAIL,
+    },
   };
 }
 

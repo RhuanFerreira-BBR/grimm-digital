@@ -13,7 +13,7 @@ Typography carries more brand weight than almost any other layer of an interface
 
 The problem rarely lives in the typeface itself. It lives in how fonts are packaged and delivered. Most teams drop a third-party stylesheet link into `<head>` or host raw desktop font files straight from an application origin and never revisit the decision. When traffic crosses regions or mobile connections degrade, that casual choice turns into a recurring rendering tax.
 
-In this note, we walk through the static font CDN architecture we use in [performance and accessibility engagements](/services/performance-accessibility/) and in our [Static Font CDN work](/work/#static-font-cdn): self-hosted WOFF2 subsets, immutable URL versioning, edge cache discipline, metric-matched fallbacks, and selective preloading.
+In this note, we walk through the static font CDN architecture we use in [performance and accessibility engagements](/services/performance-accessibility/) and in our [Static Font CDN work](/work/static-font-cdn/): self-hosted WOFF2 subsets, immutable URL versioning, edge cache discipline, metric-matched fallbacks, and selective preloading.
 
 ## Why Third-Party Font Chains Stall First Paint
 

@@ -764,10 +764,47 @@ export const enDictionary: Dictionary = {
       architecture:
         'We unified dozens of regional web properties for global consumer brands under a single library of editorial blocks on Adobe Experience Manager with Edge Delivery Services and automated edge publishing.',
       problem: 'Duplicated codebases across markets and slow publishing cycles for regional teams.',
-      stack: 'AEM Cloud Service, Edge Delivery, TypeScript, and Web Components.',
+      stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
       imageAlt:
         'Woodcut engraving of an armillary sphere and gothic arches symbolizing global web architecture',
+      detail: {
+        metaTitle: 'Global AEM Platform Case Study — Grimm',
+        metaDescription:
+          'How Grimm unified dozens of regional AEM properties under one reusable Edge Delivery Services block library with accessibility, performance budgets, and editorial governance.',
+        headlineStart: 'One block library, ',
+        headlineEmphasis: 'every',
+        headlineEnd: ' market.',
+        context:
+          'A global consumer brand operated dozens of regional properties on Adobe Experience Manager, each with its own duplicated components, local workarounds and slow publishing cycles for local teams.',
+        problemFull:
+          'The same editorial patterns were rebuilt market by market. A fix in one country did not reach the others, brand consistency depended on manual review, and local editors waited on development for changes that should have been authoring tasks.',
+        architectureFull:
+          'We unified the properties under a single reusable block library on AEM with Edge Delivery Services: semantic, accessible blocks authored from documents, localized taxonomies, and governance rules that let local teams publish within brand guardrails without touching code.',
+        decisions: [
+          'Blocks as the unit of reuse, not page templates, so markets compose pages without forking components.',
+          'Accessibility and performance budgets enforced per block, not audited after launch.',
+          'Editorial governance designed with the content team: what is global, what is local, and who can change each.',
+        ],
+        stackFull:
+          'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
+        stackTags: [
+          'AEM Cloud Service',
+          'Edge Delivery Services',
+          'TypeScript',
+          'Web Components',
+          'GraphQL',
+        ],
+        outcome:
+          'One library to maintain instead of dozens of variants, local teams publishing without development tickets for routine changes, and a consistent editorial experience across markets and languages.',
+        relatedServiceKey: 'aem',
+        ctaTitleStart: 'Running AEM across ',
+        ctaTitleEmphasis: 'markets',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Share your current AEM footprint and editorial bottlenecks. You talk directly to the engineers who architect and build block libraries.',
+        ctaButton: 'Talk to Grimm',
+      },
     },
     {
       id: 'headless-commerce',
@@ -783,10 +820,40 @@ export const enDictionary: Dictionary = {
         'Decoupled storefront built over the Shopify Storefront GraphQL API with a React and TypeScript interface, selective collection caching, and asynchronous ERP catalog synchronization.',
       problem:
         'A rigid monolithic theme unable to support faceted search and multi-dimensional product variants.',
-      stack: 'Shopify Plus, Storefront GraphQL, React, TypeScript, and Node.js.',
+      stack: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
       image: '/images/plates/plate-commerce-scale.webp',
       imageAlt:
         'Woodcut engraving of a merchant balance scale and precision gears symbolizing headless commerce',
+      detail: {
+        metaTitle: 'Headless Commerce Storefront Case Study — Grimm',
+        metaDescription:
+          'A decoupled Shopify Storefront API architecture built in React, TypeScript, and Node.js with taxonomy-driven faceted search and editorial campaign publishing.',
+        headlineStart: 'A storefront as fast as the ',
+        headlineEmphasis: 'brand',
+        headlineEnd: ' is bold.',
+        context:
+          'A commerce operation on Shopify had outgrown its theme: extensive catalog, faceted search and complex variants squeezed into a monolithic template that fought every design decision.',
+        problemFull:
+          'The theme could not sustain the catalog structure or the editorial identity. Search and filtering were slow and limited, variant logic was fragile, and every campaign page required theme surgery.',
+        architectureFull:
+          'A decoupled storefront on the Shopify Storefront API: React and TypeScript frontend, GraphQL for catalog and cart, Node.js services for integrations, and an editorial layer that lets marketing publish campaign pages without developer involvement.',
+        decisions: [
+          'Storefront API as the single source of commerce truth; no duplicated product data in the frontend.',
+          'Faceted search designed around the real catalog taxonomy, not generic filters.',
+          'Performance budget per route, with image and font strategy decided before the first component.',
+        ],
+        stackFull: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
+        stackTags: ['Shopify', 'Storefront GraphQL API', 'React', 'TypeScript', 'Node.js'],
+        outcome:
+          'A storefront that carries the brand identity without theme limitations, fluid navigation across an extensive catalog, and campaign pages published by marketing instead of queued for development.',
+        relatedServiceKey: 'headless',
+        ctaTitleStart: 'Outgrowing your Shopify ',
+        ctaTitleEmphasis: 'theme',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Tell us about your catalog, variants, and storefront bottlenecks. We help decide where headless genuinely pays off—and build it cleanly.',
+        ctaButton: 'Talk to Grimm',
+      },
     },
     {
       id: 'static-font-cdn',
@@ -802,10 +869,40 @@ export const enDictionary: Dictionary = {
         'Dedicated edge infrastructure serving proprietary typefaces with hash-versioned immutable caching, unicode-range WOFF2 subsetting, and metric-adjusted fallbacks with zero render blocking.',
       problem:
         'Layout shift (CLS) and delayed first paint caused by heavy font files served from origin.',
-      stack: 'Edge CDN, WOFF2, immutable Cache-Control, and HTTP/3.',
+      stack: 'Edge CDN, WOFF2, immutable Cache-Control, HTTP/3.',
       image: '/images/plates/plate-fonts-compass.webp',
       imageAlt:
         'Woodcut engraving of movable printing type and a compass rose symbolizing global font distribution',
+      detail: {
+        metaTitle: 'Static Font CDN Case Study — Grimm',
+        metaDescription:
+          'A dedicated edge font CDN serving 80 WOFF2 font faces across 26 families with immutable one-year caching, subsetting, and zero layout shift.',
+        headlineStart: 'Typography without the ',
+        headlineEmphasis: 'layout shift',
+        headlineEnd: '.',
+        context:
+          'Multiple brand sites loaded proprietary web fonts from origin servers, paying for it in layout shift, slow first paint and inconsistent caching across properties.',
+        problemFull:
+          'Heavy font files served from origin caused CLS and delayed text rendering, and every site solved it differently, so no fix ever propagated.',
+        architectureFull:
+          'A dedicated static font CDN: 80 font faces across 26 families, WOFF2 subsetting, served from the edge with immutable one-year cache headers and tag-pinned versions, consumed by every property from a single shared source.',
+        decisions: [
+          'Immutable caching with versioned URLs, so fonts are downloaded once and never revalidated.',
+          'Subsetting per family and weight, shipping only the glyphs each language actually needs.',
+          'One shared source for all properties, ending per-site font drift.',
+        ],
+        stackFull: 'Edge CDN, WOFF2, immutable Cache-Control, HTTP/3.',
+        stackTags: ['Edge CDN', 'WOFF2', 'Immutable Cache-Control', 'HTTP/3'],
+        outcome:
+          'Fonts stop being a performance variable: no layout shift from late font swaps, faster first paint, and one place to update a family for every site at once.',
+        relatedServiceKey: 'performance',
+        ctaTitleStart: 'Fonts slowing your pages ',
+        ctaTitleEmphasis: 'down',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Share your current typography and Core Web Vitals challenges. We audit the rendering path and engineer a permanent fix.',
+        ctaButton: 'Talk to Grimm',
+      },
     },
   ],
   workPage: {
@@ -826,6 +923,27 @@ export const enDictionary: Dictionary = {
       problem: 'PROBLEM',
       architecture: 'ARCHITECTURE',
       stack: 'STACK',
+      readCaseCta: 'Read full case study',
+    },
+    detailLabels: {
+      backToWork: 'All work',
+      contextEyebrow: '01 // CONTEXT',
+      contextTitle: 'Context',
+      problemEyebrow: '02 // PROBLEM',
+      problemTitle: 'The technical bottleneck',
+      architectureEyebrow: '03 // ARCHITECTURE',
+      architectureTitle: 'Architecture',
+      decisionsEyebrow: '04 // TRADE-OFFS',
+      decisionsTitle: 'Decisions that mattered',
+      stackEyebrow: '05 // STACK',
+      stackTitle: 'Stack in operation',
+      outcomeEyebrow: '06 // OUTCOME',
+      outcomeTitle: 'Outcome',
+      relatedServiceEyebrow: '07 // RELATED DISCIPLINE',
+      relatedServiceTitle: 'Explore the underlying service',
+      relatedServiceCta: 'Read service chapter',
+      closingEyebrow: 'EPILOGUE — CONTACT',
+      closingSealCaption: 'SEAL OF AUTHORSHIP',
     },
     emptyState: 'No cases match this filter.',
     closingEyebrow: 'EPILOGUE — NEXT CHAPTER',

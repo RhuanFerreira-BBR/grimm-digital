@@ -3,7 +3,9 @@ import {
   getBlogPostRoute,
   getRoute,
   getServiceRoute,
+  getWorkRoute,
   SERVICE_KEYS,
+  WORK_KEYS,
   type RouteKey,
 } from '@/lib/i18n';
 import { absoluteUrl, assetPath } from '@/lib/site';
@@ -72,6 +74,29 @@ function buildEntries(): SitemapEntry[] {
     ];
   });
 
+  const workEntries: SitemapEntry[] = WORK_KEYS.flatMap((key) => {
+    const enUrl = absoluteUrl(getWorkRoute('en', key));
+    const ptUrl = absoluteUrl(getWorkRoute('pt-br', key));
+    const alternates = { en: enUrl, ptBr: ptUrl, xDefault: enUrl };
+
+    return [
+      {
+        url: enUrl,
+        lastModified: buildDate,
+        changeFrequency: 'monthly',
+        priority: '0.85',
+        alternates,
+      },
+      {
+        url: ptUrl,
+        lastModified: buildDate,
+        changeFrequency: 'monthly',
+        priority: '0.85',
+        alternates,
+      },
+    ];
+  });
+
   const enPosts: SitemapEntry[] = getAllPosts('en').map((post) => {
     const enUrl = absoluteUrl(getBlogPostRoute('en', post.slug));
     const ptUrl = post.translationSlug
@@ -100,7 +125,7 @@ function buildEntries(): SitemapEntry[] {
     };
   });
 
-  return [...staticEntries, ...serviceEntries, ...enPosts, ...ptPosts];
+  return [...staticEntries, ...serviceEntries, ...workEntries, ...enPosts, ...ptPosts];
 }
 
 export function GET() {
