@@ -105,7 +105,7 @@ function buildEntries(): SitemapEntry[] {
 
 export function GET() {
   const entries = buildEntries();
-  const xslHref = escapeXml(assetPath('/sitemap.xsl'));
+  const cssHref = escapeXml(assetPath('/sitemap.css'));
 
   const urlsXml = entries
     .map(
@@ -122,7 +122,7 @@ export function GET() {
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="${xslHref}"?>
+<?xml-stylesheet type="text/css" href="${cssHref}"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlsXml}
 </urlset>

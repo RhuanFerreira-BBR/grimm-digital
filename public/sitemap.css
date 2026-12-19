@@ -1,0 +1,92 @@
+@namespace s 'http://www.sitemaps.org/schemas/sitemap/0.9';
+@namespace xhtml 'http://www.w3.org/1999/xhtml';
+
+:root {
+  background-color: #0a0a0b;
+  color: #ede6da;
+}
+
+s|urlset {
+  display: block;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  background-color: #0a0a0b;
+  color: #ede6da;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+s|urlset::before {
+  content: 'GRIMM // XML SITEMAP — GRIMMDEV.COM';
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9a441;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #2a2927;
+}
+
+s|url {
+  display: block;
+  background-color: #121214;
+  border: 1px solid #2a2927;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+s|loc {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: #ede6da;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+xhtml|link {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #969086;
+  margin: 2px 0;
+  word-break: break-all;
+}
+
+xhtml|link::before {
+  content: attr(hreflang) ' → ' attr(href);
+}
+
+s|lastmod,
+s|changefreq,
+s|priority {
+  display: inline-block;
+  margin-top: 10px;
+  margin-right: 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #aba49a;
+}
+
+s|lastmod::before {
+  content: 'LASTMOD ';
+  color: #d9a441;
+}
+
+s|changefreq::before {
+  content: 'FREQ ';
+  color: #d9a441;
+}
+
+s|priority::before {
+  content: 'PRIORITY ';
+  color: #d9a441;
+}
