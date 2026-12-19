@@ -35,6 +35,16 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   reactStrictMode: true,
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.grimmdev.com' }],
+        destination: 'https://grimmdev.com/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

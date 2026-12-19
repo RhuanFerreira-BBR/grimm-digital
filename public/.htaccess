@@ -1,6 +1,13 @@
 # Grimm — Apache / Hostinger Security Headers & Static Routing
 # Preserves any host-managed Content-Security-Policy without overwriting it.
 
+# Canonical host redirect: www.grimmdev.com -> grimmdev.com (301, preserves path & query string)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.grimmdev\.com$ [NC]
+  RewriteRule ^(.*)$ https://grimmdev.com/$1 [R=301,L]
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
