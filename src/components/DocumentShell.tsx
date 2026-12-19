@@ -8,7 +8,7 @@ interface DocumentShellProps {
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
-const PLAUSIBLE_INIT_SCRIPT = `window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init();`;
+const GTM_INIT_SCRIPT = `window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
 
 export function DocumentShell({ locale, children }: DocumentShellProps) {
   const dict = getDictionary(locale);
@@ -18,8 +18,8 @@ export function DocumentShell({ locale, children }: DocumentShellProps) {
       {IS_PRODUCTION ? (
         // eslint-disable-next-line @next/next/no-head-element
         <head>
-          <script async src="https://plausible.io/js/pa-Adf8EIh-rbbpblaARPHMx.js" />
-          <script dangerouslySetInnerHTML={{ __html: PLAUSIBLE_INIT_SCRIPT }} />
+          <script dangerouslySetInnerHTML={{ __html: GTM_INIT_SCRIPT }} />
+          <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCMLJZ7P" />
         </head>
       ) : null}
       <body className="bg-surface text-bone font-body antialiased relative min-h-screen">

@@ -91,7 +91,7 @@ See `.env.example`:
 - `NEXT_PUBLIC_FORMSPREE_ENDPOINT` — Formspree POST endpoint (default: `https://formspree.io/f/xbgyapql`).
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` — Optional WhatsApp number with country code (e.g. `+5551999999999`). Renders a discreet channel link on the Contact page and Footer when set; renders nothing when empty.
 
-> **Analytics:** Plausible Analytics is embedded in the root layout `<head>` via its script-based setup (`pa-Adf8EIh-rbbpblaARPHMx.js`) and loads **only in production builds** (`NODE_ENV === 'production'`), never in local development. No cookie banner is required.
+> **Analytics:** Google Tag Manager / GA4 (`GTM-WCMLJZ7P`) is embedded in the root layout `<head>` and loads **only in production builds** (`NODE_ENV === 'production'`), never in local development.
 
 ---
 
