@@ -13,6 +13,7 @@ export const enDictionary: Dictionary = {
   nav: {
     home: 'Home',
     services: 'Services',
+    howWeWork: 'How we work',
     work: 'Work',
     blog: 'Blog',
     contact: 'Contact',
@@ -26,8 +27,9 @@ export const enDictionary: Dictionary = {
     mobileChapters: {
       home: 'Prologue. Home',
       services: 'I. Services',
+      howWeWork: 'V. How we work',
       work: 'IV. Work',
-      blog: 'V. Engineering Journal',
+      blog: 'Journal. Blog',
       contact: 'Epilogue. Contact',
     },
   },
@@ -41,6 +43,11 @@ export const enDictionary: Dictionary = {
       title: 'Services — Grimm',
       description:
         'Grimm services: React and TypeScript web engineering, headless commerce with Shopify, Adobe Experience Manager (AEM), and performance & accessibility audits.',
+    },
+    howWeWork: {
+      title: 'How We Work — Grimm',
+      description:
+        'Remote by design, direct by default. Learn about Grimm engagement models, four-act delivery method, timezone overlap from Porto Alegre (UTC-3), communication, and FAQ.',
     },
     work: {
       title: 'Work — Grimm',
@@ -619,6 +626,129 @@ export const enDictionary: Dictionary = {
     closingBody:
       'Tell us about your stack, constraints, and goals. Direct conversation with engineering—no intermediaries.',
     closingCta: 'Talk to Grimm',
+  },
+  howWeWorkPage: {
+    eyebrow: 'CHAPTER V — HOW WE WORK',
+    titleStart: 'Remote by design, ',
+    titleEmphasis: 'direct',
+    titleEnd: ' by default.',
+    subcopy:
+      'Grimm is an independent software engineering studio based in Porto Alegre, Brazil. You work directly with the engineers who architect and build your project. No account layers, no handoffs into the dark.',
+    whereWeAre: {
+      eyebrow: '01 // LOCATION & TIMEZONE',
+      title: 'Where we are',
+      body: 'Porto Alegre, Brazil (UTC-3). That means full overlap with US Eastern working hours and a comfortable afternoon overlap with Europe. Daily communication in English or Portuguese, your choice.',
+      specs: [
+        { label: 'BASE', value: 'Porto Alegre, Brazil' },
+        { label: 'TIMEZONE', value: 'UTC-3 (US Eastern & Europe overlap)' },
+        { label: 'LANGUAGES', value: 'English · Portuguese' },
+        { label: 'INVOICING', value: 'BRL · USD · EUR (Bank transfer / Wise)' },
+      ],
+    },
+    engagementModels: {
+      eyebrow: '02 // ENGAGEMENT',
+      title: 'Engagement models',
+      items: [
+        {
+          number: '01 // MILESTONES',
+          title: 'Project-based',
+          description:
+            'A defined scope, architecture first, delivered in milestones. Best for new builds, migrations and redesigns.',
+        },
+        {
+          number: '02 // ONGOING · MIN. 10H/WK',
+          title: 'Dedicated capacity',
+          description:
+            'A weekly allocation of engineering time for ongoing product work, evolution and support. Minimum allocation of 10 hours per week.',
+        },
+        {
+          number: '03 // DIAGNOSTIC',
+          title: 'Technical audit',
+          description:
+            'A focused review of performance, accessibility, architecture or AEM/Shopify setup, with a prioritized action plan.',
+        },
+      ],
+    },
+    howProjectRuns: {
+      eyebrow: '03 // PROCESS',
+      title: 'How a project runs',
+      acts: [
+        {
+          act: 'ACT I',
+          title: 'Listen & Cut',
+          description: 'We map the real bottleneck and lock an exact scope.',
+        },
+        {
+          act: 'ACT II',
+          title: 'Architecture',
+          description:
+            'Tokens, data flows and technical boundaries defined before the first line of code.',
+        },
+        {
+          act: 'ACT III',
+          title: 'Forge & Code',
+          description:
+            'Continuous implementation with weekly demos and performance/accessibility reviews.',
+        },
+        {
+          act: 'ACT IV',
+          title: 'Delivery',
+          description:
+            'Clean deployment, documentation, and full autonomy for your team. No lock-in.',
+        },
+      ],
+    },
+    communication: {
+      eyebrow: '04 // RHYTHM',
+      title: 'Communication',
+      items: [
+        'Async-first: written updates, recorded demos, clear tickets.',
+        'Weekly live checkpoint in your timezone.',
+        'Direct channel with the engineers, not a support queue.',
+        'Response within one business day.',
+      ],
+    },
+    whatWeNeed: {
+      eyebrow: '05 // PARTNERSHIP',
+      title: 'What we need from you',
+      body: 'A decision-maker available for weekly checkpoints, access to the current platform and analytics, and honesty about deadlines. We bring the rest.',
+    },
+    faq: {
+      eyebrow: '06 // QUESTIONS',
+      title: 'FAQ',
+      items: [
+        {
+          question: 'Do you work with clients outside Brazil?',
+          answer:
+            'Yes. Brazil and abroad are equally our market. We invoice in BRL, USD or EUR, by bank transfer or Wise.',
+        },
+        {
+          question: 'Which languages do you work in?',
+          answer: 'English and Portuguese, daily.',
+        },
+        {
+          question: 'Do you sign NDAs?',
+          answer: 'Yes, before any access to your systems.',
+        },
+        {
+          question: 'Who owns the code?',
+          answer: 'You do. Repository, documentation and credentials are handed over at delivery.',
+        },
+        {
+          question: 'Can you join an existing team?',
+          answer: 'Yes, as dedicated capacity embedded in your rituals and tooling.',
+        },
+      ],
+    },
+    closing: {
+      eyebrow: 'EPILOGUE — CONTACT',
+      sealCaption: 'SEAL OF AUTHORSHIP',
+      titleStart: 'Ready to write the next ',
+      titleEmphasis: 'chapter',
+      titleEnd: '?',
+      body: 'Share the context behind your product, store, or platform. You speak directly with the engineers who will architect and build it.',
+      cta: 'Start a project',
+    },
   },
   workCases: [
     {

@@ -27,6 +27,7 @@ export const ROUTES: Record<Locale, Record<RouteKey, string>> = {
   en: {
     home: '/',
     services: '/services/',
+    howWeWork: '/how-we-work/',
     work: '/work/',
     blog: '/blog/',
     contact: '/contact/',
@@ -34,6 +35,7 @@ export const ROUTES: Record<Locale, Record<RouteKey, string>> = {
   'pt-br': {
     home: '/pt-br/',
     services: '/pt-br/servicos/',
+    howWeWork: '/pt-br/como-trabalhamos/',
     work: '/pt-br/trabalhos/',
     blog: '/pt-br/blog/',
     contact: '/pt-br/contato/',

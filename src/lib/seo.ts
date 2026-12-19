@@ -6,6 +6,7 @@ import {
   getServiceRoute,
   type Locale,
   type RouteKey,
+  type ServiceFaqItem,
   type ServiceKey,
 } from './i18n';
 import { absoluteUrl, assetPath, CONTACT_EMAIL, SITE_URL } from './site';
@@ -203,6 +204,21 @@ export function buildServiceJsonLd(locale: Locale, serviceKey: ServiceKey) {
         name: 'Worldwide (Remote)',
       },
     ],
+  };
+}
+
+export function buildFaqPageJsonLd(items: ServiceFaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 }
 

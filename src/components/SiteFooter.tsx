@@ -54,6 +54,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
               {(
                 [
                   { key: 'services', label: dict.nav.services },
+                  { key: 'howWeWork', label: dict.nav.howWeWork },
                   { key: 'work', label: dict.nav.work },
                   { key: 'blog', label: dict.nav.blog },
                   { key: 'contact', label: dict.nav.contact },

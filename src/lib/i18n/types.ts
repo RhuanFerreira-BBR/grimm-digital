@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'pt-br';
 
-export type RouteKey = 'home' | 'services' | 'work' | 'blog' | 'contact';
+export type RouteKey = 'home' | 'services' | 'howWeWork' | 'work' | 'blog' | 'contact';
 
 export type ServiceKey = 'web' | 'headless' | 'aem' | 'performance';
 
@@ -80,6 +80,7 @@ export interface Dictionary {
   nav: {
     home: string;
     services: string;
+    howWeWork: string;
     work: string;
     blog: string;
     contact: string;
@@ -93,6 +94,7 @@ export interface Dictionary {
     mobileChapters: {
       home: string;
       services: string;
+      howWeWork: string;
       work: string;
       blog: string;
       contact: string;
@@ -101,6 +103,7 @@ export interface Dictionary {
   meta: {
     home: { title: string; description: string };
     services: { title: string; description: string };
+    howWeWork: { title: string; description: string };
     work: { title: string; description: string };
     blog: { title: string; description: string };
     contact: { title: string; description: string };
@@ -215,6 +218,53 @@ export interface Dictionary {
     closingTitleEnd: string;
     closingBody: string;
     closingCta: string;
+  };
+  howWeWorkPage: {
+    eyebrow: string;
+    titleStart: string;
+    titleEmphasis: string;
+    titleEnd: string;
+    subcopy: string;
+    whereWeAre: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      specs: { label: string; value: string }[];
+    };
+    engagementModels: {
+      eyebrow: string;
+      title: string;
+      items: { number: string; title: string; description: string }[];
+    };
+    howProjectRuns: {
+      eyebrow: string;
+      title: string;
+      acts: MethodAct[];
+    };
+    communication: {
+      eyebrow: string;
+      title: string;
+      items: string[];
+    };
+    whatWeNeed: {
+      eyebrow: string;
+      title: string;
+      body: string;
+    };
+    faq: {
+      eyebrow: string;
+      title: string;
+      items: ServiceFaqItem[];
+    };
+    closing: {
+      eyebrow: string;
+      sealCaption: string;
+      titleStart: string;
+      titleEmphasis: string;
+      titleEnd: string;
+      body: string;
+      cta: string;
+    };
   };
   workCases: WorkCase[];
   workPage: {

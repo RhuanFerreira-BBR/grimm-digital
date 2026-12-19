@@ -13,6 +13,7 @@ export const ptBrDictionary: Dictionary = {
   nav: {
     home: 'Início',
     services: 'Serviços',
+    howWeWork: 'Como trabalhamos',
     work: 'Trabalhos',
     blog: 'Blog',
     contact: 'Contato',
@@ -26,8 +27,9 @@ export const ptBrDictionary: Dictionary = {
     mobileChapters: {
       home: 'Prólogo. Início',
       services: 'I. Serviços',
+      howWeWork: 'V. Como trabalhamos',
       work: 'IV. Trabalhos',
-      blog: 'V. Diário técnico',
+      blog: 'Diário. Blog',
       contact: 'Epílogo. Contato',
     },
   },
@@ -41,6 +43,11 @@ export const ptBrDictionary: Dictionary = {
       title: 'Serviços — Grimm',
       description:
         'Serviços da Grimm: desenvolvimento web em React e TypeScript, e-commerce headless com Shopify, Adobe Experience Manager (AEM) e auditoria de performance e acessibilidade.',
+    },
+    howWeWork: {
+      title: 'Como Trabalhamos — Grimm',
+      description:
+        'Remoto por desenho, direto por padrão. Conheça os modelos de contratação da Grimm, processo em quatro atos, fuso de Porto Alegre (UTC-3), comunicação e perguntas frequentes.',
     },
     work: {
       title: 'Trabalhos — Grimm',
@@ -613,6 +620,128 @@ export const ptBrDictionary: Dictionary = {
     closingBody:
       'Envie o contexto técnico, stack atual e objetivos do projeto. Conversa direta com engenharia, sem intermediários.',
     closingCta: 'Falar com a Grimm',
+  },
+  howWeWorkPage: {
+    eyebrow: 'CAPÍTULO V — COMO TRABALHAMOS',
+    titleStart: 'Remoto por desenho, ',
+    titleEmphasis: 'direto',
+    titleEnd: ' por padrão.',
+    subcopy:
+      'A Grimm é um estúdio independente de engenharia de software em Porto Alegre, Brasil. Você trabalha direto com os engenheiros que arquitetam e constroem o seu projeto. Sem camadas de atendimento, sem repasse para o escuro.',
+    whereWeAre: {
+      eyebrow: '01 // BASE & FUSO HORÁRIO',
+      title: 'Onde estamos',
+      body: 'Porto Alegre, Brasil (UTC-3). Sobreposição total com o horário comercial da costa leste dos EUA e uma tarde confortável com a Europa. Comunicação diária em português ou inglês, você escolhe.',
+      specs: [
+        { label: 'SEDE', value: 'Porto Alegre, Brasil' },
+        { label: 'FUSO HORÁRIO', value: 'UTC-3 (Costa Leste EUA & Europa)' },
+        { label: 'IDIOMAS', value: 'Português · Inglês' },
+        { label: 'FATURAMENTO', value: 'BRL · USD · EUR (Transferência / Wise)' },
+      ],
+    },
+    engagementModels: {
+      eyebrow: '02 // CONTRATAÇÃO',
+      title: 'Modelos de contratação',
+      items: [
+        {
+          number: '01 // MARCOS',
+          title: 'Projeto fechado',
+          description:
+            'Escopo definido, arquitetura primeiro, entrega em marcos. Ideal para builds novos, migrações e redesigns.',
+        },
+        {
+          number: '02 // CONTÍNUO · MÍN. 10H/SEM',
+          title: 'Capacidade dedicada',
+          description:
+            'Alocação semanal de engenharia para evolução contínua de produto e suporte. Alocação mínima de 10 horas por semana.',
+        },
+        {
+          number: '03 // DIAGNÓSTICO',
+          title: 'Auditoria técnica',
+          description:
+            'Revisão focada de performance, acessibilidade, arquitetura ou setup AEM/Shopify, com plano de ação priorizado.',
+        },
+      ],
+    },
+    howProjectRuns: {
+      eyebrow: '03 // PROCESSO',
+      title: 'Como um projeto anda',
+      acts: [
+        {
+          act: 'ATO I',
+          title: 'Escuta & Corte',
+          description: 'Mapeamos o gargalo real e fechamos o escopo exato.',
+        },
+        {
+          act: 'ATO II',
+          title: 'Arquitetura',
+          description:
+            'Tokens, fluxos de dados e limites técnicos definidos antes da primeira linha de código.',
+        },
+        {
+          act: 'ATO III',
+          title: 'Forja & Código',
+          description:
+            'Implementação contínua com demos semanais e revisões de performance e acessibilidade.',
+        },
+        {
+          act: 'ATO IV',
+          title: 'Entrega',
+          description: 'Deploy limpo, documentação e autonomia total para o seu time. Sem lock-in.',
+        },
+      ],
+    },
+    communication: {
+      eyebrow: '04 // RITMO',
+      title: 'Comunicação',
+      items: [
+        'Async-first: atualizações escritas, demos gravadas, tickets claros.',
+        'Checkpoint semanal ao vivo no seu fuso.',
+        'Canal direto com os engenheiros, não fila de suporte.',
+        'Resposta em até um dia útil.',
+      ],
+    },
+    whatWeNeed: {
+      eyebrow: '05 // PARCERIA',
+      title: 'O que precisamos de você',
+      body: 'Uma pessoa decisora disponível nos checkpoints semanais, acesso à plataforma atual e ao analytics, e honestidade sobre prazos. O resto é com a gente.',
+    },
+    faq: {
+      eyebrow: '06 // PERGUNTAS FREQUENTES',
+      title: 'Perguntas frequentes',
+      items: [
+        {
+          question: 'Vocês atendem clientes fora do Brasil?',
+          answer:
+            'Sim. Brasil e exterior são igualmente nosso mercado. Faturamos em BRL, USD ou EUR, por transferência bancária ou Wise.',
+        },
+        {
+          question: 'Em quais idiomas vocês trabalham?',
+          answer: 'Português e inglês, diariamente.',
+        },
+        {
+          question: 'Vocês assinam NDA?',
+          answer: 'Sim, antes de qualquer acesso aos seus sistemas.',
+        },
+        {
+          question: 'De quem é o código?',
+          answer: 'Seu. Repositório, documentação e credenciais são entregues ao final.',
+        },
+        {
+          question: 'Vocês entram em um time existente?',
+          answer: 'Sim, como capacidade dedicada dentro dos rituais e ferramentas do seu time.',
+        },
+      ],
+    },
+    closing: {
+      eyebrow: 'EPÍLOGO — CONTATO',
+      sealCaption: 'SELO DE AUTORIA',
+      titleStart: 'Pronto para escrever o próximo ',
+      titleEmphasis: 'capítulo',
+      titleEnd: '?',
+      body: 'Compartilhe o contexto do seu produto, loja ou plataforma. Conversamos direto com quem vai arquitetar e construir a solução.',
+      cta: 'Começar um projeto',
+    },
   },
   workCases: [
     {

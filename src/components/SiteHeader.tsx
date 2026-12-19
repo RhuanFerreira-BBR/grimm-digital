@@ -33,6 +33,8 @@ function buildStaticAlternateMap(): Record<string, { en: string; 'pt-br': string
     '/pt-br/': { en: '/', 'pt-br': '/pt-br/' },
     '/services/': { en: '/services/', 'pt-br': '/pt-br/servicos/' },
     '/pt-br/servicos/': { en: '/services/', 'pt-br': '/pt-br/servicos/' },
+    '/how-we-work/': { en: '/how-we-work/', 'pt-br': '/pt-br/como-trabalhamos/' },
+    '/pt-br/como-trabalhamos/': { en: '/how-we-work/', 'pt-br': '/pt-br/como-trabalhamos/' },
     '/work/': { en: '/work/', 'pt-br': '/pt-br/trabalhos/' },
     '/pt-br/trabalhos/': { en: '/work/', 'pt-br': '/pt-br/trabalhos/' },
     '/blog/': { en: '/blog/', 'pt-br': '/pt-br/blog/' },
@@ -128,6 +130,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
 
   const navItems: { key: Exclude<RouteKey, 'home'>; label: string; href: string }[] = [
     { key: 'services', label: dict.nav.services, href: getRoute(locale, 'services') },
+    { key: 'howWeWork', label: dict.nav.howWeWork, href: getRoute(locale, 'howWeWork') },
     { key: 'work', label: dict.nav.work, href: getRoute(locale, 'work') },
     { key: 'blog', label: dict.nav.blog, href: getRoute(locale, 'blog') },
     { key: 'contact', label: dict.nav.contact, href: getRoute(locale, 'contact') },
@@ -172,7 +175,10 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav aria-label={dict.nav.mainAriaLabel} className="hidden md:flex items-center gap-8">
+          <nav
+            aria-label={dict.nav.mainAriaLabel}
+            className="hidden md:flex items-center gap-6 lg:gap-7"
+          >
             {navItems.map((item) => {
               const active = isActive(item.href, item.key);
               return (
@@ -180,7 +186,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
                   key={item.key}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-sm font-medium tracking-[0.01em] py-2 min-h-[44px] inline-flex items-center transition-colors duration-200 rounded-sm ${
+                  className={`text-sm font-medium tracking-[0.01em] py-2 min-h-[44px] inline-flex items-center whitespace-nowrap transition-colors duration-200 rounded-sm ${
                     active
                       ? 'text-candle underline decoration-candle/60 underline-offset-8'
                       : 'text-bone-muted hover:text-candle'
@@ -282,6 +288,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
             [
               { key: 'home', label: dict.nav.mobileChapters.home },
               { key: 'services', label: dict.nav.mobileChapters.services },
+              { key: 'howWeWork', label: dict.nav.mobileChapters.howWeWork },
               { key: 'work', label: dict.nav.mobileChapters.work },
               { key: 'blog', label: dict.nav.mobileChapters.blog },
               { key: 'contact', label: dict.nav.mobileChapters.contact },

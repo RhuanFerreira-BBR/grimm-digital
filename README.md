@@ -31,6 +31,7 @@ English is the default locale at the root; Brazilian Portuguese lives under `/pt
 | Headless Commerce           | `/services/headless-commerce/`         | `/pt-br/servicos/commerce-headless/`          |
 | Adobe Experience Manager    | `/services/adobe-experience-manager/`  | `/pt-br/servicos/adobe-experience-manager/`   |
 | Performance & Accessibility | `/services/performance-accessibility/` | `/pt-br/servicos/performance-acessibilidade/` |
+| How we work                 | `/how-we-work/`                        | `/pt-br/como-trabalhamos/`                    |
 | Work                        | `/work/`                               | `/pt-br/trabalhos/`                           |
 | Blog index                  | `/blog/`                               | `/pt-br/blog/`                                |
 | Blog post                   | `/blog/[slug]/`                        | `/pt-br/blog/[slug]/`                         |

@@ -22,7 +22,7 @@ interface SitemapEntry {
   };
 }
 
-const STATIC_ROUTES: RouteKey[] = ['home', 'services', 'work', 'blog', 'contact'];
+const STATIC_ROUTES: RouteKey[] = ['home', 'services', 'howWeWork', 'work', 'blog', 'contact'];
 
 function escapeXml(value: string): string {
   return value
