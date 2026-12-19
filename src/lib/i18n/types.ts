@@ -2,10 +2,30 @@ export type Locale = 'en' | 'pt-br';
 
 export type RouteKey = 'home' | 'services' | 'work' | 'blog' | 'contact';
 
+export type ServiceKey = 'web' | 'headless' | 'aem' | 'performance';
+
 export type WorkCategory = 'all' | 'aem' | 'headless' | 'performance';
 
+export interface ServiceFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ServiceDetailContent {
+  metaTitle: string;
+  metaDescription: string;
+  serviceType: string;
+  chapterLabel: string;
+  whatItIs: [string, string];
+  whoItIsFor: string[];
+  deliverables: string[];
+  process: MethodAct[];
+  relatedWorkId: string;
+  faq: ServiceFaqItem[];
+}
+
 export interface ServiceItem {
-  id: string;
+  id: ServiceKey;
   roman: string;
   eyebrow: string;
   titlePrefix: string;
@@ -16,6 +36,7 @@ export interface ServiceItem {
   tag: string;
   badge: string;
   subItems: [{ title: string; description: string }, { title: string; description: string }];
+  detail: ServiceDetailContent;
 }
 
 export interface StackCard {
@@ -155,6 +176,7 @@ export interface Dictionary {
     titleEmphasis: string;
     titleEnd: string;
     intro: string;
+    readChapterCta: string;
     plate: {
       caption: string;
       badge: string;
@@ -163,7 +185,35 @@ export interface Dictionary {
       noteBody: string;
     };
     closingEyebrow: string;
-    closingTitle: string;
+    closingSealCaption: string;
+    closingTitleStart: string;
+    closingTitleEmphasis: string;
+    closingTitleEnd: string;
+    closingBody: string;
+    closingCta: string;
+  };
+  serviceDetailPage: {
+    backToServices: string;
+    heroCta: string;
+    whatItIsEyebrow: string;
+    whatItIsTitle: string;
+    whoItIsForEyebrow: string;
+    whoItIsForTitle: string;
+    deliverablesEyebrow: string;
+    deliverablesTitle: string;
+    processEyebrow: string;
+    processTitle: string;
+    relatedWorkEyebrow: string;
+    relatedWorkTitle: string;
+    relatedWorkCta: string;
+    faqEyebrow: string;
+    faqTitle: string;
+    closingEyebrow: string;
+    closingSealCaption: string;
+    closingTitleStart: string;
+    closingTitleEmphasis: string;
+    closingTitleEnd: string;
+    closingBody: string;
     closingCta: string;
   };
   workCases: WorkCase[];
@@ -182,7 +232,11 @@ export interface Dictionary {
     };
     emptyState: string;
     closingEyebrow: string;
-    closingTitle: string;
+    closingSealCaption: string;
+    closingTitleStart: string;
+    closingTitleEmphasis: string;
+    closingTitleEnd: string;
+    closingBody: string;
     closingCta: string;
   };
   blogPage: {
@@ -193,8 +247,6 @@ export interface Dictionary {
     intro: string;
     readArticle: string;
     readingTimeSuffix: string;
-    draftBadge: string;
-    draftBannerTitle: string;
     tocTitle: string;
     backToBlog: string;
     previousPost: string;
@@ -214,6 +266,7 @@ export interface Dictionary {
     titleEnd: string;
     intro: string;
     directChannelsLabel: string;
+    whatsappLabel: string;
     terminal: {
       command: string;
       status: string;
@@ -237,17 +290,31 @@ export interface Dictionary {
     honeypotLabel: string;
     submitLabel: string;
     submittingLabel: string;
-    successMessage: string;
-    errorGeneric: string;
+    successTitle: string;
+    successNextStep: string;
+    backToHomeCta: string;
+    errorPrefix: string;
     validation: {
       nameRequired: string;
       emailInvalid: string;
       projectMin: string;
     };
   };
+  notFound: {
+    eyebrow: string;
+    titleStart: string;
+    titleEmphasis: string;
+    titleEnd: string;
+    body: string;
+    homeCta: string;
+    servicesCta: string;
+    contactCta: string;
+    otherLocaleLabel: string;
+  };
   footer: {
     navigationTitle: string;
     contactTitle: string;
+    whatsappLabel: string;
     domainsNote: string;
     location: string;
   };

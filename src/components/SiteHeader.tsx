@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { getDictionary, getRoute, type Locale, type RouteKey } from '@/lib/i18n';
+import {
+  getDictionary,
+  getRoute,
+  getServiceRoute,
+  SERVICE_KEYS,
+  type Locale,
+  type RouteKey,
+} from '@/lib/i18n';
 import { assetPath, CONTACT_EMAIL, STUDIO_LOCATION_SHORT } from '@/lib/site';
 
 interface SiteHeaderProps {
@@ -20,14 +27,8 @@ function normalizePath(path: string): string {
   return path.endsWith('/') ? path : `${path}/`;
 }
 
-function resolveAlternatePath(
-  rawPathname: string,
-  targetLocale: Locale,
-  blogTranslations: SiteHeaderProps['blogTranslations'],
-): string {
-  const path = normalizePath(rawPathname);
-
-  const exactMap: Record<string, { en: string; 'pt-br': string }> = {
+function buildStaticAlternateMap(): Record<string, { en: string; 'pt-br': string }> {
+  const map: Record<string, { en: string; 'pt-br': string }> = {
     '/': { en: '/', 'pt-br': '/pt-br/' },
     '/pt-br/': { en: '/', 'pt-br': '/pt-br/' },
     '/services/': { en: '/services/', 'pt-br': '/pt-br/servicos/' },
@@ -40,7 +41,26 @@ function resolveAlternatePath(
     '/pt-br/contato/': { en: '/contact/', 'pt-br': '/pt-br/contato/' },
   };
 
-  const mapped = exactMap[path];
+  for (const key of SERVICE_KEYS) {
+    const enPath = getServiceRoute('en', key);
+    const ptPath = getServiceRoute('pt-br', key);
+    map[enPath] = { en: enPath, 'pt-br': ptPath };
+    map[ptPath] = { en: enPath, 'pt-br': ptPath };
+  }
+
+  return map;
+}
+
+const STATIC_ALTERNATE_MAP = buildStaticAlternateMap();
+
+function resolveAlternatePath(
+  rawPathname: string,
+  targetLocale: Locale,
+  blogTranslations: SiteHeaderProps['blogTranslations'],
+): string {
+  const path = normalizePath(rawPathname);
+
+  const mapped = STATIC_ALTERNATE_MAP[path];
   if (mapped) {
     return mapped[targetLocale];
   }
@@ -102,7 +122,6 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  // Close menu if pathname changes
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
@@ -116,7 +135,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
 
   const isActive = (href: string, key: RouteKey) => {
     const target = normalizePath(href);
-    if (key === 'blog') {
+    if (key === 'blog' || key === 'services') {
       return pathname === target || pathname.startsWith(target);
     }
     return pathname === target;
@@ -161,7 +180,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
                   key={item.key}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-sm font-medium tracking-[0.01em] py-2 transition-colors duration-200 rounded-sm ${
+                  className={`text-sm font-medium tracking-[0.01em] py-2 min-h-[44px] inline-flex items-center transition-colors duration-200 rounded-sm ${
                     active
                       ? 'text-candle underline decoration-candle/60 underline-offset-8'
                       : 'text-bone-muted hover:text-candle'
@@ -175,7 +194,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
 
           {/* Right Controls: Language Switcher + CTA + Mobile Menu Trigger */}
           <div className="flex items-center gap-3">
-            {/* Language Switcher EN | PT */}
+            {/* Language Switcher EN | PT (44px touch targets) */}
             <div
               role="group"
               aria-label={dict.nav.languageSwitcherLabel}
@@ -185,7 +204,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
                 href={enHref}
                 hrefLang="en"
                 aria-current={locale === 'en' ? 'true' : undefined}
-                className={`min-h-[38px] min-w-[38px] px-2.5 inline-flex items-center justify-center rounded-[2px] transition-colors duration-200 ${
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] px-2.5 inline-flex items-center justify-center rounded-[2px] transition-colors duration-200 ${
                   locale === 'en'
                     ? 'bg-surface-raised text-candle border border-candle/50'
                     : 'text-bone-muted hover:text-bone'
@@ -200,7 +219,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
                 href={ptHref}
                 hrefLang="pt-BR"
                 aria-current={locale === 'pt-br' ? 'true' : undefined}
-                className={`min-h-[38px] min-w-[38px] px-2.5 inline-flex items-center justify-center rounded-[2px] transition-colors duration-200 ${
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] px-2.5 inline-flex items-center justify-center rounded-[2px] transition-colors duration-200 ${
                   locale === 'pt-br'
                     ? 'bg-surface-raised text-candle border border-candle/50'
                     : 'text-bone-muted hover:text-bone'
@@ -299,7 +318,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
             <Link
               href={enHref}
               onClick={() => setMenuOpen(false)}
-              className={`min-h-[44px] px-3 inline-flex items-center rounded-sm border ${
+              className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-sm border ${
                 locale === 'en'
                   ? 'border-candle text-candle bg-surface-raised'
                   : 'border-hairline text-bone-muted'
@@ -310,7 +329,7 @@ export function SiteHeader({ locale, blogTranslations }: SiteHeaderProps) {
             <Link
               href={ptHref}
               onClick={() => setMenuOpen(false)}
-              className={`min-h-[44px] px-3 inline-flex items-center rounded-sm border ${
+              className={`min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center rounded-sm border ${
                 locale === 'pt-br'
                   ? 'border-candle text-candle bg-surface-raised'
                   : 'border-hairline text-bone-muted'

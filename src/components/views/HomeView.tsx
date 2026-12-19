@@ -4,7 +4,7 @@ import { ContactForm } from '@/components/ContactForm';
 import { DecorativeTerminal } from '@/components/DecorativeTerminal';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { getDictionary, getRoute, getServiceRoute, type Locale } from '@/lib/i18n';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { assetPath, CONTACT_EMAIL } from '@/lib/site';
 
@@ -91,8 +91,8 @@ export function HomeView({ locale }: HomeViewProps) {
             <EngravingPlate
               src="/images/plates/plate-tower-forest.webp"
               alt={dict.home.heroPlate.alt}
-              width={760}
-              height={1013}
+              width={640}
+              height={853}
               aspectClass="aspect-[3/4]"
               caption={dict.home.heroPlate.caption}
               badge={dict.home.heroPlate.badge}
@@ -103,7 +103,7 @@ export function HomeView({ locale }: HomeViewProps) {
         </div>
       </section>
 
-      {/* CHAPTER I: SERVICES (Book Table of Contents) */}
+      {/* CHAPTER I: SERVICES (Book Table of Contents -> individual service pages) */}
       <section id="chapters" className="border-t border-hairline py-12 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <Reveal>
@@ -128,7 +128,7 @@ export function HomeView({ locale }: HomeViewProps) {
             {dict.services.map((service) => (
               <Link
                 key={service.id}
-                href={`${servicesRoute}#${service.id}`}
+                href={getServiceRoute(locale, service.id)}
                 className="group py-6 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-4 items-center transition-colors duration-200 hover:bg-surface-soft px-4 -mx-4 rounded-sm"
               >
                 <div className="md:col-span-1">
@@ -401,7 +401,7 @@ export function HomeView({ locale }: HomeViewProps) {
             <div className="pt-2 flex flex-col gap-1 font-mono text-xs tracking-[0.12em] text-bone-muted">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-sm text-bone hover:text-candle transition-colors duration-200 w-fit"
+                className="text-sm text-bone hover:text-candle transition-colors duration-200 w-fit min-h-[44px] inline-flex items-center"
               >
                 {CONTACT_EMAIL}
               </a>

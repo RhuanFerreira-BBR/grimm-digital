@@ -1,62 +1,80 @@
 ---
-title: 'Building a Static Font CDN That Never Blocks First Paint'
-description: 'How to subset proprietary typefaces into WOFF2, ship immutable cache headers at the edge, and eliminate layout shift with metric-adjusted fallbacks.'
+title: 'Static Font CDN Architecture: Serving Typefaces Without Blocking First Paint'
+description: 'How to move proprietary typefaces off fragile third-party stylesheet chains, subset WOFF2 cleanly for multilingual sites, and keep Cumulative Layout Shift silent.'
 date: '2026-04-12'
 locale: 'en'
 tags: ['Performance', 'Typography', 'Edge CDN']
 cover: '/images/plates/plate-fonts-compass.webp'
 coverAlt: 'Woodcut engraving of movable printing type and a compass rose symbolizing global font distribution'
 coverCaption: 'FIG. 05 — STATIC TYPOGRAPHY AT THE EDGE'
-draftNotice: 'This is a sample draft shipped with the initial Grimm site build. Replace or edit this file in content/blog/en/ before publishing.'
 ---
 
-Typography is one of the fastest ways to make a web property feel unmistakable—and one of the easiest ways to ruin Largest Contentful Paint and Cumulative Layout Shift. When a proprietary typeface is served from a slow origin or loaded through a third-party stylesheet chain, the browser spends critical milliseconds negotiating TLS connections before it can even discover the font URL.
+Typography carries more brand weight than almost any other layer of an interface. Strip away color, imagery, and motion, and a well-set page still reads as unmistakable. Yet in production audits, web fonts remain one of the most common causes of sluggish Largest Contentful Paint, invisible text flashes, and jarring layout jumps on mobile devices.
 
-This note walks through the architecture behind a dedicated static font CDN: self-hosted WOFF2 subsets, hash-versioned filenames, immutable caching, and metric-matched fallback stacks.
+The problem rarely lives in the typeface itself. It lives in how fonts are packaged and delivered. Most teams drop a third-party stylesheet link into `<head>` or host raw desktop font files straight from an application origin and never revisit the decision. When traffic crosses regions or mobile connections degrade, that casual choice turns into a recurring rendering tax.
 
-## Why Third-Party Font Chains Stall Rendering
+In this note, we walk through the static font CDN architecture we use in [performance and accessibility engagements](/services/performance-accessibility/) and in our [Static Font CDN work](/work/#static-font-cdn): self-hosted WOFF2 subsets, immutable URL versioning, edge cache discipline, metric-matched fallbacks, and selective preloading.
 
-Every extra origin in the critical rendering path introduces a DNS lookup, TCP handshake, and TLS negotiation. A classic stylesheet-based font loader hides the actual `.woff2` files two network round-trips deep:
+## Why Third-Party Font Chains Stall First Paint
 
-1. The browser parses HTML and requests the external CSS file.
-2. Only after downloading and parsing that CSS does the browser discover the `@font-face` URLs.
-3. The font files are fetched from a second hostname, often with short cache lifetimes on the stylesheet itself.
+A browser cannot download a web font until it has discovered the `@font-face` declaration, parsed the CSS, and confirmed that at least one DOM node actually uses that family and weight. When a site loads fonts through an external stylesheet provider, the critical rendering path picks up an avoidable cascade of network dependencies:
 
-Moving font binaries to an edge-backed static host collapses that chain and gives you direct control over compression, CORS headers, and cache invalidation.
+1. The browser parses HTML and opens a fresh DNS lookup, TCP handshake, and TLS negotiation to the stylesheet host.
+2. It downloads and parses the generated CSS, which often carries a short cache lifetime because the provider varies responses by user-agent.
+3. Only then does the browser discover the actual `.woff2` binary URLs—usually hosted on a second external domain requiring yet another connection handshake.
+4. Until those binaries arrive, the browser either hides text completely or paints a mismatched system font and reflows the viewport later.
 
-## Subsetting WOFF2 by Unicode Range
+Moving font assets onto your own origin—or onto a dedicated edge-backed static host sharing HTTP/3 connection coalescing—collapses that chain. You eliminate third-party DNS dependencies, regain deterministic caching, and keep typographic assets under the same deployment discipline as the rest of your [web engineering architecture](/services/web-development/).
 
-Full desktop OpenType fonts frequently exceed 250 KB per weight because they carry glyph tables for dozens of scripts a site never renders. Splitting each typeface into Latin and Latin-Extended WOFF2 subsets cuts payload sizes sharply while preserving diacritics for languages like Portuguese.
+## Subsetting WOFF2 by Script and Weight
+
+Raw desktop OpenType or TrueType binaries frequently bundle glyphs for Greek, Cyrillic, Vietnamese, mathematical symbols, and legacy stylistic sets that an English and Portuguese publication never renders. Shipping an unsubsetted font forces every visitor to download dead weight before the headline settles.
+
+Modern browsers support WOFF2 across the board, with built-in Brotli compression. Pairing WOFF2 conversion with deliberate `unicode-range` subsetting trims payloads dramatically while keeping full diacritic fidelity for Portuguese (`á`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`) and editorial punctuation (`—`, `–`, `“`, `”`, `…`).
 
 ```bash
-# Produce a lean Latin WOFF2 subset with fonttools
-pyftsubset Fraunces-Regular.ttf \
-  --output-file="fraunces-regular.latin.v1.woff2" \
+# Generate a lean Latin + Latin-Extended WOFF2 subset with fonttools
+pyftsubset EditorialSerif-Medium.ttf \
+  --output-file="editorial-serif-500.latin.v1.woff2" \
   --flavor=woff2 \
   --layout-features='kern,liga,clig,calt' \
   --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F"
 ```
 
-### Naming Files for Forever Caching
+Keep variable fonts in mind, too, but measure before assuming they always win. If a design system uses only two static weights—say `400` and `500`—two tightly subsetted static WOFF2 files are often smaller and faster to parse than a multi-axis variable binary carrying optical size, softness, and weight axes that the CSS never animates.
 
-Never overwrite a font file at the same URL. Include a content hash or explicit revision token in the filename so edge nodes and browsers can cache the asset for a full year without revalidation:
+### Weight Discipline Starts in the Design System
+
+No CDN can rescue a page that loads twelve font files across four families. Before optimizing transport, audit which weights actually appear in production templates. In editorial interfaces, three families with crisp role separation—a display serif, a neutral UI sans, and a monospace for labels and code—cover the entire hierarchy with only a handful of files.
+
+## Hash-Versioned URLs and Immutable Edge Caching
+
+Never overwrite a font binary in place at an unversioned URL like `/fonts/serif.woff2`. Mutable URLs force short `max-age` values and conditional revalidation, defeating the purpose of an edge network.
+
+Instead, treat every font build like a fingerprinted JavaScript chunk. Embed a content hash or explicit revision string in the filename and serve the file with an immutable cache header at the edge:
 
 ```http
+HTTP/2 200
+Content-Type: font/woff2
 Cache-Control: public, max-age=31536000, immutable
 Access-Control-Allow-Origin: *
 Timing-Allow-Origin: *
-Content-Type: font/woff2
 ```
 
-Because WOFF2 is already Brotli-compressed, disable double compression on `.woff2` responses at the CDN layer to avoid wasting CPU cycles at the edge.
+Two subtle details matter in production:
 
-## Eliminating CLS with Metric-Adjusted Fallbacks
+- **Disable double compression on `.woff2`.** WOFF2 payloads are already Brotli-compressed internally. Running gzip or Brotli again at the CDN wastes CPU and adds zero byte savings.
+- **Always send CORS headers.** The Fetch specification treats font requests as CORS-enabled even when loaded via CSS. If your static font host sits on a dedicated subdomain (such as `fonts.yourdomain.com`), omitting `Access-Control-Allow-Origin` causes browsers to silently reject the font.
 
-Even a fast font swap causes a visible jump if the fallback system font has a different x-height or average character width. CSS font descriptors let you align the fallback metrics to your webfont so paragraphs occupy the exact same vertical height before and after swap.
+## Silencing Layout Shift with Metric-Adjusted Fallbacks
+
+Even when a font arrives quickly, `font-display: swap` can still trigger visible Cumulative Layout Shift if the fallback system font has wider characters or taller line metrics than the custom face. Paragraphs wrap onto an extra line during initial paint, then snap upward once the webfont swaps in—pushing buttons, navigation, and hero plates around on screen.
+
+CSS font metric overrides (`size-adjust`, `ascent-override`, `descent-override`, and `line-gap-override`) solve this cleanly. By declaring a local fallback `@font-face` tuned to match the x-height and advance width of your webfont, the initial text occupies nearly identical vertical space before and after the swap.
 
 ```css
 @font-face {
-  font-family: 'BrandSerif-Fallback';
+  font-family: 'EditorialSerif-Fallback';
   src: local('Georgia');
   size-adjust: 103%;
   ascent-override: 92%;
@@ -65,23 +83,34 @@ Even a fast font swap causes a visible jump if the fallback system font has a di
 }
 
 @font-face {
-  font-family: 'BrandSerif';
-  src: url('/fonts/brand-serif-500.a8c1f2.woff2') format('woff2');
+  font-family: 'EditorialSerif';
+  src: url('/fonts/editorial-serif-500.a8c1f2.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'EditorialSerif', 'EditorialSerif-Fallback', Georgia, serif;
 }
 ```
 
-### Preloading Only What Renders Above the Fold
+## Preload Only the Above-the-Fold Critical Face
 
-Limit `<link rel="preload" as="font">` to the single weight and subset required for the hero headline. Preloading every italic and bold variant competes with the hero image for bandwidth on constrained mobile connections.
+It is tempting to add `<link rel="preload" as="font">` for every font in your stylesheet. Resist that urge. Aggressive preloading starves the hero image and main CSS bundle of bandwidth on constrained mobile networks, hurting the exact LCP metric you wanted to improve.
 
-## Operational Checklist Before Going Live
+Reserve `preload` strictly for the single primary face rendered inside the initial viewport—typically the hero display weight or primary body weight—and remember to include `crossorigin="anonymous"`. Without that attribute, the browser ignores the preloaded response and fetches the font a second time.
 
-Before switching a multi-region portal to a static font CDN, verify four details:
+## Production Verification Before Release
 
-- Confirm `crossorigin="anonymous"` is present on every font preload tag, otherwise the browser downloads the font twice.
-- Verify `font-display: swap` across all faces so text remains readable on slow links.
-- Audit rendered glyph coverage on real Portuguese and English pages to ensure no character falls back awkwardly.
-- Measure CLS and LCP in field telemetry rather than relying solely on local desktop runs.
+Before cutting over a multi-region portal or [enterprise AEM platform](/services/adobe-experience-manager/) to a static font CDN, run through four concrete checks:
+
+- **Network waterfall:** confirm zero requests to external font CDNs and zero duplicate font downloads caused by missing `crossorigin` attributes.
+- **Diacritic coverage:** inspect real English and Portuguese copy side by side to ensure accented glyphs never fall back to an unexpected system serif.
+- **Throttled swap behavior:** test on slow mobile profiles to confirm headings remain immediately legible under `font-display: swap` without shifting below-the-fold layout.
+- **Cache hit headers:** inspect edge responses across repeat visits to verify `immutable` caching holds without conditional revalidation round-trips.
+
+Good typography should feel effortless to the reader and invisible in performance profiles. When font delivery is treated as real infrastructure rather than an afterthought, dark editorial design and strict Core Web Vitals stop competing—they reinforce each other.

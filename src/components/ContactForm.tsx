@@ -1,10 +1,11 @@
 'use client';
 
 import { useId, useState, type FormEvent } from 'react';
-import { AlertCircle, ArrowRight, Check, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { AlertCircle, ArrowLeft, ArrowRight, Check, Mail } from 'lucide-react';
 import { z } from 'zod';
-import { getDictionary, type Locale } from '@/lib/i18n';
-import { FORMSPREE_ENDPOINT } from '@/lib/site';
+import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
 
 interface ContactFormProps {
   locale: Locale;
@@ -17,6 +18,7 @@ type FieldErrors = Partial<Record<'name' | 'email' | 'project', string>>;
 export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: ContactFormProps) {
   const dict = getDictionary(locale);
   const t = dict.contactForm;
+  const homeRoute = getRoute(locale, 'home');
   const formId = useId();
 
   const [name, setName] = useState('');
@@ -26,7 +28,6 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
   const [honeypot, setHoneypot] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [serverError, setServerError] = useState('');
 
   const schema = z.object({
     name: z.string().trim().min(2, t.validation.nameRequired),
@@ -37,7 +38,6 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setServerError('');
 
     // Honeypot anti-spam: silently report success if filled by a bot
     if (honeypot.trim().length > 0) {
@@ -85,7 +85,6 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
 
       if (!response.ok) {
         setStatus('error');
-        setServerError(t.errorGeneric);
         return;
       }
 
@@ -96,7 +95,6 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
       setProject('');
     } catch {
       setStatus('error');
-      setServerError(t.errorGeneric);
     }
   }
 
@@ -153,7 +151,7 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={fieldErrors.name ? nameErrorId : undefined}
             placeholder={t.namePlaceholder}
-            className={`w-full min-h-[44px] px-4 py-2.5 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none transition-colors duration-200 ${
+            className={`w-full min-h-[44px] px-4 py-2.5 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 transition-colors duration-200 ${
               fieldErrors.name
                 ? 'border-wax focus:border-wax'
                 : 'border-bone/20 focus:border-candle'
@@ -204,7 +202,7 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? emailErrorId : undefined}
               placeholder={t.emailPlaceholder}
-              className={`w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none transition-colors duration-200 ${
+              className={`w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 transition-colors duration-200 ${
                 fieldErrors.email
                   ? 'border-wax focus:border-wax'
                   : 'border-bone/20 focus:border-candle'
@@ -244,12 +242,20 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
             onChange={(e) =>
               setChapter(e.target.value as 'web' | 'headless' | 'aem' | 'performance')
             }
-            className="w-full min-h-[44px] px-4 py-2.5 bg-surface border border-bone/20 rounded-sm text-base text-bone focus:border-candle focus:outline-none transition-colors duration-200"
+            className="w-full min-h-[44px] px-4 py-2.5 bg-surface border border-bone/20 rounded-sm text-base text-bone focus:border-candle focus:outline-none focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 transition-colors duration-200"
           >
-            <option value="web">{t.chapters.web}</option>
-            <option value="headless">{t.chapters.headless}</option>
-            <option value="aem">{t.chapters.aem}</option>
-            <option value="performance">{t.chapters.performance}</option>
+            <option value="web" className="bg-surface text-bone">
+              {t.chapters.web}
+            </option>
+            <option value="headless" className="bg-surface text-bone">
+              {t.chapters.headless}
+            </option>
+            <option value="aem" className="bg-surface text-bone">
+              {t.chapters.aem}
+            </option>
+            <option value="performance" className="bg-surface text-bone">
+              {t.chapters.performance}
+            </option>
           </select>
         </div>
       )}
@@ -275,7 +281,7 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
           aria-invalid={Boolean(fieldErrors.project)}
           aria-describedby={fieldErrors.project ? projectErrorId : undefined}
           placeholder={showChapterSelect ? t.projectPlaceholder : t.projectPlaceholderCompact}
-          className={`w-full px-4 py-3 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none transition-colors duration-200 ${
+          className={`w-full px-4 py-3 bg-surface border rounded-sm text-base text-bone placeholder:text-bone-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-candle focus-visible:outline-offset-2 transition-colors duration-200 ${
             fieldErrors.project
               ? 'border-wax focus:border-wax'
               : 'border-bone/20 focus:border-candle'
@@ -313,34 +319,59 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
         </button>
       </div>
 
-      {/* Feedback States (accessible, color + icon + text) */}
+      {/* Feedback States (accessible, color + icon + text + next step) */}
       {status === 'success' && (
         <div
           role="status"
           aria-live="polite"
-          className="flex items-start gap-2.5 border-t border-hairline pt-4 font-mono text-xs tracking-[0.06em] text-bone"
+          className="border-t border-hairline pt-5 flex flex-col gap-3"
         >
-          <Check
-            className="w-4 h-4 text-candle shrink-0 mt-0.5"
-            strokeWidth={2}
-            aria-hidden="true"
-          />
-          <span>{t.successMessage}</span>
+          <div className="flex items-start gap-2.5">
+            <Check
+              className="w-5 h-5 text-candle shrink-0 mt-0.5"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+            <div className="flex flex-col gap-1">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
+                {t.successTitle}
+              </p>
+              <p className="text-sm text-bone leading-relaxed">{t.successNextStep}</p>
+            </div>
+          </div>
+          <div className="pt-1">
+            <Link
+              href={homeRoute}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-transparent text-bone border border-bone/30 text-sm font-medium rounded-sm transition-colors duration-200 hover:border-candle hover:text-candle"
+            >
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              <span>{t.backToHomeCta}</span>
+            </Link>
+          </div>
         </div>
       )}
 
-      {status === 'error' && serverError && (
+      {status === 'error' && (
         <div
           role="alert"
           aria-live="assertive"
-          className="flex items-start gap-2.5 border-t border-wax/60 pt-4 text-sm text-bone"
+          className="flex items-start gap-2.5 border-t border-wax/60 pt-4 text-sm text-bone leading-relaxed"
         >
           <AlertCircle
-            className="w-4 h-4 text-wax shrink-0 mt-0.5"
+            className="w-4 h-4 text-wax shrink-0 mt-1"
             strokeWidth={2}
             aria-hidden="true"
           />
-          <span>{serverError}</span>
+          <p>
+            {t.errorPrefix}{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono text-candle underline underline-offset-4 hover:text-bone transition-colors duration-200"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
         </div>
       )}
     </form>

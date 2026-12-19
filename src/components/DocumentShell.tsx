@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import Script from 'next/script';
 import { getDictionary, type Locale } from '@/lib/i18n';
+import { PLAUSIBLE_DOMAIN } from '@/lib/site';
 
 interface DocumentShellProps {
   locale: Locale;
@@ -20,24 +22,23 @@ export function DocumentShell({ locale, children }: DocumentShellProps) {
           {dict.brand.skipToContent}
         </a>
 
-        {/* Subtle Paper Grain & Soft Ink Vignette (purely decorative) */}
-        <svg
-          className="pointer-events-none fixed inset-0 w-full h-full z-10 opacity-[0.035]"
+        {/* Lightweight tiled paper grain & soft ink vignette (purely decorative) */}
+        <div
+          className="pointer-events-none fixed inset-0 z-10 paper-grain opacity-[0.035]"
           aria-hidden="true"
-        >
-          <filter id="grimm-paper-grain">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.8"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#grimm-paper-grain)" />
-        </svg>
+        />
         <div className="pointer-events-none fixed inset-0 z-10 ink-vignette" aria-hidden="true" />
 
         <div className="min-h-screen flex flex-col relative z-20">{children}</div>
+
+        {PLAUSIBLE_DOMAIN ? (
+          <Script
+            defer
+            data-domain={PLAUSIBLE_DOMAIN}
+            src="https://plausible.io/js/script.js"
+            strategy="afterInteractive"
+          />
+        ) : null}
       </body>
     </html>
   );

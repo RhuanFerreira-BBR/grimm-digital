@@ -1,6 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
-import { getBlogPostRoute, getRoute, type RouteKey } from '@/lib/i18n';
+import {
+  getBlogPostRoute,
+  getRoute,
+  getServiceRoute,
+  SERVICE_KEYS,
+  type RouteKey,
+} from '@/lib/i18n';
 import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -36,6 +42,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: buildDate,
         changeFrequency,
         priority,
+        alternates,
+      },
+    ];
+  });
+
+  const serviceEntries: MetadataRoute.Sitemap = SERVICE_KEYS.flatMap((key) => {
+    const enUrl = absoluteUrl(getServiceRoute('en', key));
+    const ptUrl = absoluteUrl(getServiceRoute('pt-br', key));
+    const alternates = {
+      languages: {
+        en: enUrl,
+        'pt-BR': ptUrl,
+        'x-default': enUrl,
+      },
+    };
+
+    return [
+      {
+        url: enUrl,
+        lastModified: buildDate,
+        changeFrequency: 'monthly' as const,
+        priority: 0.85,
+        alternates,
+      },
+      {
+        url: ptUrl,
+        lastModified: buildDate,
+        changeFrequency: 'monthly' as const,
+        priority: 0.85,
         alternates,
       },
     ];
@@ -81,5 +116,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticEntries, ...enPosts, ...ptPosts];
+  return [...staticEntries, ...serviceEntries, ...enPosts, ...ptPosts];
 }

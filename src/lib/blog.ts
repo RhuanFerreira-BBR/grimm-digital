@@ -15,7 +15,6 @@ const frontmatterSchema = z.object({
   cover: z.string().optional(),
   coverAlt: z.string().optional(),
   coverCaption: z.string().optional(),
-  draftNotice: z.string().optional(),
   translationSlug: z.string().optional(),
 });
 
@@ -133,7 +132,6 @@ export function getAllPosts(locale: Locale): BlogPostSummary[] {
         cover: post.cover,
         coverAlt: post.coverAlt,
         coverCaption: post.coverCaption,
-        draftNotice: post.draftNotice,
         translationSlug: post.translationSlug,
         readingTimeMinutes: post.readingTimeMinutes,
       };
@@ -160,7 +158,6 @@ export function getAdjacentPosts(
   const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) return { prev: null, next: null };
 
-  // Posts are sorted newest-first: "previous" is older (index + 1), "next" is newer (index - 1)
   return {
     prev: posts[index + 1] ?? null,
     next: posts[index - 1] ?? null,

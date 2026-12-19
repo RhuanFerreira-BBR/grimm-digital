@@ -1,14 +1,25 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { EngravingPlate } from '@/components/EngravingPlate';
+import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, getRoute, type Locale, type ServiceItem } from '@/lib/i18n';
+import { getDictionary, getServiceRoute, type Locale, type ServiceItem } from '@/lib/i18n';
 
 interface ServicesViewProps {
   locale: Locale;
 }
 
-function ServiceChapter({ service }: { service: ServiceItem }) {
+function ServiceChapter({
+  locale,
+  service,
+  readChapterCta,
+}: {
+  locale: Locale;
+  service: ServiceItem;
+  readChapterCta: string;
+}) {
+  const href = getServiceRoute(locale, service.id);
+
   return (
     <section id={service.id} className="border-t border-hairline py-12 md:py-24 scroll-mt-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -17,12 +28,28 @@ function ServiceChapter({ service }: { service: ServiceItem }) {
             {service.eyebrow}
           </span>
           <h2 className="font-headline text-[30px] leading-[1.12] md:text-[44px] md:leading-[1.08] tracking-[-0.015em] font-medium text-bone text-balance">
-            {service.titlePrefix}
-            <em className="italic text-candle">{service.titleEmphasis}</em>
+            <Link href={href} className="hover:text-candle transition-colors duration-200">
+              {service.titlePrefix}
+              <em className="italic text-candle">{service.titleEmphasis}</em>
+            </Link>
           </h2>
           <span className="font-mono text-xs uppercase tracking-[0.14em] bg-moss text-on-moss px-2.5 py-1 rounded-sm w-fit mt-1">
             {service.badge}
           </span>
+
+          <Link
+            href={href}
+            className="group inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-bone hover:text-candle transition-colors duration-200 w-fit mt-2"
+          >
+            <span className="border-b border-hairline group-hover:border-candle pb-0.5 transition-colors duration-200">
+              {readChapterCta}
+            </span>
+            <ArrowRight
+              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </Link>
         </div>
 
         <div className="lg:col-span-7 flex flex-col gap-6">
@@ -50,7 +77,6 @@ function ServiceChapter({ service }: { service: ServiceItem }) {
 
 export function ServicesView({ locale }: ServicesViewProps) {
   const dict = getDictionary(locale);
-  const contactRoute = getRoute(locale, 'contact');
   const firstHalf = dict.services.slice(0, 2);
   const secondHalf = dict.services.slice(2);
 
@@ -75,7 +101,12 @@ export function ServicesView({ locale }: ServicesViewProps) {
 
       {/* Services I & II */}
       {firstHalf.map((service) => (
-        <ServiceChapter key={service.id} service={service} />
+        <ServiceChapter
+          key={service.id}
+          locale={locale}
+          service={service}
+          readChapterCta={dict.servicesPage.readChapterCta}
+        />
       ))}
 
       {/* Framed Engraving Plate Interlude */}
@@ -115,34 +146,25 @@ export function ServicesView({ locale }: ServicesViewProps) {
 
       {/* Services III & IV */}
       {secondHalf.map((service) => (
-        <ServiceChapter key={service.id} service={service} />
+        <ServiceChapter
+          key={service.id}
+          locale={locale}
+          service={service}
+          readChapterCta={dict.servicesPage.readChapterCta}
+        />
       ))}
 
-      {/* Closing CTA */}
-      <section className="border-t border-hairline py-12 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="flex flex-col gap-2">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
-              {dict.servicesPage.closingEyebrow}
-            </span>
-            <h2 className="font-headline text-[30px] leading-[1.12] md:text-[44px] md:leading-[1.08] font-medium text-bone">
-              {dict.servicesPage.closingTitle}
-            </h2>
-          </div>
-
-          <Link
-            href={contactRoute}
-            className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-candle text-on-candle text-sm font-medium rounded-sm transition-colors duration-200 hover:bg-candle-bright shrink-0"
-          >
-            <span>{dict.servicesPage.closingCta}</span>
-            <ArrowRight
-              className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-1"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-      </section>
+      {/* Closing Epilogue CTA with Wax Seal */}
+      <EpilogueCta
+        locale={locale}
+        eyebrow={dict.servicesPage.closingEyebrow}
+        sealCaption={dict.servicesPage.closingSealCaption}
+        titleStart={dict.servicesPage.closingTitleStart}
+        titleEmphasis={dict.servicesPage.closingTitleEmphasis}
+        titleEnd={dict.servicesPage.closingTitleEnd}
+        body={dict.servicesPage.closingBody}
+        ctaLabel={dict.servicesPage.closingCta}
+      />
     </>
   );
 }

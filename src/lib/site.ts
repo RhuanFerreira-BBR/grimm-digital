@@ -10,6 +10,16 @@ export const FORMSPREE_ENDPOINT =
 
 export const CONTACT_EMAIL = 'contato@grimmdev.com';
 
+export const PLAUSIBLE_DOMAIN = (process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || '').trim();
+
+const RAW_WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '').trim();
+
+export const WHATSAPP_DIGITS = RAW_WHATSAPP_NUMBER.replace(/\D/g, '');
+
+export const WHATSAPP_HREF = WHATSAPP_DIGITS ? `https://wa.me/${WHATSAPP_DIGITS}` : '';
+
+export const WHATSAPP_DISPLAY = RAW_WHATSAPP_NUMBER;
+
 export const STUDIO_LOCATION = {
   en: 'Porto Alegre, Brazil',
   'pt-br': 'Porto Alegre, Brasil',

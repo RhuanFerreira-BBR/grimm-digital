@@ -23,14 +23,19 @@ Production static website for **Grimm**, an independent software engineering stu
 
 English is the default locale at the root; Brazilian Portuguese lives under `/pt-br`.
 
-| Page       | English (default) | Português (BR)        |
-| ---------- | ----------------- | --------------------- |
-| Home       | `/`               | `/pt-br/`             |
-| Services   | `/services/`      | `/pt-br/servicos/`    |
-| Work       | `/work/`          | `/pt-br/trabalhos/`   |
-| Blog index | `/blog/`          | `/pt-br/blog/`        |
-| Blog post  | `/blog/[slug]/`   | `/pt-br/blog/[slug]/` |
-| Contact    | `/contact/`       | `/pt-br/contato/`     |
+| Page                        | English (default)                      | Português (BR)                                |
+| --------------------------- | -------------------------------------- | --------------------------------------------- |
+| Home                        | `/`                                    | `/pt-br/`                                     |
+| Services index              | `/services/`                           | `/pt-br/servicos/`                            |
+| Web Development             | `/services/web-development/`           | `/pt-br/servicos/desenvolvimento-web/`        |
+| Headless Commerce           | `/services/headless-commerce/`         | `/pt-br/servicos/commerce-headless/`          |
+| Adobe Experience Manager    | `/services/adobe-experience-manager/`  | `/pt-br/servicos/adobe-experience-manager/`   |
+| Performance & Accessibility | `/services/performance-accessibility/` | `/pt-br/servicos/performance-acessibilidade/` |
+| Work                        | `/work/`                               | `/pt-br/trabalhos/`                           |
+| Blog index                  | `/blog/`                               | `/pt-br/blog/`                                |
+| Blog post                   | `/blog/[slug]/`                        | `/pt-br/blog/[slug]/`                         |
+| Contact                     | `/contact/`                            | `/pt-br/contato/`                             |
+| 404 (noindex)               | `/404/`                                | `/pt-br/404/`                                 |
 
 - Every page emits `canonical`, `hreflang` alternates (`en`, `pt-BR`, `x-default` → EN), localized Open Graph, and Twitter Card metadata.
 - `sitemap.xml` and `robots.txt` are statically generated at build time covering both locales.
@@ -82,8 +87,10 @@ NEXT_PUBLIC_BASE_PATH=/grimm-digital pnpm build
 See `.env.example`:
 
 - `NEXT_PUBLIC_SITE_URL` — Canonical site origin (default: `https://grimmdev.com`).
-- `NEXT_PUBLIC_BASE_PATH` — Optional subpath prefix for GitHub Pages preview (default: empty).
+- `NEXT_PUBLIC_BASE_PATH` — Optional subpath prefix for GitHub Pages preview (leave unset on the root domain).
 - `NEXT_PUBLIC_FORMSPREE_ENDPOINT` — Formspree POST endpoint (default: `https://formspree.io/f/xbgyapql`).
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` — Optional WhatsApp number with country code (e.g. `+5551999999999`). Renders a discreet channel link on the Contact page and Footer when set; renders nothing when empty.
+- `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` — Optional Plausible Analytics domain (e.g. `grimmdev.com`). Loads `https://plausible.io/js/script.js` with `defer` only when set; loads nothing when empty (no cookie banner, no Google Analytics).
 
 ---
 
@@ -109,14 +116,13 @@ cover: '/images/plates/plate-fonts-compass.webp' # optional
 coverAlt: 'Descriptive alt text for the cover engraving' # optional
 coverCaption: 'FIG. 07 — CAPTION IN MONO' # optional
 translationSlug: 'slug-in-other-locale' # optional, links language switcher + hreflang directly
-# draftNotice: 'Remove this field for published articles.'
 ---
 
 Write standard Markdown / GFM with fenced code blocks (`ts`, `css`, `bash`, `http`, etc.).
 Headings (`##` and `###`) automatically generate the Table of Contents and anchor links.
 ```
 
-> **Note:** Two sample drafts are shipped (`content/blog/en/static-font-cdn-architecture.mdx` and `content/blog/pt-br/arquitetura-commerce-headless.mdx`), clearly flagged with `draftNotice`. Replace or edit them before production launch.
+> **Note:** Two full editorial engineering posts are published in the repository (`content/blog/en/static-font-cdn-architecture.mdx` and `content/blog/pt-br/arquitetura-commerce-headless.mdx`). Add new `.mdx` files under `content/blog/en/` or `content/blog/pt-br/` to publish additional articles.
 
 ---
 
@@ -178,7 +184,7 @@ When attempting to download the 5 `lh3.googleusercontent.com/aida/...` image URL
 
 To ensure the production build has zero broken or hotlinked images while matching the brand's woodcut engraving language, bespoke dark woodcut engraving plates were generated, resized, and optimized as local WebP files. If the studio prefers to swap in original Stitch exports or commissioned woodcuts later, replace the files below keeping the same filenames and aspect ratios:
 
-- `public/images/plates/plate-tower-forest.webp` (`760×1013`, 3:4) — Hero (`FIG. 01`)
+- `public/images/plates/plate-tower-forest.webp` (`640×853`, 3:4) — Hero (`FIG. 01`)
 - `public/images/plates/plate-key-candle.webp` (`880×660`, 4:3) — Home Craft section (`FIG. 02`)
 - `public/images/plates/plate-aem-armillary.webp` (`880×660`, 4:3) — Work Case I: Global AEM Platform (`FIG. 03`)
 - `public/images/plates/plate-commerce-scale.webp` (`880×660`, 4:3) — Work Case II: Headless Commerce (`FIG. 04`)
@@ -194,4 +200,7 @@ To ensure the production build has zero broken or hotlinked images while matchin
 3. **`trailingSlash: true` + `assetPath()` helper:** Exporting `/services/index.html`, `/pt-br/servicos/index.html`, etc. guarantees clean URLs on both Hostinger Apache shared hosting and GitHub Pages. All `public/` image/SVG references pass through `assetPath()` so `NEXT_PUBLIC_BASE_PATH` works cleanly on GitHub Pages previews.
 4. **WCAG AA Contrast Tuning for Muted Mono Labels:** Kept the exact 5-color palette (`#0A0A0B`, `#EDE6DA`, `#D9A441`, `#8A1F2D`, `#5A6650`) and elevated the subtle caption tone (`--grimm-bone-subtle`) to `#969086` (~5.8:1 contrast on `#121214`) so even 12px mono captions pass WCAG AA comfortably.
 5. **Blog Language Switcher Fallback:** On blog post pages, the `EN | PT` header switcher checks `translationSlug` in frontmatter; if no direct translation exists, it links cleanly to the target locale's blog index (`/blog/` or `/pt-br/blog/`) so the switcher never hits a 404.
-6. **Honest Copy & Form UX:** Removed response-time promises from the contact confirmation message, kept zero client names or invented metrics, and structured Work cases into explicit `Problem`, `Architecture`, and `Stack` blocks.
+6. **Honest Copy & Form UX:** Removed response-time promises from the contact confirmation message, added clear next-step copy (`We reply from contato@grimmdev.com`) with a button back to Home, clickable direct email fallback on error, and explicit `Problem`, `Architecture`, and `Stack` blocks on Work cases.
+7. **Security Headers (Dual Layer):** Set `poweredByHeader: false` and security headers (`Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) in both `next.config.ts` (for Hostinger Node.js Web App hosting) and `public/.htaccess` (exported to `out/.htaccess` for Apache static hosting), preserving any host-managed `Content-Security-Policy` without conflict.
+8. **Lightweight Tiled Paper Grain & LCP Tuning:** Replaced full-viewport SVG `<feTurbulence>` filter rasterization with a small tiled CSS `data:image/svg+xml` noise background and resized the hero plate to `640×853` WebP to minimize mobile paint cost and maximize Lighthouse Performance.
+9. **Dedicated Service Pages, Schema & Bilingual 404:** Added 8 localized service pages (4 EN + 4 PT-BR) with `Service` JSON-LD and `hreflang` pairing, upgraded `Organization` JSON-LD (`email`, `areaServed`, `knowsAbout`, and `sameAs: []` placeholder), and added localized EN/PT-BR 404 pages routed via `.htaccess`.

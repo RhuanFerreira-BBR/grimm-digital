@@ -59,25 +59,17 @@ export function BlogIndexView({ locale }: BlogIndexViewProps) {
                   )}
 
                   <div className="px-4 pb-5 flex flex-col gap-4 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
-                        <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock
-                            className="w-3.5 h-3.5 text-candle"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                          {post.readingTimeMinutes} {dict.blogPage.readingTimeSuffix}
-                        </span>
-                      </div>
-
-                      {post.draftNotice && (
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] bg-wax text-on-wax px-2 py-0.5 rounded-sm">
-                          {dict.blogPage.draftBadge}
-                        </span>
-                      )}
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+                      <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock
+                          className="w-3.5 h-3.5 text-candle"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                        {post.readingTimeMinutes} {dict.blogPage.readingTimeSuffix}
+                      </span>
                     </div>
 
                     <h2 className="font-headline text-2xl sm:text-[28px] leading-snug font-medium text-bone">

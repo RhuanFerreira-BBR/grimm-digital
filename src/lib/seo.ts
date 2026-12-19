@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { getDictionary, getRoute, type Locale, type RouteKey } from './i18n';
+import {
+  getDictionary,
+  getRoute,
+  getServiceByKey,
+  getServiceRoute,
+  type Locale,
+  type RouteKey,
+  type ServiceKey,
+} from './i18n';
 import { absoluteUrl, assetPath, CONTACT_EMAIL, SITE_URL } from './site';
 
 export const SHARED_LAYOUT_METADATA: Metadata = {
@@ -104,6 +112,18 @@ export function buildStaticRouteMetadata(locale: Locale, routeKey: RouteKey): Me
   });
 }
 
+export function buildServicePageMetadata(locale: Locale, serviceKey: ServiceKey): Metadata {
+  const service = getServiceByKey(locale, serviceKey);
+  return buildPageMetadata({
+    locale,
+    title: service.detail.metaTitle,
+    description: service.detail.metaDescription,
+    pathname: getServiceRoute(locale, serviceKey),
+    enPathname: getServiceRoute('en', serviceKey),
+    ptPathname: getServiceRoute('pt-br', serviceKey),
+  });
+}
+
 export function buildOrganizationJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
   return {
@@ -120,6 +140,27 @@ export function buildOrganizationJsonLd(locale: Locale) {
       addressRegion: 'RS',
       addressCountry: 'BR',
     },
+    areaServed: [
+      {
+        '@type': 'Country',
+        name: 'Brazil',
+      },
+      {
+        '@type': 'Place',
+        name: 'Worldwide (Remote)',
+      },
+    ],
+    knowsAbout: [
+      'Adobe Experience Manager (AEM)',
+      'Shopify',
+      'Headless Commerce',
+      'React',
+      'TypeScript',
+      'Web Performance',
+      'Web Accessibility (WCAG AA)',
+    ],
+    // TODO: Populate with official Grimm social profiles (GitHub, LinkedIn, etc.) once live.
+    sameAs: [] as string[],
   };
 }
 
@@ -132,6 +173,36 @@ export function buildWebSiteJsonLd(locale: Locale) {
     url: absoluteUrl(getRoute(locale, 'home')),
     inLanguage: dict.htmlLang,
     description: dict.meta.home.description,
+  };
+}
+
+export function buildServiceJsonLd(locale: Locale, serviceKey: ServiceKey) {
+  const dict = getDictionary(locale);
+  const service = getServiceByKey(locale, serviceKey);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.titlePlain,
+    serviceType: service.detail.serviceType,
+    description: service.detail.metaDescription,
+    url: absoluteUrl(getServiceRoute(locale, serviceKey)),
+    inLanguage: dict.htmlLang,
+    provider: {
+      '@type': 'Organization',
+      name: dict.brand.name,
+      url: SITE_URL,
+      email: CONTACT_EMAIL,
+    },
+    areaServed: [
+      {
+        '@type': 'Country',
+        name: 'Brazil',
+      },
+      {
+        '@type': 'Place',
+        name: 'Worldwide (Remote)',
+      },
+    ],
   };
 }
 

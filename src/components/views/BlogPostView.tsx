@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AlertTriangle, ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { MdxContent } from '@/components/MdxContent';
 import type { BlogPost, BlogPostSummary } from '@/lib/blog';
@@ -90,25 +90,6 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
                 ))}
               </div>
             )}
-
-            {post.draftNotice && (
-              <div
-                role="note"
-                className="mt-2 bg-surface-soft border border-wax rounded-sm p-4 flex items-start gap-3"
-              >
-                <AlertTriangle
-                  className="w-5 h-5 text-wax shrink-0 mt-0.5"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <div className="flex flex-col gap-1">
-                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
-                    {dict.blogPage.draftBannerTitle}
-                  </span>
-                  <p className="text-sm text-bone leading-relaxed">{post.draftNotice}</p>
-                </div>
-              </div>
-            )}
           </header>
 
           {/* Optional Cover Engraving Plate */}
@@ -138,7 +119,7 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
                   {dict.blogPage.tocTitle}
                 </span>
                 <nav aria-label={dict.blogPage.tocTitle}>
-                  <ul className="flex flex-col gap-2">
+                  <ul className="flex flex-col gap-1">
                     {post.headings.map((heading) => (
                       <li
                         key={heading.id}
@@ -146,7 +127,7 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
                       >
                         <a
                           href={`#${heading.id}`}
-                          className="block py-1 text-sm text-bone-muted hover:text-candle transition-colors duration-200 leading-snug"
+                          className="block py-1.5 text-sm text-bone-muted hover:text-candle transition-colors duration-200 leading-snug"
                         >
                           {heading.text}
                         </a>

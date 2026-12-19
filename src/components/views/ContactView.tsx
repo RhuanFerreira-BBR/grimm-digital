@@ -1,7 +1,8 @@
+import { MessageCircle } from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
 import { DecorativeTerminal } from '@/components/DecorativeTerminal';
 import { getDictionary, type Locale } from '@/lib/i18n';
-import { assetPath, CONTACT_EMAIL } from '@/lib/site';
+import { assetPath, CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '@/lib/site';
 
 interface ContactViewProps {
   locale: Locale;
@@ -50,7 +51,7 @@ export function ContactView({ locale }: ContactViewProps) {
             {dict.contactPage.intro}
           </p>
 
-          <div className="bg-surface-soft border border-hairline rounded-md p-6 flex flex-col gap-2.5 font-mono text-sm">
+          <div className="bg-surface-soft border border-hairline rounded-md p-6 flex flex-col gap-2 font-mono text-sm">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-moss shrink-0" aria-hidden="true" />
               <span className="text-bone-muted uppercase text-xs tracking-[0.14em]">
@@ -59,10 +60,27 @@ export function ContactView({ locale }: ContactViewProps) {
             </div>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="text-bone hover:text-candle transition-colors duration-200 w-fit"
+              className="text-bone hover:text-candle transition-colors duration-200 w-fit min-h-[44px] inline-flex items-center"
             >
               {CONTACT_EMAIL}
             </a>
+            {WHATSAPP_HREF && (
+              <a
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-[0.12em] text-bone-muted hover:text-candle transition-colors duration-200 w-fit"
+              >
+                <MessageCircle
+                  className="w-4 h-4 text-moss shrink-0"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span>
+                  {dict.contactPage.whatsappLabel}: {WHATSAPP_DISPLAY}
+                </span>
+              </a>
+            )}
             <span className="text-bone-subtle text-xs uppercase tracking-[0.14em]">
               {dict.footer.domainsNote} · {dict.contactPage.locationLabel}
             </span>

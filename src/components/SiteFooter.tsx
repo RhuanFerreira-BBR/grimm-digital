@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { MessageCircle } from 'lucide-react';
 import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
-import { assetPath, CONTACT_EMAIL } from '@/lib/site';
+import { assetPath, CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '@/lib/site';
 
 interface SiteFooterProps {
   locale: Locale;
@@ -45,11 +46,11 @@ export function SiteFooter({ locale }: SiteFooterProps) {
           </div>
 
           {/* Navigation Column */}
-          <div className="md:col-span-3 flex flex-col gap-3">
+          <div className="md:col-span-3 flex flex-col gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
               {dict.footer.navigationTitle}
             </span>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col">
               {(
                 [
                   { key: 'services', label: dict.nav.services },
@@ -61,7 +62,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
                 <li key={item.key}>
                   <Link
                     href={getRoute(locale, item.key)}
-                    className="inline-flex items-center min-h-[36px] text-sm text-bone-muted hover:text-candle transition-colors duration-200"
+                    className="inline-flex items-center min-h-[44px] text-sm text-bone-muted hover:text-candle transition-colors duration-200"
                   >
                     {item.label}
                   </Link>
@@ -71,17 +72,34 @@ export function SiteFooter({ locale }: SiteFooterProps) {
           </div>
 
           {/* Contact Column */}
-          <div className="md:col-span-4 flex flex-col gap-3">
+          <div className="md:col-span-4 flex flex-col gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
               {dict.footer.contactTitle}
             </span>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="font-mono text-sm text-bone hover:text-candle transition-colors duration-200 w-fit"
+              className="inline-flex items-center min-h-[44px] font-mono text-sm text-bone hover:text-candle transition-colors duration-200 w-fit"
             >
               {CONTACT_EMAIL}
             </a>
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+            {WHATSAPP_HREF && (
+              <a
+                href={WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[44px] font-mono text-xs uppercase tracking-[0.12em] text-bone-muted hover:text-candle transition-colors duration-200 w-fit"
+              >
+                <MessageCircle
+                  className="w-4 h-4 text-moss shrink-0"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+                <span>
+                  {dict.footer.whatsappLabel}: {WHATSAPP_DISPLAY}
+                </span>
+              </a>
+            )}
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle pt-1">
               {dict.footer.domainsNote}
             </span>
           </div>
