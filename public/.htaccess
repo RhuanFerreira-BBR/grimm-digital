@@ -8,6 +8,10 @@
   RewriteRule ^(.*)$ https://grimmdev.com/$1 [R=301,L]
 </IfModule>
 
+<IfModule mod_mime.c>
+  AddType application/xml .xsl
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set X-Content-Type-Options "nosniff"
