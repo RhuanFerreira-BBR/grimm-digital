@@ -12,7 +12,7 @@ import {
   type ServiceKey,
   type WorkKey,
 } from './i18n';
-import { absoluteUrl, assetPath, CONTACT_EMAIL, FOUNDER, SITE_URL } from './site';
+import { absoluteUrl, assetPath, COMPANY_PROFILES, CONTACT_EMAIL, FOUNDER, SITE_URL } from './site';
 
 export const SHARED_LAYOUT_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -157,8 +157,7 @@ export function buildWorkPageMetadata(locale: Locale, workKey: WorkKey): Metadat
 
 export function buildOrganizationJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
-  // TODO: Populate with official Grimm company profiles (LinkedIn Company, GitHub Org, Clutch) once live.
-  const sameAs: string[] = [];
+  const sameAs = [...COMPANY_PROFILES.sameAs];
 
   return {
     '@context': 'https://schema.org',

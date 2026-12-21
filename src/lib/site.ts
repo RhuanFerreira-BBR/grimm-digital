@@ -25,6 +25,17 @@ export const STUDIO_LOCATION = {
 
 export const STUDIO_LOCATION_SHORT = 'Porto Alegre, BR';
 
+export const COMPANY_PROFILES = {
+  linkedin: 'https://www.linkedin.com/company/grimmdev',
+  github: 'https://github.com/grimmdevbr',
+  clutch: 'https://clutch.co/profile/grimm',
+  sameAs: [
+    'https://www.linkedin.com/company/grimmdev',
+    'https://github.com/grimmdevbr',
+    'https://clutch.co/profile/grimm',
+  ],
+} as const;
+
 export const FOUNDER = {
   name: 'Rhuan Kisiolar',
   jobTitle: {

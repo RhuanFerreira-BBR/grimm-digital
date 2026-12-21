@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
-import { assetPath, CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '@/lib/site';
+import {
+  assetPath,
+  COMPANY_PROFILES,
+  CONTACT_EMAIL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_HREF,
+} from '@/lib/site';
 
 interface SiteFooterProps {
   locale: Locale;
@@ -103,6 +109,32 @@ export function SiteFooter({ locale }: SiteFooterProps) {
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle pt-1">
               {dict.footer.domainsNote}
             </span>
+            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs uppercase tracking-[0.14em]">
+              <a
+                href={COMPANY_PROFILES.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-bone-muted hover:text-candle transition-colors duration-200 underline decoration-hairline hover:decoration-candle underline-offset-4"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={COMPANY_PROFILES.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-bone-muted hover:text-candle transition-colors duration-200 underline decoration-hairline hover:decoration-candle underline-offset-4"
+              >
+                GitHub
+              </a>
+              <a
+                href={COMPANY_PROFILES.clutch}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[44px] text-bone-muted hover:text-candle transition-colors duration-200 underline decoration-hairline hover:decoration-candle underline-offset-4"
+              >
+                Clutch
+              </a>
+            </div>
           </div>
         </div>
 

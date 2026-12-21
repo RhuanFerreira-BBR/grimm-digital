@@ -5,6 +5,7 @@
 - Website (English): https://grimmdev.com/
 - Website (Portuguese): https://grimmdev.com/pt-br/
 - XML Sitemap: https://grimmdev.com/sitemap.xml
+- Official Profiles: LinkedIn (https://www.linkedin.com/company/grimmdev) | GitHub (https://github.com/grimmdevbr) | Clutch (https://clutch.co/profile/grimm)
 - Founder & Principal Software Engineer: Rhuan Kisiolar (LinkedIn: https://www.linkedin.com/in/rhuan-kisiolar/ | GitHub: https://github.com/RhuanFerreira-BBR)
 - Contact email: contato@grimmdev.com
 - Location & timezone: Porto Alegre, RS, Brazil (UTC-3 — full overlap with US Eastern working hours and afternoon overlap with Europe)
@@ -56,6 +57,7 @@ Architectural case studies documented by technical problem, architecture decisio
 
 - Site em português: https://grimmdev.com/pt-br/
 - Sitemap XML: https://grimmdev.com/sitemap.xml
+- Perfis Oficiais: LinkedIn (https://www.linkedin.com/company/grimmdev) | GitHub (https://github.com/grimmdevbr) | Clutch (https://clutch.co/profile/grimm)
 - Fundador e Engenheiro de Software Principal: Rhuan Kisiolar (LinkedIn: https://www.linkedin.com/in/rhuan-kisiolar/ | GitHub: https://github.com/RhuanFerreira-BBR)
 - E-mail de contato: contato@grimmdev.com
 - Sede e fuso horário: Porto Alegre, Brasil (UTC-3), atendimento remoto em português e inglês para Brasil e exterior.
