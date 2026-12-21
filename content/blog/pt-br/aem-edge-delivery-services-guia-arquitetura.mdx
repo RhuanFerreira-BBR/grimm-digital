@@ -1,0 +1,120 @@
+---
+title: 'AEM Edge Delivery Services: Guia de Arquitetura e Migração'
+metaTitle: 'AEM Edge Delivery Services: Guia Técnico e Migração | Grimm'
+description: 'Como funciona o AEM Edge Delivery Services: comparação com AEM Sites, Document Authoring vs. Universal Editor, blocos EDS, CWV e migração incremental.'
+date: '2026-12-21'
+locale: 'pt-br'
+tags: ['AEM', 'Edge Delivery Services', 'Arquitetura', 'Performance']
+cover: '/images/plates/plate-aem-armillary.webp'
+coverAlt: 'Gravura em madeira de esfera armilar entre arcos de pedra representando arquitetura AEM Edge Delivery Services'
+coverCaption: 'FIG. 03 — GOVERNANÇA MULTI-REGIÃO NA BORDA'
+translationSlug: 'aem-edge-delivery-services-architecture-guide'
+relatedService: 'aem'
+relatedWork: 'aem-platform'
+---
+
+## O Que É AEM Edge Delivery Services (EDS)
+
+**AEM Edge Delivery Services (EDS)** é a camada de entrega na borda do **Adobe Experience Manager** projetada para publicar páginas web com HTML semântico pré-renderizado, JavaScript mínimo e baixa latência global. Em vez de renderizar cada página dinamicamente por pipelines HTL/Sling com frameworks pesados no cliente, o EDS transforma conteúdo estruturado em markup leve servido direto pela CDN, permitindo que times editoriais publiquem em escala sem sacrificar Core Web Vitals.
+
+Na prática, o Edge Delivery Services resolve duas dores crônicas de grandes portais corporativos que operam vários países e idiomas: ciclos lentos de publicação dependentes de sprint de engenharia e queda progressiva de performance conforme bibliotecas de componentes acumulam CSS e JavaScript legados.
+
+Neste guia técnico, reunimos os critérios de arquitetura que aplicamos em projetos de [desenvolvimento e consultoria Adobe Experience Manager (AEM)](/pt-br/servicos/adobe-experience-manager/) e no nosso [estudo de caso de Plataforma Global AEM](/pt-br/trabalhos/plataforma-global-aem/): comparação direta com o AEM Sites clássico, escolha entre Document-Based Authoring e Universal Editor, contrato de blocos, carregamento em três fases e migração incremental sem reescrita _big-bang_.
+
+## AEM Sites Clássico vs. AEM Edge Delivery Services
+
+A decisão entre manter páginas no modelo clássico do AEM Sites (HTL/Sling/Dispatcher) ou adotar Edge Delivery Services não é ideológica — depende do perfil de tráfego, da frequência editorial e do nível de acoplamento com lógica transacional no backend. A tabela abaixo resume as diferenças estruturais em produção:
+
+| Dimensão                      | AEM Sites Clássico (HTL / Sling)                                          | AEM Edge Delivery Services (EDS)                                                    |
+| :---------------------------- | :------------------------------------------------------------------------ | :---------------------------------------------------------------------------------- |
+| **Camada de renderização**    | Templates HTL + Sling Models + Dispatcher cache                           | HTML semântico pré-compilado entregue direto na borda                               |
+| **Modelo de frontend**        | Clientlibs, bundles React/SPA ou componentes monolíticos                  | Blocos isolados em HTML, CSS e JavaScript vanilla (ESM)                             |
+| **Fluxo de autoria**          | Page Editor clássico no AEM Author                                        | Document-Based Authoring (Google Docs / SharePoint / DA) ou Universal Editor        |
+| **Velocidade de publicação**  | Filas de replicação e invalidação de cache no Dispatcher                  | Preview e publicação quase instantâneos na borda                                    |
+| **Perfil de Core Web Vitals** | Exige disciplina pesada em Clientlibs e Dispatcher para sustentar LCP/INP | Arquitetura em três fases (Eager, Lazy, Delayed) orientada a Lighthouse 100         |
+| **Onde brilha mais**          | Portais altamente acoplados a OSGi/JCR legado e fluxos internos complexos | Sites institucionais, hubs editoriais, landing pages, SEO/GEO e vitrines multi-país |
+
+## Document-Based Authoring vs. Universal Editor
+
+O Edge Delivery Services suporta dois modelos principais de autoria — e ambos podem conviver dentro da mesma organização conforme a maturidade de governança de cada marca:
+
+| Critério                     | Document-Based Authoring (Docs / SharePoint / DA)                      | Universal Editor (AEM as a Cloud Service)                                            |
+| :--------------------------- | :--------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| **Experiência do editor**    | Tabelas e seções em documentos familiares (baixa curva de aprendizado) | Edição visual _in-context_ (WYSIWYG) conectada ao repositório AEM                    |
+| **Governança de estrutura**  | Convenção de tabelas por bloco + validação editorial                   | Modelos rígidos de propriedades, diálogos e permissões corporativas no AEM           |
+| **Reuso de ativos e tags**   | Imagens inseridas no documento ou via AEM Assets                       | Integração nativa com AEM Assets (DAM), Content Fragments e taxonomias               |
+| **Multi-Site Manager (MSM)** | Cópias e fluxos de tradução baseados em estrutura de pastas/documentos | Blueprints, Live Copies e rollouts nativos do AEM Cloud Service                      |
+| **Melhor encaixe**           | Times de marketing rápidos, campanhas, blogs e hubs de conteúdo ágeis  | Marcas globais com dezenas de mercados exigindo governança rígida e DAM centralizado |
+
+## EDS Fit-Check: Quando Vale Adotar (e Quando Não Vale)
+
+Antes de iniciar qualquer migração, aplicamos um **Fit-Check técnico objetivo** para evitar trocar um problema conhecido por uma arquitetura inadequada ao negócio:
+
+- **Adote Edge Delivery Services quando:** o site depende fortemente de aquisição orgânica (SEO e GEO), opera múltiplos países/idiomas sob uma biblioteca única de blocos, sofre com LCP/INP lentos por excesso de JavaScript ou precisa dar autonomia real para editores publicarem campanhas sem fila de deploy.
+- **Mantenha ou isole em outra camada quando:** a tela é uma aplicação autenticada densa (painel transacional, configurador complexo ou área logada com estado intenso em tempo real). Nesses casos, a abordagem mais limpa é manter as superfícies públicas e editoriais em EDS e isolar os fluxos de aplicação em micro-frontends ou rotas dedicadas em [React, TypeScript e Next.js](/pt-br/servicos/desenvolvimento-web/).
+
+## Arquitetura de Blocos e Carregamento em Três Fases
+
+No Edge Delivery Services, o navegador não baixa um bundle monolítico antes de pintar a página. O ciclo de execução segue estritamente **três fases (Eager, Lazy e Delayed)** para proteger o caminho crítico do LCP:
+
+1. **Eager (Crítico — primeira dobra):** carrega apenas o CSS base e o primeiro bloco acima da dobra (hero/imagem LCP e H1), garantindo pintura imediata sem bloquear a thread principal.
+2. **Lazy (Abaixo da dobra):** carrega CSS e JS de cada bloco restante sob demanda apenas quando aquele bloco existe no DOM da página, além de header, footer e fontes secundárias.
+3. **Delayed (Terceiros após 3s):** isola tag managers, analytics, pixels de mídia e widgets externos para que scripts de terceiros jamais degradem o LCP ou o INP inicial.
+
+Cada bloco é um contrato simples e previsível que recebe o nó HTML semântico entregue pela borda e aplica apenas a decoração necessária:
+
+```js
+// blocks/comparison-table/comparison-table.js
+export default function decorate(block) {
+  const rows = [...block.children];
+  if (rows.length === 0) return;
+
+  const table = document.createElement('table');
+  const thead = document.createElement('thead');
+  const tbody = document.createElement('tbody');
+
+  rows.forEach((row, rowIndex) => {
+    const tr = document.createElement('tr');
+    const isHeader = rowIndex === 0;
+
+    [...row.children].forEach((cell) => {
+      const el = document.createElement(isHeader ? 'th' : 'td');
+      if (isHeader) el.scope = 'col';
+      el.innerHTML = cell.innerHTML;
+      tr.append(el);
+    });
+
+    (isHeader ? thead : tbody).append(tr);
+  });
+
+  table.append(thead, tbody);
+  block.replaceChildren(table);
+}
+```
+
+### Orçamentos de Acessibilidade WCAG 2.2 AA e Performance por Bloco
+
+Uma biblioteca global de blocos só escala quando performance e acessibilidade são tratados como **critérios de aceite por componente**, não como auditoria tardia às vésperas do lançamento. Todo bloco entregue em produção deve respeitar:
+
+- **Semântica nativa:** usar `<button>`, `<details>`, `<table>` com `scope="col"` e hierarquia correta de headings (`h1` único na página, sem pular níveis por estética).
+- **Navegação completa por teclado:** foco visível em alto contraste, ordem lógica de `Tab` e gerenciamento correto de `Escape` e foco em menus/modais — critérios centrais do nosso trabalho em [otimização de performance e acessibilidade WCAG 2.2 AA](/pt-br/servicos/performance-acessibilidade/).
+- **Zero layout shift (CLS):** proporções explícitas em imagens, vídeo e embeds, além de tipografia entregue com subsetting e fallbacks de métrica ajustada (como detalhamos em [arquitetura de CDN estática de fontes](/pt-br/blog/arquitetura-cdn-estatica-de-fontes/)).
+- **SEO & GEO nativos:** HTML inicial já contendo título, texto principal, links internos e JSON-LD (`Organization`, `Article`, `FAQPage`, `BreadcrumbList`) sem depender de hidratação client-side — garantindo leitura íntegra tanto para Googlebot e Bingbot quanto para crawlers de IA (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`).
+
+## Estratégia de Migração Incremental (Sem Reescrita Big-Bang)
+
+Migrar dezenas de mercados de AEM 6.5 ou AEM Sites legado para Edge Delivery Services de uma única vez quase sempre gera risco desnecessário de queda de tráfego orgânico. O caminho seguro usa **roteamento por path na CDN** (Cloudflare, Fastly ou Akamai) para migrar por fatias de negócio:
+
+1. **Inventário & Baseline de SEO:** rastreie 100% do portal atual mapeando status codes, canonicals, `hreflang`, templates, URLs de maior tráfego e regras de redirect existentes.
+2. **Biblioteca Mínima Viável de Blocos:** construa primeiro os 8–12 blocos que cobrem ~80% das páginas editoriais (hero, cards, colunas, abas, acordeão/FAQ, tabela, embed e CTA), com testes automatizados de acessibilidade e performance.
+3. **Piloto por Diretório ou Mercado:** vire primeiro uma seção controlada (ex.: `/blog/` ou um mercado menor) na CDN mantendo o restante do domínio na origem legada.
+4. **Validação Comparativa Pós-Virada:** compare o crawl antes e depois verificando zero aumento de `404`/`5xx`, reciprocidade de `hreflang`, preservação de slugs/redirects `301` e ganho real de LCP/INP em campo antes de expandir para os demais mercados.
+
+## Checklist Técnico Antes do Go-Live em EDS
+
+1. **Roteamento e redirects:** mapa 1:1 de redirects `301` para qualquer URL alterada e validação de `robots.txt` + `sitemap.xml` servindo apenas URLs canônicas `200 OK`.
+2. **Paridade de metadados e `hreflang`:** conferir títulos, meta descriptions, Open Graph e links recíprocos de idioma em todos os mercados migrados.
+3. **Validação de bots de busca e IA:** confirmar ausência de bloqueios `403`/`429` no WAF/CDN para Googlebot, Bingbot, OAI-SearchBot e PerplexityBot.
+4. **Governança editorial documentada:** guia curto de blocos (o que usar, limites de caracteres, preenchimento de `alt` e estrutura de headings) para que os times locais publiquem com autonomia sem quebrar layout ou acessibilidade.
+
+Edge Delivery Services não é apenas uma troca de tecnologia de CMS — é uma disciplina de engenharia que devolve velocidade de publicação aos editores e velocidade real de carregamento ao usuário final.

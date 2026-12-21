@@ -1,0 +1,120 @@
+---
+title: 'Arquitetura de CDN Estática de Fontes sem Bloquear o First Paint'
+metaTitle: 'CDN Estática de Fontes WOFF2 e Performance | Grimm'
+description: 'Tire fontes proprietárias de cadeias frágeis de terceiros, faça subsetting WOFF2 para sites multilíngues e mantenha o CLS zerado.'
+date: '2026-04-12'
+locale: 'pt-br'
+tags: ['Performance', 'Tipografia', 'Edge CDN']
+cover: '/images/plates/plate-fonts-compass.webp'
+coverAlt: 'Gravura em madeira de tipos móveis e rosa dos ventos representando CDN estática de fontes WOFF2'
+coverCaption: 'FIG. 05 — TIPOGRAFIA ESTÁTICA NA BORDA'
+translationSlug: 'static-font-cdn-architecture'
+relatedService: 'performance'
+relatedWork: 'static-font-cdn'
+---
+
+Tipografia carrega mais identidade de marca do que quase qualquer outra camada de uma interface. Retire cores, imagens e movimento, e uma página bem composta ainda permanece reconhecível. Mesmo assim, em auditorias de produção, fontes web seguem entre as causas mais comuns de Largest Contentful Paint lento, texto invisível no carregamento e saltos de layout no mobile.
+
+O problema raramente está na família tipográfica em si. Ele mora na forma como os arquivos são empacotados e entregues. Muitos times colam um stylesheet de terceiros no `<head>` ou servem arquivos desktop brutos direto da origem da aplicação e nunca revisitam essa escolha. Quando o tráfego cruza regiões ou a rede móvel oscila, essa decisão casual vira um imposto permanente de renderização.
+
+Nesta nota, detalhamos a arquitetura de CDN estática de fontes que aplicamos em [otimização de performance e acessibilidade WCAG](/pt-br/servicos/performance-acessibilidade/) e no nosso [estudo de caso de CDN Estática de Fontes](/pt-br/trabalhos/cdn-estatica-de-fontes/): subsets WOFF2 auto-hospedados, versionamento imutável na URL, cache disciplinado na borda, fallbacks com métricas ajustadas e pré-carregamento seletivo.
+
+## Por Que Cadeias de Fontes de Terceiros Travam o First Paint
+
+Um navegador só começa a baixar uma fonte web depois de descobrir a declaração `@font-face`, interpretar o CSS e confirmar que algum nó do DOM realmente usa aquela família e peso. Quando o site depende de um provedor externo de stylesheets, o caminho crítico de renderização acumula uma cascata evitável de rede:
+
+1. O navegador analisa o HTML e abre resolução DNS, handshake TCP e negociação TLS para o domínio do stylesheet externo.
+2. Baixa e interpreta o CSS gerado, frequentemente com TTL curto porque o provedor varia a resposta por User-Agent.
+3. Só então descobre as URLs reais dos binários `.woff2` — em geral hospedados em um segundo domínio externo que exige mais um handshake de conexão.
+4. Enquanto esses binários não chegam, o navegador esconde o texto ou pinta uma fonte de sistema incompatível e refaz o layout da página depois.
+
+Mover os arquivos de fonte para a própria origem — ou para um host estático dedicado na borda aproveitando coalescência HTTP/3 — elimina essa cascata. Você remove dependências externas de DNS, recupera cache determinístico e mantém a tipografia sob a mesma disciplina de deploy do restante do seu [desenvolvimento web em React e Next.js](/pt-br/servicos/desenvolvimento-web/).
+
+## Subsetting de WOFF2 por Alfabeto e Peso
+
+Arquivos OpenType ou TrueType desktop brutos costumam carregar glifos de grego, cirílico, vietnamita, símbolos matemáticos e conjuntos estilísticos que uma publicação em português e inglês nunca renderiza. Enviar uma fonte sem subsetting obriga todo visitante a baixar peso morto antes que o título principal estabilize.
+
+Todos os navegadores modernos suportam WOFF2 com compressão Brotli nativa. Combinar conversão para WOFF2 com subsetting explícito de `unicode-range` reduz drasticamente o payload preservando todos os acentos do português (`á`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`) e a pontuação editorial (`—`, `–`, `“`, `”`, `…`).
+
+```bash
+# Gera um subset enxuto Latin + Latin-Extended em WOFF2 com fonttools
+pyftsubset EditorialSerif-Medium.ttf \
+  --output-file="editorial-serif-500.latin.v1.woff2" \
+  --flavor=woff2 \
+  --layout-features='kern,liga,clig,calt' \
+  --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F"
+```
+
+Fontes variáveis também merecem atenção, mas meça antes de presumir que sempre vencem. Se o design system usa apenas dois pesos estáticos — como `400` e `500` —, dois arquivos WOFF2 estáticos bem recortados costumam ser menores e mais rápidos de interpretar do que um binário variável multi-eixo com eixos ópticos que o CSS nunca anima.
+
+### Disciplina de Pesos Começa no Design System
+
+Nenhuma CDN salva uma página que baixa doze arquivos de fonte em quatro famílias. Antes de otimizar o transporte, audite quais pesos realmente aparecem nos templates em produção. Em interfaces editoriais, três famílias com papéis claros — uma serifada de destaque, uma sans neutra para leitura e uma monoespaçada para rótulos e código — cobrem toda a hierarquia com poucos arquivos.
+
+## URLs Versionadas por Hash e Cache Imutável na Borda
+
+Nunca sobrescreva um binário de fonte em uma URL sem versão como `/fonts/serif.woff2`. URLs mutáveis obrigam valores curtos de `max-age` e revalidações condicionais, anulando o ganho da rede de borda.
+
+Trate cada build de fonte como um chunk JavaScript com fingerprint. Inclua um hash de conteúdo ou revisão explícita no nome do arquivo e entregue com cache imutável na borda:
+
+```http
+HTTP/2 200
+Content-Type: font/woff2
+Cache-Control: public, max-age=31536000, immutable
+Access-Control-Allow-Origin: *
+Timing-Allow-Origin: *
+```
+
+Dois detalhes sutis fazem diferença real em produção:
+
+- **Desative compressão dupla em `.woff2`.** Arquivos WOFF2 já usam compressão Brotli internamente. Aplicar gzip ou Brotli novamente na CDN gasta CPU sem economizar bytes.
+- **Envie sempre headers de CORS.** A especificação Fetch trata requisições de fonte com CORS mesmo quando iniciadas via CSS. Se a CDN estática roda em subdomínio dedicado (como `fonts.seudominio.com`), omitir `Access-Control-Allow-Origin` faz o navegador rejeitar a fonte silenciosamente.
+
+## Eliminando Salto de Layout com Fallbacks de Métrica Ajustada
+
+Mesmo quando a fonte chega rápido, `font-display: swap` ainda pode provocar Cumulative Layout Shift visível se a fonte de sistema usada no fallback tiver largura de caracteres ou altura de linha diferentes da fonte oficial. Parágrafos quebram em uma linha extra na primeira pintura e encolhem quando a webfont entra, deslocando botões, menus e imagens.
+
+Os ajustes de métrica em CSS (`size-adjust`, `ascent-override`, `descent-override` e `line-gap-override`) resolvem isso de forma limpa. Ao declarar um `@font-face` local calibrado para a altura-x e o avanço da fonte final, o texto ocupa quase exatamente o mesmo espaço vertical antes e depois da troca.
+
+```css
+@font-face {
+  font-family: 'EditorialSerif-Fallback';
+  src: local('Georgia');
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'EditorialSerif';
+  src: url('/fonts/editorial-serif-500.a8c1f2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'EditorialSerif', 'EditorialSerif-Fallback', Georgia, serif;
+}
+```
+
+## Pré-carregue Apenas a Fonte Crítica Acima da Dobra
+
+É tentador colocar `<link rel="preload" as="font">` para todas as fontes do stylesheet. Evite isso. Pré-carregamento excessivo disputa banda com a imagem LCP e com o CSS crítico em redes móveis limitadas, piorando justamente a métrica que você queria otimizar.
+
+Reserve `preload` estritamente para a fonte principal visível na primeira dobra — em geral o peso do título principal ou do corpo de texto — e inclua sempre `crossorigin="anonymous"`. Sem esse atributo, o navegador ignora a resposta pré-carregada e baixa o arquivo duas vezes.
+
+## Checklist de Verificação Antes da Virada
+
+Antes de migrar um portal multi-região ou plataforma de [desenvolvimento Adobe Experience Manager (AEM)](/pt-br/servicos/adobe-experience-manager/) para uma CDN estática de fontes, valide quatro pontos objetivos:
+
+- **Waterfall de rede:** confirme zero requisições para CDNs externas de fontes e zero downloads duplicados por ausência de `crossorigin`.
+- **Cobertura de acentos:** revise textos reais em português e inglês lado a lado para garantir que caracteres acentuados nunca caiam em uma fonte de sistema inesperada.
+- **Troca sob rede lenta:** teste com throttling mobile para confirmar leitura imediata com `font-display: swap` e ausência de saltos de layout abaixo da dobra.
+- **Headers de cache:** inspecione respostas em visitas repetidas garantindo que `immutable` se mantém sem revalidações condicionais.
+
+Boa tipografia parece natural para o leitor e invisível nos gráficos de performance. Quando entrega de fontes é tratada como infraestrutura real, direção editorial forte e Core Web Vitals rigorosos deixam de competir e passam a se reforçar.

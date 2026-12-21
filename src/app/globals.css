@@ -306,3 +306,44 @@
 .grimm-prose pre [data-line] {
   padding: 0 0.25rem;
 }
+
+.grimm-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  display: block;
+  overflow-x: auto;
+  border: 1px solid var(--grimm-hairline);
+  border-radius: 6px;
+  background-color: var(--grimm-ink-soft);
+}
+
+.grimm-prose thead {
+  background-color: var(--grimm-ink-raised);
+  border-bottom: 1px solid var(--grimm-hairline);
+}
+
+.grimm-prose th {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--grimm-candle);
+  text-align: left;
+  padding: 0.875rem 1rem;
+  white-space: nowrap;
+}
+
+.grimm-prose td {
+  color: var(--grimm-bone-muted);
+  padding: 0.875rem 1rem;
+  border-top: 1px solid var(--grimm-hairline);
+  vertical-align: top;
+}
+
+.grimm-prose td strong {
+  color: var(--grimm-bone);
+}
