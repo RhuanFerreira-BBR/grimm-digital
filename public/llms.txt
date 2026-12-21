@@ -4,6 +4,8 @@
 
 - Website (English): https://grimmdev.com/
 - Website (Portuguese): https://grimmdev.com/pt-br/
+- XML Sitemap: https://grimmdev.com/sitemap.xml
+- Founder & Principal Software Engineer: Rhuan Kisiolar (LinkedIn: https://www.linkedin.com/in/rhuan-kisiolar/ | GitHub: https://github.com/RhuanFerreira-BBR)
 - Contact email: contato@grimmdev.com
 - Location & timezone: Porto Alegre, RS, Brazil (UTC-3 — full overlap with US Eastern working hours and afternoon overlap with Europe)
 - Working languages: English and Portuguese
@@ -51,6 +53,8 @@ Architectural case studies documented by technical problem, architecture decisio
 > Estúdio independente de engenharia de software sediado em Porto Alegre, RS, Brasil (UTC-3). A Grimm desenvolve plataformas Adobe Experience Manager (AEM), lojas Shopify headless, aplicações web em React, TypeScript e Next.js, além de auditoria e otimização de Core Web Vitals e acessibilidade WCAG 2.2 AA.
 
 - Site em português: https://grimmdev.com/pt-br/
+- Sitemap XML: https://grimmdev.com/sitemap.xml
+- Fundador e Engenheiro de Software Principal: Rhuan Kisiolar (LinkedIn: https://www.linkedin.com/in/rhuan-kisiolar/ | GitHub: https://github.com/RhuanFerreira-BBR)
 - E-mail de contato: contato@grimmdev.com
 - Sede e fuso horário: Porto Alegre, Brasil (UTC-3), atendimento remoto em português e inglês para Brasil e exterior.
 - Modelos de contratação: projeto fechado por marcos, capacidade dedicada (mínimo 10h/semana) e auditoria técnica.

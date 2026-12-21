@@ -12,7 +12,7 @@ import {
   type ServiceKey,
   type WorkKey,
 } from './i18n';
-import { absoluteUrl, assetPath, CONTACT_EMAIL, SITE_URL } from './site';
+import { absoluteUrl, assetPath, CONTACT_EMAIL, FOUNDER, SITE_URL } from './site';
 
 export const SHARED_LAYOUT_METADATA: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -167,6 +167,9 @@ export function buildOrganizationJsonLd(locale: Locale) {
     name: dict.brand.name,
     alternateName: ['Grimm Engineering Studio', 'Grimm Dev'],
     url: SITE_URL,
+    founder: {
+      '@id': `${SITE_URL}/#founder`,
+    },
     logo: {
       '@type': 'ImageObject',
       url: absoluteUrl('/icon-512.png'),
@@ -174,6 +177,13 @@ export function buildOrganizationJsonLd(locale: Locale) {
       height: 512,
     },
     email: CONTACT_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: CONTACT_EMAIL,
+      availableLanguage: ['English', 'Portuguese'],
+      areaServed: ['BR', 'Worldwide'],
+    },
     description: dict.meta.home.description,
     address: {
       '@type': 'PostalAddress',
@@ -204,6 +214,84 @@ export function buildOrganizationJsonLd(locale: Locale) {
       'Web Accessibility (WCAG AA)',
     ],
     ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+}
+
+export function buildFounderJsonLd(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#founder`,
+    name: FOUNDER.name,
+    jobTitle: FOUNDER.jobTitle[locale],
+    url: FOUNDER.linkedin,
+    sameAs: [...FOUNDER.sameAs],
+    worksFor: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    knowsAbout: [
+      'Adobe Experience Manager (AEM)',
+      'AEM Edge Delivery Services',
+      'Shopify Headless Commerce',
+      'React',
+      'TypeScript',
+      'Next.js',
+      'Core Web Vitals',
+      'Web Accessibility (WCAG 2.2 AA)',
+    ],
+  };
+}
+
+export function buildContactPageJsonLd(locale: Locale) {
+  const dict = getDictionary(locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: dict.meta.contact.title,
+    description: dict.meta.contact.description,
+    url: absoluteUrl(getRoute(locale, 'contact')),
+    inLanguage: dict.htmlLang,
+    mainEntity: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+export interface CollectionListEntry {
+  name: string;
+  pathname: string;
+  description?: string;
+}
+
+export function buildCollectionPageJsonLd(options: {
+  locale: Locale;
+  name: string;
+  description: string;
+  pathname: string;
+  items: CollectionListEntry[];
+  type?: 'CollectionPage' | 'Blog';
+}) {
+  const dict = getDictionary(options.locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': options.type ?? 'CollectionPage',
+    name: options.name,
+    description: options.description,
+    url: absoluteUrl(options.pathname),
+    inLanguage: dict.htmlLang,
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: options.items.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: entry.name,
+        url: absoluteUrl(entry.pathname),
+        ...(entry.description ? { description: entry.description } : {}),
+      })),
+    },
   };
 }
 
@@ -335,12 +423,16 @@ export function buildBlogPostingJsonLd(options: {
     image: absoluteUrl(options.image ?? fallbackImage),
     keywords: options.tags.join(', '),
     author: {
-      '@type': 'Organization',
-      name: dict.brand.name,
-      url: SITE_URL,
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.jobTitle[options.locale],
+      url: FOUNDER.linkedin,
+      sameAs: [...FOUNDER.sameAs],
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: dict.brand.name,
       url: SITE_URL,
       logo: {

@@ -1,8 +1,15 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { getAllPosts } from '@/lib/blog';
-import { formatDate, getBlogPostRoute, getDictionary, getRoute, type Locale } from '@/lib/i18n';
-import { buildBreadcrumbListJsonLd } from '@/lib/seo';
+import {
+  formatDate,
+  getBlogPostRoute,
+  getDictionary,
+  getRoute,
+  getServiceRoute,
+  type Locale,
+} from '@/lib/i18n';
+import { buildBreadcrumbListJsonLd, buildCollectionPageJsonLd } from '@/lib/seo';
 import { assetPath } from '@/lib/site';
 
 interface BlogIndexViewProps {
@@ -12,17 +19,34 @@ interface BlogIndexViewProps {
 export function BlogIndexView({ locale }: BlogIndexViewProps) {
   const dict = getDictionary(locale);
   const posts = getAllPosts(locale);
+  const blogPath = getRoute(locale, 'blog');
   const contactRoute = getRoute(locale, 'contact');
   const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     { name: dict.nav.home, pathname: getRoute(locale, 'home') },
-    { name: dict.nav.blog, pathname: getRoute(locale, 'blog') },
+    { name: dict.nav.blog, pathname: blogPath },
   ]);
+  const blogJsonLd = buildCollectionPageJsonLd({
+    locale,
+    type: 'Blog',
+    name: dict.meta.blog.title,
+    description: dict.meta.blog.description,
+    pathname: blogPath,
+    items: posts.map((post) => ({
+      name: post.title,
+      pathname: getBlogPostRoute(locale, post.slug),
+      description: post.description,
+    })),
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
       <section className="py-12 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col gap-4">
@@ -126,6 +150,43 @@ export function BlogIndexView({ locale }: BlogIndexViewProps) {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Editorial Scope & Core Disciplines */}
+      <section className="border-t border-hairline py-12 md:py-24">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
+              {dict.blogPage.editorialNote.eyebrow}
+            </span>
+            <h2 className="font-headline text-[28px] leading-[1.15] md:text-[36px] md:leading-[1.1] font-medium text-bone">
+              {dict.blogPage.editorialNote.title}
+            </h2>
+            <p className="text-base text-bone-muted leading-relaxed text-pretty">
+              {dict.blogPage.editorialNote.body}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bone-subtle">
+              {dict.blogPage.editorialNote.topicsEyebrow}
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {dict.blogPage.editorialNote.topics.map((topic) => (
+                <Link
+                  key={topic.serviceKey}
+                  href={getServiceRoute(locale, topic.serviceKey)}
+                  className="group bg-surface-soft border border-hairline rounded-md p-5 flex flex-col gap-2 hover:border-candle/50 transition-colors duration-200"
+                >
+                  <h3 className="font-headline text-xl font-medium text-bone group-hover:text-candle transition-colors duration-200">
+                    {topic.title}
+                  </h3>
+                  <p className="text-sm text-bone-muted leading-relaxed">{topic.description}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

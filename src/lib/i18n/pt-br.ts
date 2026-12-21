@@ -1024,6 +1024,38 @@ export const ptBrDictionary: Dictionary = {
     closingEyebrow: 'PRÓXIMO PASSO',
     closingTitle: 'Quer aprofundar um desses temas no seu projeto?',
     closingCta: 'Falar com a Grimm',
+    editorialNote: {
+      eyebrow: 'LINHA EDITORIAL // NOTAS DE PRODUÇÃO',
+      title: 'Escrito a partir de arquiteturas reais, sem ruído.',
+      body: 'Cada texto do diário técnico da Grimm documenta padrões que projetamos e auditamos em produção: plataformas Adobe Experience Manager com Edge Delivery Services, storefronts desacopladas sobre a Shopify Storefront API, pipelines estáticos de fontes WOFF2 e remediação de Core Web Vitals e acessibilidade WCAG 2.2 AA. Publicamos menos artigos, porém com trade-offs técnicos completos e aplicáveis.',
+      topicsEyebrow: 'DISCIPLINAS COBERTAS',
+      topics: [
+        {
+          title: 'Adobe Experience Manager & Edge Delivery',
+          description:
+            'Bibliotecas de blocos reutilizáveis, contratos do Universal Editor e governança multi-região.',
+          serviceKey: 'aem',
+        },
+        {
+          title: 'Shopify Headless & Storefront GraphQL',
+          description:
+            'Separação entre camada editorial e estado transacional, busca facetada e checkout nativo.',
+          serviceKey: 'headless',
+        },
+        {
+          title: 'Core Web Vitals & WCAG 2.2 AA',
+          description:
+            'Subsetting estático de fontes, diagnóstico de LCP/CLS, HTML semântico e navegação por teclado.',
+          serviceKey: 'performance',
+        },
+        {
+          title: 'Produtos em React, TypeScript & Next.js',
+          description:
+            'Exports estáticos, aplicações SSR, rotas bilíngues e design systems orientados a tokens.',
+          serviceKey: 'web',
+        },
+      ],
+    },
   },
   contactPage: {
     eyebrow: 'EPÍLOGO — CONTATO',
@@ -1039,6 +1071,26 @@ export const ptBrDictionary: Dictionary = {
       command: 'grimm init --contato',
       status: 'canal aberto',
     },
+    guideEyebrow: 'ANTES DE CONVERSARMOS // DETALHES PRÁTICOS',
+    guideTitle: 'Como iniciar uma conversa técnica objetiva.',
+    guideCards: [
+      {
+        number: '01 // O QUE COMPARTILHAR',
+        title: 'Contexto vale mais que um briefing longo',
+        body: 'Conte qual é a stack atual (AEM, Shopify, React/Next.js ou legado), qual gargalo precisa ser resolvido primeiro e se existem prazos de lançamento ou restrições de time. Links do site em produção ou staging ajudam na análise inicial.',
+      },
+      {
+        number: '02 // MODELOS DE ATUAÇÃO',
+        title: 'Três formatos claros de contratação',
+        body: 'Atuamos por projeto fechado em marcos, capacidade semanal dedicada (mínimo de 10 horas/semana) ou auditorias técnicas focadas em Core Web Vitals, acessibilidade WCAG 2.2 AA e arquitetura de plataforma.',
+      },
+      {
+        number: '03 // ENGENHARIA DIRETA',
+        title: 'Acesso direto, fuso UTC-3',
+        body: 'Sediados em Porto Alegre, RS (UTC-3), atendemos Brasil, América do Norte e Europa. Você conversa direto com o fundador Rhuan Kisiolar e quem escreve o código, em português ou inglês, com faturamento em BRL, USD ou EUR.',
+      },
+    ],
+    howWeWorkLinkLabel: 'Ver como trabalhamos, formatos e perguntas frequentes',
   },
   contactForm: {
     nameLabel: 'Seu nome',

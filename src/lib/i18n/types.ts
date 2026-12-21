@@ -361,6 +361,13 @@ export interface Dictionary {
     closingEyebrow: string;
     closingTitle: string;
     closingCta: string;
+    editorialNote: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      topicsEyebrow: string;
+      topics: { title: string; description: string; serviceKey: ServiceKey }[];
+    };
   };
   contactPage: {
     eyebrow: string;
@@ -375,6 +382,14 @@ export interface Dictionary {
       command: string;
       status: string;
     };
+    guideEyebrow: string;
+    guideTitle: string;
+    guideCards: {
+      number: string;
+      title: string;
+      body: string;
+    }[];
+    howWeWorkLinkLabel: string;
   };
   contactForm: {
     nameLabel: string;

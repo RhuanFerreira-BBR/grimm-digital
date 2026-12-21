@@ -10,7 +10,7 @@ import {
   type Locale,
   type ServiceItem,
 } from '@/lib/i18n';
-import { buildBreadcrumbListJsonLd } from '@/lib/seo';
+import { buildBreadcrumbListJsonLd, buildCollectionPageJsonLd } from '@/lib/seo';
 
 interface ServicesViewProps {
   locale: Locale;
@@ -78,16 +78,32 @@ export function ServicesView({ locale }: ServicesViewProps) {
   const dict = getDictionary(locale);
   const firstHalf = dict.services.slice(0, 2);
   const secondHalf = dict.services.slice(2);
+  const servicesPath = getRoute(locale, 'services');
   const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
     { name: dict.nav.home, pathname: getRoute(locale, 'home') },
-    { name: dict.nav.services, pathname: getRoute(locale, 'services') },
+    { name: dict.nav.services, pathname: servicesPath },
   ]);
+  const collectionJsonLd = buildCollectionPageJsonLd({
+    locale,
+    name: dict.meta.services.title,
+    description: dict.meta.services.description,
+    pathname: servicesPath,
+    items: dict.services.map((service) => ({
+      name: service.titlePlain,
+      pathname: getServiceRoute(locale, service.id),
+      description: service.shortDesc,
+    })),
+  });
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
       {/* Page Header (intentionally without repeating the terminal) */}

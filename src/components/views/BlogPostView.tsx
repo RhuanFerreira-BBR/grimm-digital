@@ -15,7 +15,7 @@ import {
   type Locale,
 } from '@/lib/i18n';
 import { buildBlogPostingJsonLd, buildBreadcrumbListJsonLd } from '@/lib/seo';
-import { absoluteUrl } from '@/lib/site';
+import { absoluteUrl, FOUNDER } from '@/lib/site';
 
 interface BlogPostViewProps {
   locale: Locale;
@@ -84,6 +84,18 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
               <time dateTime={post.date}>
                 {dict.blogPage.publishedOn} {formatDate(post.date, locale)}
               </time>
+              <span aria-hidden="true">·</span>
+              <span>
+                {locale === 'pt-br' ? 'Por' : 'By'}{' '}
+                <a
+                  href={FOUNDER.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-bone hover:text-candle transition-colors duration-200 underline decoration-hairline hover:decoration-candle underline-offset-4"
+                >
+                  {FOUNDER.name}
+                </a>
+              </span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5 text-bone-muted">
                 <Clock className="w-3.5 h-3.5 text-candle" strokeWidth={1.5} aria-hidden="true" />

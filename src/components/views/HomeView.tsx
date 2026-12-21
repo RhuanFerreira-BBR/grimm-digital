@@ -5,7 +5,7 @@ import { DecorativeTerminal } from '@/components/DecorativeTerminal';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { Reveal } from '@/components/Reveal';
 import { getDictionary, getRoute, getServiceRoute, getWorkRoute, type Locale } from '@/lib/i18n';
-import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
+import { buildFounderJsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { assetPath, CONTACT_EMAIL } from '@/lib/site';
 
 interface HomeViewProps {
@@ -19,6 +19,7 @@ export function HomeView({ locale }: HomeViewProps) {
   const contactRoute = getRoute(locale, 'contact');
 
   const organizationLd = buildOrganizationJsonLd(locale);
+  const founderLd = buildFounderJsonLd(locale);
   const websiteLd = buildWebSiteJsonLd(locale);
 
   return (
@@ -26,6 +27,10 @@ export function HomeView({ locale }: HomeViewProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderLd) }}
       />
       <script
         type="application/ld+json"

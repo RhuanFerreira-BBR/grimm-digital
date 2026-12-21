@@ -25,6 +25,17 @@ export const STUDIO_LOCATION = {
 
 export const STUDIO_LOCATION_SHORT = 'Porto Alegre, BR';
 
+export const FOUNDER = {
+  name: 'Rhuan Kisiolar',
+  jobTitle: {
+    en: 'Founder & Principal Software Engineer',
+    'pt-br': 'Fundador e Engenheiro de Software Principal',
+  },
+  linkedin: 'https://www.linkedin.com/in/rhuan-kisiolar/',
+  github: 'https://github.com/RhuanFerreira-BBR',
+  sameAs: ['https://www.linkedin.com/in/rhuan-kisiolar/', 'https://github.com/RhuanFerreira-BBR'],
+} as const;
+
 /**
  * Prefixes static assets stored under /public with NEXT_PUBLIC_BASE_PATH
  * so assets resolve identically on both grimmdev.com and GitHub Pages subpaths.

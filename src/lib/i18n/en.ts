@@ -1032,6 +1032,38 @@ export const enDictionary: Dictionary = {
     closingEyebrow: 'NEXT STEP',
     closingTitle: 'Want to apply these patterns to your product?',
     closingCta: 'Talk to Grimm',
+    editorialNote: {
+      eyebrow: 'EDITORIAL SCOPE // PRODUCTION NOTES',
+      title: 'Written from live architectures, not trend recaps.',
+      body: 'Every article in the Grimm engineering journal documents patterns we build and audit in production: edge-delivered Adobe Experience Manager platforms, decoupled Shopify Storefront API architectures, static WOFF2 font pipelines, and measurable Core Web Vitals and WCAG 2.2 AA accessibility remediation. We publish fewer pieces with full technical trade-offs instead of generic summaries.',
+      topicsEyebrow: 'CORE DISCIPLINES COVERED',
+      topics: [
+        {
+          title: 'Adobe Experience Manager & Edge Delivery',
+          description:
+            'Reusable block libraries, Universal Editor authoring contracts, and multi-market governance.',
+          serviceKey: 'aem',
+        },
+        {
+          title: 'Shopify Headless & Storefront GraphQL',
+          description:
+            'Separating editorial reading paths from live inventory state, faceted search, and native checkout.',
+          serviceKey: 'headless',
+        },
+        {
+          title: 'Core Web Vitals & WCAG 2.2 AA',
+          description:
+            'Static font subsetting, LCP/CLS diagnostics, semantic HTML, and keyboard-first interfaces.',
+          serviceKey: 'performance',
+        },
+        {
+          title: 'React, TypeScript & Next.js Products',
+          description:
+            'Static exports, server-rendered web apps, bilingual routing, and token-driven design systems.',
+          serviceKey: 'web',
+        },
+      ],
+    },
   },
   contactPage: {
     eyebrow: 'EPILOGUE — CONTACT',
@@ -1047,6 +1079,26 @@ export const enDictionary: Dictionary = {
       command: 'grimm init --contact',
       status: 'channel open',
     },
+    guideEyebrow: 'BEFORE WE SPEAK // PRACTICAL DETAILS',
+    guideTitle: 'How to start a focused technical conversation.',
+    guideCards: [
+      {
+        number: '01 // WHAT TO SHARE',
+        title: 'Context beats a long brief',
+        body: 'Tell us your current stack (AEM, Shopify, React/Next.js, or legacy frontend), the primary bottleneck you want to remove, and any hard launch dates or team constraints. Links to staging or production URLs are always welcome.',
+      },
+      {
+        number: '02 // ENGAGEMENT MODELS',
+        title: 'Three clear ways to work together',
+        body: 'We work through milestone-scoped projects, dedicated weekly engineering capacity (minimum 10 hours/week), or focused technical audits for Core Web Vitals, WCAG 2.2 AA accessibility, and platform architecture.',
+      },
+      {
+        number: '03 // DIRECT ENGINEERING',
+        title: 'Direct access, UTC-3 timezone',
+        body: 'Based in Porto Alegre, Brazil (UTC-3), with full overlap for US Eastern hours and afternoon overlap for Europe. You work directly with founder Rhuan Kisiolar and the engineers shipping the code, in English or Portuguese, with invoicing in BRL, USD, or EUR.',
+      },
+    ],
+    howWeWorkLinkLabel: 'Read how we work, models, and FAQ',
   },
   contactForm: {
     nameLabel: 'Your name',
