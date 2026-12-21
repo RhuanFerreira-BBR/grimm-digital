@@ -80,6 +80,7 @@ export function EpilogueCta({
 
           <a
             href={`mailto:${CONTACT_EMAIL}`}
+            data-track-location="epilogue_cta"
             className="font-mono text-xs tracking-[0.12em] text-bone-muted hover:text-candle transition-colors duration-200 min-h-[44px] inline-flex items-center"
           >
             {CONTACT_EMAIL}

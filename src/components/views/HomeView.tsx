@@ -406,6 +406,7 @@ export function HomeView({ locale }: HomeViewProps) {
             <div className="pt-2 flex flex-col gap-1 font-mono text-xs tracking-[0.12em] text-bone-muted">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
+                data-track-location="home_epilogue"
                 className="text-sm text-bone hover:text-candle transition-colors duration-200 w-fit min-h-[44px] inline-flex items-center"
               >
                 {CONTACT_EMAIL}
@@ -415,7 +416,12 @@ export function HomeView({ locale }: HomeViewProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <ContactForm locale={locale} showChapterSelect={false} rows={3} />
+            <ContactForm
+              locale={locale}
+              showChapterSelect={false}
+              rows={3}
+              placement="home_epilogue"
+            />
           </div>
         </div>
       </section>

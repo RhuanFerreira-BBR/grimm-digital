@@ -77,6 +77,7 @@ export function ContactView({ locale }: ContactViewProps) {
               </div>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
+                data-track-location="contact_page"
                 className="text-bone hover:text-candle transition-colors duration-200 w-fit min-h-[44px] inline-flex items-center"
               >
                 {CONTACT_EMAIL}
@@ -84,6 +85,7 @@ export function ContactView({ locale }: ContactViewProps) {
               {WHATSAPP_HREF && (
                 <a
                   href={WHATSAPP_HREF}
+                  data-track-location="contact_page"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[44px] text-xs uppercase tracking-[0.12em] text-bone-muted hover:text-candle transition-colors duration-200 w-fit"
@@ -112,7 +114,7 @@ export function ContactView({ locale }: ContactViewProps) {
 
           {/* Right Column: Focused Contact Form */}
           <div className="lg:col-span-7">
-            <ContactForm locale={locale} showChapterSelect rows={5} />
+            <ContactForm locale={locale} showChapterSelect rows={5} placement="contact_page" />
           </div>
         </div>
       </section>

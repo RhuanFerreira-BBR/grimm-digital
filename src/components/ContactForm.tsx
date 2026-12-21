@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { AlertCircle, ArrowLeft, ArrowRight, Check, Mail } from 'lucide-react';
 import { z } from 'zod';
+import { trackLeadError, trackLeadSubmission, type FormPlacement } from '@/lib/analytics';
 import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
 import { CONTACT_EMAIL, FORMSPREE_ENDPOINT } from '@/lib/site';
 
@@ -11,11 +12,17 @@ interface ContactFormProps {
   locale: Locale;
   showChapterSelect?: boolean;
   rows?: number;
+  placement?: FormPlacement;
 }
 
 type FieldErrors = Partial<Record<'name' | 'email' | 'project', string>>;
 
-export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: ContactFormProps) {
+export function ContactForm({
+  locale,
+  showChapterSelect = true,
+  rows = 5,
+  placement = 'contact_page',
+}: ContactFormProps) {
   const dict = getDictionary(locale);
   const t = dict.contactForm;
   const homeRoute = getRoute(locale, 'home');
@@ -84,16 +91,23 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
       });
 
       if (!response.ok) {
+        trackLeadError({ locale, placement, reason: 'http_error' });
         setStatus('error');
         return;
       }
 
+      trackLeadSubmission({
+        locale,
+        placement,
+        chapter: showChapterSelect ? parsed.data.chapter : 'general',
+      });
       setStatus('success');
       setName('');
       setEmail('');
       setChapter('web');
       setProject('');
     } catch {
+      trackLeadError({ locale, placement, reason: 'network_error' });
       setStatus('error');
     }
   }
@@ -366,6 +380,7 @@ export function ContactForm({ locale, showChapterSelect = true, rows = 5 }: Cont
             {t.errorPrefix}{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
+              data-track-location="form_fallback"
               className="font-mono text-candle underline underline-offset-4 hover:text-bone transition-colors duration-200"
             >
               {CONTACT_EMAIL}

@@ -1,5 +1,6 @@
 import Script from 'next/script';
 import type { ReactNode } from 'react';
+import { ConversionClickTracker } from '@/components/ConversionClickTracker';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
 interface DocumentShellProps {
@@ -22,6 +23,8 @@ export function DocumentShell({ locale, children }: DocumentShellProps) {
             {GTM_LOADER_SCRIPT}
           </Script>
         ) : null}
+
+        <ConversionClickTracker locale={locale} />
 
         {/* Skip to content link for keyboard & screen-reader users */}
         <a
