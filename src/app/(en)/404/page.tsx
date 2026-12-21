@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import './globals.css';
-import { SiteLayout } from '@/components/SiteLayout';
 import { NotFoundView } from '@/components/views/NotFoundView';
 
 export const metadata: Metadata = {
@@ -9,10 +7,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function NotFoundPage() {
-  return (
-    <SiteLayout locale="en">
-      <NotFoundView locale="en" />
-    </SiteLayout>
-  );
+export default function EnNotFoundPage() {
+  return <NotFoundView locale="en" />;
 }

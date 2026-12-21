@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
@@ -8,21 +9,20 @@ interface DocumentShellProps {
 
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 
-const GTM_INIT_SCRIPT = `window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
+const GTM_LOADER_SCRIPT = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WCMLJZ7P');`;
 
 export function DocumentShell({ locale, children }: DocumentShellProps) {
   const dict = getDictionary(locale);
 
   return (
     <html lang={dict.htmlLang}>
-      {IS_PRODUCTION ? (
-        // eslint-disable-next-line @next/next/no-head-element
-        <head>
-          <script dangerouslySetInnerHTML={{ __html: GTM_INIT_SCRIPT }} />
-          <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCMLJZ7P" />
-        </head>
-      ) : null}
       <body className="bg-surface text-bone font-body antialiased relative min-h-screen">
+        {IS_PRODUCTION ? (
+          <Script id="gtm-init" strategy="afterInteractive">
+            {GTM_LOADER_SCRIPT}
+          </Script>
+        ) : null}
+
         {/* Skip to content link for keyboard & screen-reader users */}
         <a
           href="#main-content"

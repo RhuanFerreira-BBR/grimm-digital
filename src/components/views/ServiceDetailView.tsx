@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown } from 'lucide-react';
 import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
+import { getAllPosts } from '@/lib/blog';
 import {
+  getBlogPostRoute,
   getDictionary,
   getRoute,
   getServiceByKey,
@@ -29,6 +31,7 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
   const servicesRoute = getRoute(locale, 'services');
   const contactRoute = getRoute(locale, 'contact');
   const relatedWork = getWorkByKey(locale, detail.relatedWorkId);
+  const relatedPosts = getAllPosts(locale).filter((post) => post.relatedService === serviceKey);
 
   const serviceJsonLd = buildServiceJsonLd(locale, serviceKey);
   const faqJsonLd = buildFaqPageJsonLd(detail.faq);
@@ -80,8 +83,8 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
           </div>
 
           <h1 className="font-display text-[40px] leading-[1.08] md:text-[64px] md:leading-[1.05] tracking-[-0.02em] font-medium text-bone text-balance max-w-4xl">
-            {service.titlePrefix}
-            <em className="italic text-candle">{service.titleEmphasis}</em>
+            {detail.h1Prefix ?? service.titlePrefix}
+            <em className="italic text-candle">{detail.h1Emphasis ?? service.titleEmphasis}</em>
           </h1>
 
           <p className="text-lg text-bone-muted max-w-[65ch] leading-relaxed text-pretty">
@@ -280,6 +283,37 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
                 </span>
               </div>
             </Link>
+
+            {relatedPosts.length > 0 && (
+              <div className="mt-6 grid grid-cols-1 gap-4">
+                {relatedPosts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={getBlogPostRoute(locale, post.slug)}
+                    className="group bg-surface-soft border border-hairline rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-200 hover:border-candle/50"
+                  >
+                    <div className="flex flex-col gap-1.5">
+                      <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-candle">
+                        <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <span>{dict.nav.blog}</span>
+                      </span>
+                      <h3 className="font-headline text-xl sm:text-2xl font-medium text-bone group-hover:text-candle transition-colors duration-200">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-bone-muted max-w-[65ch]">{post.description}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-candle shrink-0">
+                      <span>{dict.blogPage.readArticle}</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

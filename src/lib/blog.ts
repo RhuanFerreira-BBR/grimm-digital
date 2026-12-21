@@ -8,6 +8,7 @@ const BLOG_ROOT = path.join(process.cwd(), 'content', 'blog');
 
 const frontmatterSchema = z.object({
   title: z.string().min(3),
+  metaTitle: z.string().min(3).optional(),
   description: z.string().min(10),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must follow YYYY-MM-DD'),
   locale: z.enum(['en', 'pt-br']),
@@ -38,7 +39,7 @@ export interface BlogPost extends BlogPostSummary {
   headings: TocHeading[];
 }
 
-function slugifyHeading(text: string): string {
+export function slugifyHeading(text: string): string {
   return text
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -127,6 +128,7 @@ export function getAllPosts(locale: Locale): BlogPostSummary[] {
       return {
         slug: post.slug,
         title: post.title,
+        metaTitle: post.metaTitle,
         description: post.description,
         date: post.date,
         locale: post.locale,

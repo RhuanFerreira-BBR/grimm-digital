@@ -18,8 +18,8 @@ interface SitemapEntry {
   changeFrequency: 'weekly' | 'monthly';
   priority: string;
   alternates: {
-    en: string;
-    ptBr: string;
+    en?: string;
+    ptBr?: string;
     xDefault: string;
   };
 }
@@ -101,13 +101,13 @@ function buildEntries(): SitemapEntry[] {
     const enUrl = absoluteUrl(getBlogPostRoute('en', post.slug));
     const ptUrl = post.translationSlug
       ? absoluteUrl(getBlogPostRoute('pt-br', post.translationSlug))
-      : absoluteUrl(getRoute('pt-br', 'blog'));
+      : undefined;
     return {
       url: enUrl,
       lastModified: `${post.date}T00:00:00.000Z`,
       changeFrequency: 'monthly',
       priority: '0.7',
-      alternates: { en: enUrl, ptBr: ptUrl, xDefault: enUrl },
+      alternates: { en: enUrl, ...(ptUrl ? { ptBr: ptUrl } : {}), xDefault: enUrl },
     };
   });
 
@@ -115,13 +115,13 @@ function buildEntries(): SitemapEntry[] {
     const ptUrl = absoluteUrl(getBlogPostRoute('pt-br', post.slug));
     const enUrl = post.translationSlug
       ? absoluteUrl(getBlogPostRoute('en', post.translationSlug))
-      : absoluteUrl(getRoute('en', 'blog'));
+      : undefined;
     return {
       url: ptUrl,
       lastModified: `${post.date}T00:00:00.000Z`,
       changeFrequency: 'monthly',
       priority: '0.7',
-      alternates: { en: enUrl, ptBr: ptUrl, xDefault: enUrl },
+      alternates: { ...(enUrl ? { en: enUrl } : {}), ptBr: ptUrl, xDefault: enUrl ?? ptUrl },
     };
   });
 
@@ -133,17 +133,27 @@ export function GET() {
   const cssHref = escapeXml(assetPath('/sitemap.css'));
 
   const urlsXml = entries
-    .map(
-      (entry) => `  <url>
+    .map((entry) => {
+      const altLinks = [
+        entry.alternates.en
+          ? `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(entry.alternates.en)}" />`
+          : null,
+        entry.alternates.ptBr
+          ? `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${escapeXml(entry.alternates.ptBr)}" />`
+          : null,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(entry.alternates.xDefault)}" />`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      return `  <url>
     <loc>${escapeXml(entry.url)}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(entry.alternates.en)}" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="${escapeXml(entry.alternates.ptBr)}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(entry.alternates.xDefault)}" />
+${altLinks}
     <lastmod>${escapeXml(entry.lastModified)}</lastmod>
     <changefreq>${entry.changeFrequency}</changefreq>
     <priority>${entry.priority}</priority>
-  </url>`,
-    )
+  </url>`;
+    })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

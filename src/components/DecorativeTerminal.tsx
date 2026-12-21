@@ -18,7 +18,7 @@ export function DecorativeTerminal({
   return (
     <div
       className={`bg-surface-soft border border-hairline rounded-sm overflow-hidden ${className}`}
-      aria-label="Terminal"
+      aria-hidden="true"
     >
       {!compact && title && (
         <div className="flex items-center justify-between px-4 py-2 border-b border-hairline bg-surface-raised">

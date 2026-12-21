@@ -16,6 +16,8 @@ export interface ServiceFaqItem {
 export interface ServiceDetailContent {
   metaTitle: string;
   metaDescription: string;
+  h1Prefix?: string;
+  h1Emphasis?: string;
   serviceType: string;
   chapterLabel: string;
   definition: string;

@@ -62,7 +62,9 @@ export function BlogIndexView({ locale }: BlogIndexViewProps) {
                         width={880}
                         height={660}
                         loading={idx === 0 ? 'eager' : 'lazy'}
-                        className="w-full aspect-[16/9] object-cover block"
+                        decoding={idx === 0 ? 'sync' : 'async'}
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
+                        className="w-full aspect-[4/3] object-cover block"
                       />
                     </Link>
                   )}

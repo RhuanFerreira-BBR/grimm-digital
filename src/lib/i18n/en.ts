@@ -50,7 +50,7 @@ export const enDictionary: Dictionary = {
         'Hire remote AEM developers and nearshore frontend developers in Porto Alegre, Brazil (UTC-3). Full US Eastern overlap, direct engineering, clear milestones.',
     },
     work: {
-      title: 'Work — Grimm',
+      title: 'Case Studies — AEM, Headless Commerce & Edge | Grimm',
       description:
         'Selected work by Grimm: global AEM platform, headless commerce storefront, and static font CDN. Problem, architecture, and stack with no inflated metrics.',
     },
@@ -60,7 +60,7 @@ export const enDictionary: Dictionary = {
         'Engineering notes and essays from Grimm on edge performance, static typography, headless commerce, and web architecture.',
     },
     contact: {
-      title: 'Contact — Grimm',
+      title: 'Contact — Start an Engineering Project | Grimm',
       description:
         'Reach Grimm in Porto Alegre, Brazil. Web products, headless commerce, Shopify, Adobe Experience Manager, and performance engineering.',
     },
@@ -83,7 +83,7 @@ export const enDictionary: Dictionary = {
     heroPlate: {
       caption: 'FIG. 01 — THE TOWER IN THE FOREST',
       badge: 'PLATE I',
-      alt: "Woodcut engraving of a winding forest path leading to a stone tower with an amber-lit window, illustrating Grimm's independent software engineering studio",
+      alt: 'Woodcut engraving of a winding forest path leading to a stone tower with an amber-lit window for the Grimm studio',
     },
     chapterServices: {
       eyebrow: 'CHAPTER I — SERVICES',
@@ -98,7 +98,7 @@ export const enDictionary: Dictionary = {
       plateCaption: 'FIG. 02 — THE KEY AND THE CANDLE',
       plateBadge: 'PLATE II',
       plateAlt:
-        "Woodcut engraving of an antique iron key and lit candle beside an open manuscript, representing Grimm's React, TypeScript, and editorial web engineering craft",
+        'Woodcut engraving of an iron key and lit candle beside an open manuscript representing editorial web engineering',
       aboutLabel: 'ABOUT GRIMM · PORTO ALEGRE, BR',
       aboutBody:
         'We are an independent software engineering studio based in Porto Alegre, Brazil. We pair systems engineering with editorial direction to build web products, headless commerce, AEM platforms, Shopify storefronts, and high-performance React and TypeScript applications.',
@@ -322,6 +322,8 @@ export const enDictionary: Dictionary = {
         metaTitle: 'Headless Commerce Development — Shopify Storefronts | Grimm',
         metaDescription:
           'Shopify headless storefront development built on the Shopify Storefront API. Fast React catalogs, faceted search, and reliable native checkout for brands.',
+        h1Prefix: 'Shopify & ',
+        h1Emphasis: 'Headless Commerce',
         serviceType: 'Headless E-commerce & Shopify Development',
         chapterLabel: 'CHAPTER I · SERVICE II // HEADLESS COMMERCE',
         definition:
@@ -433,6 +435,8 @@ export const enDictionary: Dictionary = {
         metaTitle: 'AEM Development Services — Adobe Experience Manager | Grimm',
         metaDescription:
           'AEM Edge Delivery Services development, AEM as a Cloud Service migration, and multi-site governance. Hire senior AEM frontend developers remotely worldwide.',
+        h1Prefix: 'Adobe Experience Manager ',
+        h1Emphasis: 'Development',
         serviceType: 'Adobe Experience Manager (AEM) Engineering',
         chapterLabel: 'CHAPTER I · SERVICE III // ADOBE EXPERIENCE MANAGER',
         definition:
@@ -638,7 +642,7 @@ export const enDictionary: Dictionary = {
     plate: {
       caption: "FIG. 06 — THE ARCHITECT'S DESK",
       badge: 'PLATE VI',
-      alt: "Woodcut engraving of a drafting table with brass compass, ruler, bound folio, and lit iron lantern, illustrating Grimm's web architecture and software engineering services",
+      alt: 'Woodcut engraving of a drafting desk with brass compass, ruler, bound folio, and lit iron lantern for web architecture',
       noteEyebrow: 'FIELD NOTE // CLEAN SCOPE',
       noteBody:
         'We do not ship slideware or throwaway prototypes. Every architectural decision is made for long-term maintainability, verified accessibility, and calm operation under real traffic.',
@@ -817,11 +821,11 @@ export const enDictionary: Dictionary = {
       stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
       imageAlt:
-        'Woodcut engraving of an armillary sphere framed by stone arches, illustrating multi-region Adobe Experience Manager (AEM) and Edge Delivery Services architecture',
+        'Woodcut engraving of an armillary sphere framed by stone arches representing multi-region AEM Edge Delivery architecture',
       detail: {
         metaTitle: 'Global AEM Platform Case Study — Grimm',
         metaDescription:
-          'How Grimm unified dozens of regional AEM properties under one reusable Edge Delivery Services block library with accessibility, performance budgets, and editorial governance.',
+          'How Grimm unified regional AEM properties under one Edge Delivery Services block library with accessibility, performance budgets, and governance.',
         headlineStart: 'One block library, ',
         headlineEmphasis: 'every',
         headlineEnd: ' market.',

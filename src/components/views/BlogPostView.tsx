@@ -124,7 +124,7 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
                 alt={post.coverAlt ?? post.title}
                 width={880}
                 height={660}
-                aspectClass="aspect-[16/9]"
+                aspectClass="aspect-[4/3]"
                 caption={post.coverCaption ?? post.title.toUpperCase()}
                 badge={dict.locale.toUpperCase()}
                 priority
@@ -244,7 +244,7 @@ export async function BlogPostView({ locale, post, adjacent }: BlogPostViewProps
           {/* Previous / Next Post Navigation */}
           {(adjacent.prev || adjacent.next) && (
             <nav
-              aria-label="Post navigation"
+              aria-label={locale === 'pt-br' ? 'Navegação entre artigos' : 'Post navigation'}
               className="mt-16 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-6"
             >
               <div>

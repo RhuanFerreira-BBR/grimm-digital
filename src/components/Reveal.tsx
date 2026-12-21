@@ -10,7 +10,8 @@ interface RevealProps {
 
 export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Start visible in SSR/static HTML so crawlers and no-JS users never see hidden content.
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -18,9 +19,16 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
       return;
     }
+
+    const rect = el.getBoundingClientRect();
+    // Only animate elements that start cleanly below the initial viewport.
+    if (rect.top <= window.innerHeight * 0.95) {
+      return;
+    }
+
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       (entries) => {

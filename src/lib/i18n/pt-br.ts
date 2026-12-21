@@ -50,17 +50,17 @@ export const ptBrDictionary: Dictionary = {
         'Estúdio remoto em Porto Alegre (UTC-3) com trabalho direto com engenheiros. Projetos fechados, capacidade dedicada ou auditorias em português e inglês.',
     },
     work: {
-      title: 'Trabalhos — Grimm',
+      title: 'Estudos de Caso — AEM, Commerce Headless & Edge | Grimm',
       description:
-        'Trabalhos selecionados da Grimm: plataforma global AEM, storefront commerce headless e CDN estática de fontes. Problema, arquitetura e stack sem métricas infladas.',
+        'Trabalhos da Grimm: plataforma global AEM, storefront commerce headless e CDN estática de fontes. Problema, arquitetura e stack real.',
     },
     blog: {
-      title: 'Diário Técnico & Blog — Grimm',
+      title: 'Diário Técnico & Blog de Engenharia Web | Grimm',
       description:
         'Notas técnicas e ensaios de engenharia da Grimm sobre performance na borda, tipografia estática, commerce headless e arquitetura web.',
     },
     contact: {
-      title: 'Contato — Grimm',
+      title: 'Contato — Inicie seu Projeto de Engenharia Web | Grimm',
       description:
         'Fale com a Grimm em Porto Alegre, Brasil. Projetos web, e-commerce headless, Shopify, Adobe Experience Manager e performance.',
     },
@@ -83,7 +83,7 @@ export const ptBrDictionary: Dictionary = {
     heroPlate: {
       caption: 'FIG. 01 — A TORRE NA FLORESTA',
       badge: 'PRANCHA I',
-      alt: 'Gravura em madeira de um caminho por floresta levando a uma torre de pedra com janela iluminada em âmbar, ilustrando o estúdio de engenharia de software Grimm',
+      alt: 'Gravura em madeira de caminho na floresta levando a uma torre de pedra com janela iluminada em âmbar do estúdio Grimm',
     },
     chapterServices: {
       eyebrow: 'CAPÍTULO I — SERVIÇOS',
@@ -97,7 +97,7 @@ export const ptBrDictionary: Dictionary = {
       plateCaption: 'FIG. 02 — A CHAVE E A VELA',
       plateBadge: 'PRANCHA II',
       plateAlt:
-        'Gravura em madeira de uma chave de ferro antiga e vela acesa ao lado de um manuscrito aberto, representando o ofício de engenharia web em React e TypeScript da Grimm',
+        'Gravura em madeira de chave de ferro e vela acesa ao lado de manuscrito aberto simbolizando engenharia web editorial',
       aboutLabel: 'SOBRE A GRIMM · PORTO ALEGRE, BR',
       aboutBody:
         'Somos um estúdio independente de software sediado em Porto Alegre, Brasil. Unimos engenharia e direção editorial para construir produtos web, e-commerce headless, plataformas AEM, lojas Shopify e aplicações em React e TypeScript com foco em performance.',
@@ -317,6 +317,8 @@ export const ptBrDictionary: Dictionary = {
         metaTitle: 'Shopify Headless — E-commerce Headless | Grimm',
         metaDescription:
           'Desenvolvimento Shopify headless e loja Shopify personalizada sobre a Storefront API. Catálogo rápido em React, busca facetada e checkout nativo seguro.',
+        h1Prefix: 'Desenvolvimento Shopify ',
+        h1Emphasis: 'Headless',
         serviceType: 'E-commerce e Arquitetura Commerce Headless',
         chapterLabel: 'CAPÍTULO I · SERVIÇO II // COMMERCE HEADLESS',
         definition:
@@ -428,6 +430,8 @@ export const ptBrDictionary: Dictionary = {
         metaTitle: 'Desenvolvimento AEM — Adobe Experience Manager | Grimm',
         metaDescription:
           'Consultoria AEM, migração para AEM as a Cloud Service, blocos em Edge Delivery Services e governança multi-região para portais editoriais corporativos.',
+        h1Prefix: 'Desenvolvimento ',
+        h1Emphasis: 'Adobe Experience Manager',
         serviceType: 'Engenharia Adobe Experience Manager (AEM)',
         chapterLabel: 'CAPÍTULO I · SERVIÇO III // ADOBE EXPERIENCE MANAGER',
         definition:
@@ -633,7 +637,7 @@ export const ptBrDictionary: Dictionary = {
     plate: {
       caption: 'FIG. 06 — A MESA DO ARQUITETO',
       badge: 'PRANCHA VI',
-      alt: 'Gravura em madeira de mesa de desenho com compasso de latão, régua, manuscrito encadernado e lanterna de ferro acesa, ilustrando os serviços de arquitetura e engenharia web da Grimm',
+      alt: 'Gravura em madeira de mesa de desenho com compasso, régua, manuscrito e lanterna acesa para arquitetura web',
       noteEyebrow: 'NOTA DE OFÍCIO // ESCOPO LIMPO',
       noteBody:
         'Não entregamos apresentações vazias nem protótipos descartáveis. Cada decisão de arquitetura nasce pensando em manutenção real, acessibilidade verificada e operação estável sob carga.',
@@ -811,11 +815,11 @@ export const ptBrDictionary: Dictionary = {
       stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
       imageAlt:
-        'Gravura em madeira de uma esfera armilar entre arcos de pedra, ilustrando arquitetura multi-região em Adobe Experience Manager (AEM) e Edge Delivery Services',
+        'Gravura em madeira de esfera armilar entre arcos de pedra simbolizando arquitetura multi-região AEM e Edge Delivery',
       detail: {
         metaTitle: 'Estudo de Caso: Plataforma Global AEM — Grimm',
         metaDescription:
-          'Como a Grimm unificou dezenas de propriedades regionais em Adobe Experience Manager sob uma biblioteca única de blocos em Edge Delivery Services com governança editorial.',
+          'Como a Grimm unificou portais regionais em Adobe Experience Manager sob uma biblioteca única de blocos em Edge Delivery Services.',
         headlineStart: 'Uma biblioteca de blocos, ',
         headlineEmphasis: 'todos',
         headlineEnd: ' os mercados.',
@@ -914,7 +918,7 @@ export const ptBrDictionary: Dictionary = {
       stack: 'Edge CDN, WOFF2, Cache-Control imutável, HTTP/3.',
       image: '/images/plates/plate-fonts-compass.webp',
       imageAlt:
-        'Gravura em madeira de tipos móveis de impressão e rosa dos ventos, ilustrando entrega global em CDN estática de fontes WOFF2 e otimização de Core Web Vitals',
+        'Gravura em madeira de tipos móveis e rosa dos ventos representando CDN estática de fontes WOFF2 e Core Web Vitals',
       detail: {
         metaTitle: 'Estudo de Caso: CDN Estática de Fontes — Grimm',
         metaDescription:

@@ -36,12 +36,15 @@ export interface PageMetadataOptions {
   title: string;
   description: string;
   pathname: string;
-  enPathname: string;
-  ptPathname: string;
+  enPathname?: string;
+  ptPathname?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
   tags?: string[];
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
 }
 
 export function buildPageMetadata({
@@ -55,13 +58,24 @@ export function buildPageMetadata({
   publishedTime,
   tags,
   ogImage,
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
 }: PageMetadataOptions): Metadata {
   const dict = getDictionary(locale);
   const canonicalUrl = absoluteUrl(pathname);
-  const enUrl = absoluteUrl(enPathname);
-  const ptUrl = absoluteUrl(ptPathname);
+  const enUrl = enPathname ? absoluteUrl(enPathname) : undefined;
+  const ptUrl = ptPathname ? absoluteUrl(ptPathname) : undefined;
   const defaultOgImage = locale === 'pt-br' ? '/og-image-pt.png' : '/og-image.png';
   const resolvedOgImage = absoluteUrl(ogImage ?? defaultOgImage);
+  const resolvedWidth = ogImageWidth ?? (ogImage ? 880 : 1200);
+  const resolvedHeight = ogImageHeight ?? (ogImage ? 660 : 630);
+  const resolvedAlt = ogImageAlt ?? `${dict.brand.name} — ${dict.brand.tagline}`;
+
+  const languages: Record<string, string> = {};
+  if (enUrl) languages.en = enUrl;
+  if (ptUrl) languages['pt-BR'] = ptUrl;
+  languages['x-default'] = enUrl ?? canonicalUrl;
 
   return {
     title,
@@ -69,11 +83,7 @@ export function buildPageMetadata({
     metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        en: enUrl,
-        'pt-BR': ptUrl,
-        'x-default': enUrl,
-      },
+      languages,
     },
     openGraph: {
       title,
@@ -81,16 +91,16 @@ export function buildPageMetadata({
       url: canonicalUrl,
       siteName: dict.brand.name,
       locale: dict.ogLocale,
-      alternateLocale: locale === 'en' ? ['pt_BR'] : ['en_US'],
+      ...(enUrl && ptUrl ? { alternateLocale: locale === 'en' ? ['pt_BR'] : ['en_US'] } : {}),
       type,
       ...(publishedTime ? { publishedTime } : {}),
       ...(tags && tags.length > 0 ? { tags } : {}),
       images: [
         {
           url: resolvedOgImage,
-          width: 1200,
-          height: 630,
-          alt: `${dict.brand.name} — ${dict.brand.tagline}`,
+          width: resolvedWidth,
+          height: resolvedHeight,
+          alt: resolvedAlt,
         },
       ],
     },
@@ -139,18 +149,23 @@ export function buildWorkPageMetadata(locale: Locale, workKey: WorkKey): Metadat
     ptPathname: getWorkRoute('pt-br', workKey),
     type: 'article',
     ogImage: work.image,
+    ogImageWidth: 880,
+    ogImageHeight: 660,
+    ogImageAlt: work.imageAlt,
   });
 }
 
 export function buildOrganizationJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
-  // TODO: Populate with official Grimm social profiles (GitHub, LinkedIn, etc.) once live.
+  // TODO: Populate with official Grimm company profiles (LinkedIn Company, GitHub Org, Clutch) once live.
   const sameAs: string[] = [];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
     name: dict.brand.name,
+    alternateName: ['Grimm Engineering Studio', 'Grimm Dev'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -197,10 +212,14 @@ export function buildWebSiteJsonLd(locale: Locale) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
     name: dict.brand.name,
     url: absoluteUrl(getRoute(locale, 'home')),
     inLanguage: dict.htmlLang,
     description: dict.meta.home.description,
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
   };
 }
 
