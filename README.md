@@ -42,7 +42,7 @@ English is the default locale at the root; Brazilian Portuguese lives under `/pt
 | 404 (noindex)               | `/404/`                                | `/pt-br/404/`                                    |
 
 - Every page emits `canonical`, `hreflang` alternates (`en`, `pt-BR`, `x-default` → EN), localized Open Graph, and Twitter Card metadata.
-- `sitemap.xml` and `robots.txt` are statically generated at build time covering both locales.
+- `sitemap.xml`, `robots.txt`, and `llms.txt` are statically exported at build time covering both locales.
 - **Host-level redirect note:** `grimmdev.com.br` should be configured with a `301` redirect to `https://grimmdev.com/pt-br/` at the DNS/Hostinger panel level (no application code required).
 
 ---
@@ -121,6 +121,8 @@ cover: '/images/plates/plate-fonts-compass.webp' # optional
 coverAlt: 'Descriptive alt text for the cover engraving' # optional
 coverCaption: 'FIG. 07 — CAPTION IN MONO' # optional
 translationSlug: 'slug-in-other-locale' # optional, links language switcher + hreflang directly
+relatedService: 'performance' # optional: 'web' | 'headless' | 'aem' | 'performance'
+relatedWork: 'static-font-cdn' # optional: 'aem-platform' | 'headless-commerce' | 'static-font-cdn'
 ---
 
 Write standard Markdown / GFM with fenced code blocks (`ts`, `css`, `bash`, `http`, etc.).
@@ -208,4 +210,12 @@ To ensure the production build has zero broken or hotlinked images while matchin
 6. **Honest Copy & Form UX:** Removed response-time promises from the contact confirmation message, added clear next-step copy (`We reply from contato@grimmdev.com`) with a button back to Home, clickable direct email fallback on error, and explicit `Problem`, `Architecture`, and `Stack` blocks on Work cases.
 7. **Security Headers (Dual Layer):** Set `poweredByHeader: false` and security headers (`Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) in both `next.config.ts` (for Hostinger Node.js Web App hosting) and `public/.htaccess` (exported to `out/.htaccess` for Apache static hosting), preserving any host-managed `Content-Security-Policy` without conflict.
 8. **Lightweight Tiled Paper Grain & LCP Tuning:** Replaced full-viewport SVG `<feTurbulence>` filter rasterization with a small tiled CSS `data:image/svg+xml` noise background and resized the hero plate to `640×853` WebP to minimize mobile paint cost and maximize Lighthouse Performance.
-9. **Dedicated Service Pages, Schema & Bilingual 404:** Added 8 localized service pages (4 EN + 4 PT-BR) with `Service` JSON-LD and `hreflang` pairing, upgraded `Organization` JSON-LD (`email`, `areaServed`, `knowsAbout`, and `sameAs: []` placeholder), and added localized EN/PT-BR 404 pages routed via `.htaccess`.
+9. **Dedicated Service Pages, Schema & Bilingual 404:** Added 8 localized service pages (4 EN + 4 PT-BR) with `Service` JSON-LD and `hreflang` pairing, upgraded `Organization` JSON-LD (`email`, `areaServed`, `knowsAbout`), and added localized EN/PT-BR 404 pages routed via `.htaccess`.
+10. **SEO & GEO Optimization (EN + PT-BR):**
+    - **Keyword-Led Titles & Meta Descriptions:** Rewrote titles and 140–160 character meta descriptions for Home, all 8 service pages, Services index, and How We Work in both EN and PT-BR, putting primary keywords first and keeping `| Grimm` at the end.
+    - **Editorial GEO Definitions:** Added concise, plain-language factual definition leads right after the hero on every service page in both locales for clear AI citation and reader orientation.
+    - **Expanded Service FAQs + `FAQPage` JSON-LD:** Expanded every service page FAQ to 5 real questions (definition/comparison, fit, process, cost drivers without invented prices, and how to start—including honest comparisons such as theme vs. headless, classic AEM vs. Edge Delivery, static export vs. SSR, and audit vs. rebuild) backed by `FAQPage` JSON-LD on all 8 service pages and both How We Work pages.
+    - **`/llms.txt`:** Added a static `public/llms.txt` (exported to `out/llms.txt`) with a factual bilingual (EN + PT-BR) summary of Grimm, services, work cases, engagement model, blog, and contact links.
+    - **Structured Internal Linking:** Connected blog posts (`relatedService` / `relatedWork` frontmatter + inline links), service pages (related work case + contact), work cases (related service page), and Home table of contents using descriptive keyword-rich anchor text.
+    - **Descriptive Plate Alt Text:** Reviewed and updated `alt` attributes on all 6 woodcut engraving plates across EN and PT-BR to honestly reflect each plate's visual details and service context without keyword stuffing.
+    - **Complete Structured Data:** Verified valid JSON-LD across all relevant pages: `Organization` (with `name`, `url`, `ImageObject` `logo`, `email`, `PostalAddress` in Porto Alegre, `areaServed` Brazil & Worldwide, and `knowsAbout`) + `WebSite` on Home, `Service` + `FAQPage` + `BreadcrumbList` on service pages, `FAQPage` + `BreadcrumbList` on How We Work, `CreativeWork` + `BreadcrumbList` on work cases, `BlogPosting` + `BreadcrumbList` on blog posts, and `BreadcrumbList` on index/contact pages.

@@ -5,15 +5,17 @@ date: '2026-04-12'
 locale: 'en'
 tags: ['Performance', 'Typography', 'Edge CDN']
 cover: '/images/plates/plate-fonts-compass.webp'
-coverAlt: 'Woodcut engraving of movable printing type and a compass rose symbolizing global font distribution'
+coverAlt: 'Woodcut engraving of movable printing type and a compass rose, illustrating global static WOFF2 font CDN delivery and Core Web Vitals optimization'
 coverCaption: 'FIG. 05 — STATIC TYPOGRAPHY AT THE EDGE'
+relatedService: 'performance'
+relatedWork: 'static-font-cdn'
 ---
 
 Typography carries more brand weight than almost any other layer of an interface. Strip away color, imagery, and motion, and a well-set page still reads as unmistakable. Yet in production audits, web fonts remain one of the most common causes of sluggish Largest Contentful Paint, invisible text flashes, and jarring layout jumps on mobile devices.
 
 The problem rarely lives in the typeface itself. It lives in how fonts are packaged and delivered. Most teams drop a third-party stylesheet link into `<head>` or host raw desktop font files straight from an application origin and never revisit the decision. When traffic crosses regions or mobile connections degrade, that casual choice turns into a recurring rendering tax.
 
-In this note, we walk through the static font CDN architecture we use in [performance and accessibility engagements](/services/performance-accessibility/) and in our [Static Font CDN work](/work/static-font-cdn/): self-hosted WOFF2 subsets, immutable URL versioning, edge cache discipline, metric-matched fallbacks, and selective preloading.
+In this note, we walk through the static font CDN architecture we use in [Core Web Vitals and WCAG accessibility optimization](/services/performance-accessibility/) and in our [Static Font CDN architecture case study](/work/static-font-cdn/): self-hosted WOFF2 subsets, immutable URL versioning, edge cache discipline, metric-matched fallbacks, and selective preloading.
 
 ## Why Third-Party Font Chains Stall First Paint
 
@@ -24,7 +26,7 @@ A browser cannot download a web font until it has discovered the `@font-face` de
 3. Only then does the browser discover the actual `.woff2` binary URLs—usually hosted on a second external domain requiring yet another connection handshake.
 4. Until those binaries arrive, the browser either hides text completely or paints a mismatched system font and reflows the viewport later.
 
-Moving font assets onto your own origin—or onto a dedicated edge-backed static host sharing HTTP/3 connection coalescing—collapses that chain. You eliminate third-party DNS dependencies, regain deterministic caching, and keep typographic assets under the same deployment discipline as the rest of your [web engineering architecture](/services/web-development/).
+Moving font assets onto your own origin—or onto a dedicated edge-backed static host sharing HTTP/3 connection coalescing—collapses that chain. You eliminate third-party DNS dependencies, regain deterministic caching, and keep typographic assets under the same deployment discipline as the rest of your [React, TypeScript, and Next.js web development](/services/web-development/).
 
 ## Subsetting WOFF2 by Script and Weight
 
@@ -106,7 +108,7 @@ Reserve `preload` strictly for the single primary face rendered inside the initi
 
 ## Production Verification Before Release
 
-Before cutting over a multi-region portal or [enterprise AEM platform](/services/adobe-experience-manager/) to a static font CDN, run through four concrete checks:
+Before cutting over a multi-region portal or [Adobe Experience Manager (AEM) development platform](/services/adobe-experience-manager/) to a static font CDN, run through four concrete checks:
 
 - **Network waterfall:** confirm zero requests to external font CDNs and zero duplicate font downloads caused by missing `crossorigin` attributes.
 - **Diacritic coverage:** inspect real English and Portuguese copy side by side to ensure accented glyphs never fall back to an unexpected system serif.

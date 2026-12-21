@@ -35,19 +35,19 @@ export const enDictionary: Dictionary = {
   },
   meta: {
     home: {
-      title: 'Grimm — Dark tales, bright code',
+      title: 'Grimm — AEM, Headless Commerce & Web Engineering Studio',
       description:
-        'Grimm is an independent software engineering studio in Porto Alegre, Brazil. We build web platforms, headless commerce, Shopify, Adobe Experience Manager (AEM), and React/TypeScript applications.',
+        'Independent software studio in Porto Alegre, Brazil. AEM Edge Delivery, Shopify headless commerce, React/TypeScript products, and web performance engineering.',
     },
     services: {
-      title: 'Services — Grimm',
+      title: 'Services — AEM, Headless Commerce & Web Engineering | Grimm',
       description:
-        'Grimm services: React and TypeScript web engineering, headless commerce with Shopify, Adobe Experience Manager (AEM), and performance & accessibility audits.',
+        'AEM Edge Delivery Services, Shopify headless storefront development, React and Next.js engineering, and Core Web Vitals & WCAG 2.2 AA accessibility audits.',
     },
     howWeWork: {
-      title: 'How We Work — Grimm',
+      title: 'How We Work — Remote Studio in Brazil (UTC-3) | Grimm',
       description:
-        'Remote by design, direct by default. Learn about Grimm engagement models, four-act delivery method, timezone overlap from Porto Alegre (UTC-3), communication, and FAQ.',
+        'Hire remote AEM developers and nearshore frontend developers in Porto Alegre, Brazil (UTC-3). Full US Eastern overlap, direct engineering, clear milestones.',
     },
     work: {
       title: 'Work — Grimm',
@@ -83,7 +83,7 @@ export const enDictionary: Dictionary = {
     heroPlate: {
       caption: 'FIG. 01 — THE TOWER IN THE FOREST',
       badge: 'PLATE I',
-      alt: 'Woodcut engraving of a winding dark forest path leading to a stone tower with a single amber-lit window',
+      alt: "Woodcut engraving of a winding forest path leading to a stone tower with an amber-lit window, illustrating Grimm's independent software engineering studio",
     },
     chapterServices: {
       eyebrow: 'CHAPTER I — SERVICES',
@@ -98,7 +98,7 @@ export const enDictionary: Dictionary = {
       plateCaption: 'FIG. 02 — THE KEY AND THE CANDLE',
       plateBadge: 'PLATE II',
       plateAlt:
-        'Woodcut engraving of an antique iron key and a lit candle resting beside an open manuscript',
+        "Woodcut engraving of an antique iron key and lit candle beside an open manuscript, representing Grimm's React, TypeScript, and editorial web engineering craft",
       aboutLabel: 'ABOUT GRIMM · PORTO ALEGRE, BR',
       aboutBody:
         'We are an independent software engineering studio based in Porto Alegre, Brazil. We pair systems engineering with editorial direction to build web products, headless commerce, AEM platforms, Shopify storefronts, and high-performance React and TypeScript applications.',
@@ -208,24 +208,29 @@ export const enDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Web Development & Digital Products — Grimm',
+        metaTitle: 'React & TypeScript Web Development Studio | Grimm',
         metaDescription:
-          'Bespoke React, Next.js, and TypeScript web applications and living design systems engineered in Porto Alegre for product teams worldwide.',
+          'Custom React, TypeScript, and Next.js development, bilingual website development, and living design systems engineered in Brazil for product teams globally.',
         serviceType: 'Web Application & Frontend Engineering',
         chapterLabel: 'CHAPTER I · SERVICE I // WEB DEVELOPMENT',
+        definition:
+          'Modern web engineering with React, TypeScript, and Next.js separates interface components, typed data contracts, and rendering strategy—whether static export or server-rendered—so web applications and bilingual institutional sites remain predictable to maintain as teams and requirements grow.',
+        linkLabel: 'Explore React & TypeScript web development',
+        heroCtaLabel: 'Discuss React & Next.js development',
         whatItIs: [
-          'We design and engineer production web applications, marketing platforms, and internal product interfaces using React, Next.js, and strict TypeScript. Rather than stitching together bloated starter kits, we structure each codebase around explicit boundaries, typed data contracts, and predictable rendering.',
+          'We design and engineer production web applications, bilingual websites, and internal product interfaces using React, Next.js, and strict TypeScript. Rather than stitching together bloated starter kits, we structure each codebase around explicit boundaries, typed data contracts, and predictable rendering.',
           'When visual identity matters as much as engineering rigor, we pair frontend architecture with a token-driven design system so every future screen inherits consistent typography, spacing, contrast, and keyboard ergonomics by default.',
         ],
         whoItIsFor: [
           'Product teams launching a new web application or replatforming a brittle legacy frontend.',
-          'Studios and brands that need editorial-grade interfaces without sacrificing maintainability or build speed.',
+          'Studios and brands that need editorial-grade or bilingual websites without sacrificing maintainability or build speed.',
           'Engineering groups drowning in duplicated UI components who need a practical, documented design system.',
           'Companies seeking senior, direct hands-on engineering without layers of account management.',
         ],
         deliverables: [
           'End-to-end React / Next.js / TypeScript application with strict type checking and linting.',
           'Token-based component library and design system aligned with Figma foundations.',
+          'Bilingual or multilingual routing with clean canonicals, hreflang, and localized metadata.',
           'Clean API integration layer with schema validation and resilient error handling.',
           'Automated CI checks (typecheck, lint, build) and static or edge deployment pipelines.',
           'Practical handover documentation so your team owns every line after launch.',
@@ -259,25 +264,33 @@ export const enDictionary: Dictionary = {
         relatedWorkId: 'headless-commerce',
         faq: [
           {
-            question: 'Do you work with existing React codebases or only greenfield builds?',
+            question:
+              'Static Next.js export vs. server-rendered React app — how do you choose between them?',
             answer:
-              'Both. We frequently step into mature repositories to untangle state management, introduce strict TypeScript incrementally, or extract a shared component system without halting feature work.',
+              'Static export fits editorial hubs, bilingual institutional sites, and documentation where content changes on deploy and edge caching eliminates server overhead. Server-rendered or API-backed React fits authenticated dashboards, personalized views, and transactional workflows. We choose the simplest rendering mode that fits your real traffic and update cadence.',
           },
           {
             question:
-              'Can you collaborate directly with our in-house designers and backend engineers?',
+              'When does custom React and TypeScript development make sense over a page builder or generic template?',
             answer:
-              'Yes. We work directly inside your repository, Figma files, and issue tracker so decisions happen straight between design and engineering.',
+              'Custom engineering makes sense when your product requires bespoke interactive flows, bilingual SEO structure, strict Core Web Vitals, a reusable design system, or long-term ownership inside Git. If a lightweight off-the-shelf tool is enough for your current stage, we say so up front.',
           },
           {
-            question: 'Do you build static exports, server-rendered apps, or both?',
+            question:
+              'How does a web development engagement run from kickoff to production handover?',
             answer:
-              'We match the rendering strategy to the product. Marketing sites, editorial hubs, and documentation often shine as pure static exports; transactional dashboards use server rendering or decoupled APIs where appropriate.',
+              'Every project follows four acts: Act I locks scope and API contracts; Act II establishes route architecture, design tokens, and rendering boundaries; Act III delivers reviewable increments with weekly demos and accessibility checks; Act IV handles deployment, CI guardrails, and full repository handover.',
           },
           {
-            question: 'How do you prevent a design system from becoming shelfware?',
+            question:
+              'What are the main scope and cost drivers in a React and Next.js web project?',
             answer:
-              'We keep the token set lean, build components directly from real product screens rather than abstract wishlists, and wire linting and TypeScript types so correct usage is the path of least resistance.',
+              'Investment is shaped by the number of distinct templates and interactive states, bilingual or multilingual content architecture, external API or CMS integrations, design system depth, and whether we start from finalized Figma files or co-design components as we build.',
+          },
+          {
+            question: 'How do we start a new build or bring Grimm into an existing React codebase?',
+            answer:
+              'Send your product context, current stack, and target goals through our contact page or contato@grimmdev.com. We review the repository or brief directly with you—no account layers—and propose either a milestone-scoped project or dedicated weekly capacity.',
           },
         ],
       },
@@ -306,11 +319,15 @@ export const enDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Headless Commerce & Shopify Engineering — Grimm',
+        metaTitle: 'Headless Commerce Development — Shopify Storefronts | Grimm',
         metaDescription:
-          'Decoupled Shopify Plus storefronts, Storefront GraphQL API integrations, faceted catalog search, and high-speed commerce engineering.',
+          'Shopify headless storefront development built on the Shopify Storefront API. Fast React catalogs, faceted search, and reliable native checkout for brands.',
         serviceType: 'Headless E-commerce & Shopify Development',
         chapterLabel: 'CHAPTER I · SERVICE II // HEADLESS COMMERCE',
+        definition:
+          'Headless commerce separates the customer-facing storefront from the underlying commerce engine, connecting them through APIs such as the Shopify Storefront API. This architecture gives teams full control over frontend performance, catalog discovery, and editorial layout while keeping inventory, pricing, and checkout anchored in the commerce backend.',
+        linkLabel: 'Explore Shopify headless commerce development',
+        heroCtaLabel: 'Discuss Shopify headless commerce',
         whatItIs: [
           'We architect and build Shopify storefronts—both bespoke Liquid themes and fully decoupled React/TypeScript storefronts over the Shopify Storefront GraphQL API. We separate stable editorial storytelling from volatile inventory and pricing state so product pages load fast without stale stock surprises.',
           'Unless a project truly demands custom payment infrastructure, we keep checkout anchored in native Shopify so your engineering investment goes toward discovery, merchandising clarity, catalog performance, and clean ERP integration.',
@@ -357,24 +374,33 @@ export const enDictionary: Dictionary = {
         relatedWorkId: 'headless-commerce',
         faq: [
           {
-            question: 'Does every Shopify store need a headless storefront?',
+            question:
+              'Custom Shopify theme vs. headless storefront — when does headless actually make sense?',
             answer:
-              'No. If a well-engineered custom Liquid theme covers your merchandising and editorial goals, we will tell you plainly. Headless makes sense when catalog complexity, multi-channel publishing, or custom UX outgrows theme constraints.',
+              'A well-built Shopify Liquid theme is faster to maintain and carries fewer moving parts for straightforward catalogs. Headless Shopify makes sense when multi-dimensional variants, instant faceted search, multi-channel publishing, or custom editorial layouts outgrow theme constraints. If a lean Liquid theme is the better fit, we recommend it honestly.',
           },
           {
-            question: 'How do you handle checkout in a headless architecture?',
+            question:
+              'What does Shopify Storefront API development cover, and how do you handle checkout?',
             answer:
-              'We delegate checkout to Shopify native checkout via the Storefront API cart flow. That keeps PCI compliance, fraud protection, shipping rules, and accelerated wallets reliable without rebuilding them.',
+              'We build the React and TypeScript presentation layer over typed Storefront GraphQL queries, selective edge caching, and webhook invalidation for stock and price accuracy. Checkout stays anchored in native Shopify checkout so PCI compliance, fraud rules, shipping logic, and wallets remain rock-solid.',
           },
           {
-            question: 'How do you keep inventory and prices accurate while caching at the edge?',
+            question:
+              'How does a headless migration run without hurting search rankings or live sales?',
             answer:
-              'We combine webhook-triggered selective cache invalidation with lightweight client-side hydration for volatile stock and cart state, avoiding full-site cache purges.',
+              'We preserve existing URL structures wherever possible, author complete 301 redirect maps for any changed paths, validate canonicals and structured product markup before launch, and test cart and checkout flows end-to-end prior to DNS cutover.',
           },
           {
-            question: 'Can you migrate an existing store without losing search rankings?',
+            question: 'What drives the scope and cost of a Shopify headless storefront project?',
             answer:
-              'Yes. We preserve URL structures wherever possible, build complete 301 redirect maps for changed paths, and validate structured product data and canonicals prior to launch.',
+              'Main drivers include catalog and variant complexity, faceted search indexing, ERP or third-party app replacements, editorial CMS integration for campaign pages, multi-currency or multi-language needs, and migration complexity from your current store.',
+          },
+          {
+            question:
+              'How do we start if we are not yet sure whether headless is right for our store?',
+            answer:
+              'Reach out via our contact form or contato@grimmdev.com with your store URL, catalog structure, and current bottlenecks. We start with an honest architectural assessment in Act I before committing to a full storefront build.',
           },
         ],
       },
@@ -404,25 +430,29 @@ export const enDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Adobe Experience Manager (AEM) & Edge Delivery — Grimm',
+        metaTitle: 'AEM Development Services — Adobe Experience Manager | Grimm',
         metaDescription:
-          'AEM Cloud Service, Edge Delivery Services, multi-region block libraries, and editorial governance for enterprise web platforms.',
+          'AEM Edge Delivery Services development, AEM as a Cloud Service migration, and multi-site governance. Hire senior AEM frontend developers remotely worldwide.',
         serviceType: 'Adobe Experience Manager (AEM) Engineering',
         chapterLabel: 'CHAPTER I · SERVICE III // ADOBE EXPERIENCE MANAGER',
+        definition:
+          "Adobe Experience Manager (AEM) is Adobe's enterprise content platform for multi-site and multilingual web properties; Edge Delivery Services is its document-based, edge-served delivery layer. Together they allow global editorial teams to publish structured pages quickly while serving lean, cacheable HTML at the edge.",
+        linkLabel: 'Explore AEM development services',
+        heroCtaLabel: 'Discuss AEM development',
         whatItIs: [
-          'We engineer and modernize Adobe Experience Manager platforms—spanning AEM as a Cloud Service, Universal Editor, and Edge Delivery Services. Our focus is turning sprawling multi-market web ecosystems into coherent, reusable block libraries that local editorial teams can publish without waiting on engineering sprints.',
-          'Having worked across complex international brand hubs for global consumer brands, we design component contracts, localization blueprints, and edge delivery pipelines that keep authoring simple while delivering lean markup at the edge.',
+          'We engineer and modernize Adobe Experience Manager platforms—spanning AEM as a Cloud Service migrations, Universal Editor, and AEM Edge Delivery Services development. Our focus is turning sprawling multi-market web ecosystems into coherent, reusable block libraries that local editorial teams can publish without waiting on engineering sprints.',
+          'Having worked across complex international brand hubs for global consumer brands, we design component contracts, multi-site governance rules, localization blueprints, and edge delivery pipelines that keep authoring simple while delivering lean markup at the edge.',
         ],
         whoItIsFor: [
           'Enterprise digital teams managing multi-region or multilingual brand portfolios on AEM.',
-          'Organizations migrating legacy AEM templates toward Edge Delivery Services and modern frontend tooling.',
+          'Organizations planning an AEM as a Cloud Service migration or adopting Edge Delivery Services.',
           'Editorial operations slowed down by brittle, duplicated components across regional sites.',
-          'Platform owners looking to enforce accessibility and Core Web Vitals across authored content.',
+          'Engineering leaders looking to hire senior AEM frontend developers with multi-site governance experience.',
         ],
         deliverables: [
           'Modular, accessible AEM component and Edge Delivery block libraries.',
           'Authoring models and Universal Editor definitions designed for non-technical editors.',
-          'Multi-region blueprint governance, i18n patterns, and clean content migration tooling.',
+          'Multi-site governance, blueprint conventions, i18n patterns, and clean content migration tooling.',
           'Lean CSS/TypeScript frontend pipelines stripped of unnecessary runtime bloat.',
           'Authoring guides and engineering documentation for regional rollout teams.',
         ],
@@ -455,25 +485,32 @@ export const enDictionary: Dictionary = {
         relatedWorkId: 'aem-platform',
         faq: [
           {
-            question: 'Do you work with both classic AEM Cloud Service and Edge Delivery Services?',
+            question:
+              'Classic AEM as a Cloud Service vs. Edge Delivery Services — when does each make sense?',
             answer:
-              'Yes. We build and maintain AEM Cloud Service component libraries as well as Edge Delivery Services blocks and hybrid Universal Editor setups.',
-          },
-          {
-            question: 'How do you keep dozens of regional sites from drifting apart?',
-            answer:
-              'Through a shared core block library, strict design token boundaries, and clear authoring schemas that allow local content flexibility without forking codebases per market.',
+              'Classic AEM as a Cloud Service fits complex authoring workflows, deep DAM integrations, and heavy server-side personalization where teams already rely on AEM Sites dialogs. Edge Delivery Services shines for high-traffic editorial hubs and multi-market brand sites that prioritize Core Web Vitals, document-based or Universal Editor authoring, and lean frontend code. Hybrid setups often bridge both during a phased migration.',
           },
           {
             question:
-              'Can you improve Core Web Vitals on an existing AEM site without a full replatform?',
+              'When does unifying regional sites under a shared AEM block library make sense?',
             answer:
-              'Often yes. Audits frequently reveal oversized clientlibs, unoptimized hero media, render-blocking third-party tags, and heavy web fonts that can be fixed incrementally.',
+              'It pays off as soon as regional markets start forking components or queuing engineering tickets for routine layout updates. A canonical block library with multi-site governance lets global teams enforce accessibility and brand tokens while local editors publish independently across locales.',
           },
           {
-            question: 'How do you ensure authored pages stay accessible?',
+            question: 'How does an AEM Edge Delivery development or migration engagement run?',
             answer:
-              'We bake semantic landmarks, heading hierarchy guardrails, keyboard navigation, and alt-text fields directly into the component dialogs and block code.',
+              'We begin with a platform audit of existing templates, authoring bottlenecks, and duplicated blocks (Act I), design the composable block contracts and token boundaries (Act II), build and test each block against accessibility and speed budgets (Act III), and document authoring workflows to support regional rollout (Act IV).',
+          },
+          {
+            question: 'What drives the scope and cost of an AEM development or migration project?',
+            answer:
+              'Scope depends on the number of distinct blocks and authoring models, how many regional sites and locales share the blueprint, legacy clientlib debt, content migration complexity, and external integrations such as DAM, analytics, or commerce APIs.',
+          },
+          {
+            question:
+              'How do we start—and can we hire Grimm as remote AEM frontend developers embedded in our team?',
+            answer:
+              'Yes. Send your AEM setup, roadmap, and current bottlenecks via our contact page or contato@grimmdev.com. We work either as a milestone-scoped delivery partner or as dedicated remote AEM frontend capacity operating from Brazil (UTC-3) with full US Eastern overlap.',
           },
         ],
       },
@@ -504,13 +541,17 @@ export const enDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Web Performance & WCAG AA Accessibility Audits — Grimm',
+        metaTitle: 'Core Web Vitals & Accessibility Optimization | Grimm',
         metaDescription:
-          'Technical diagnostics and hands-on refactoring for Core Web Vitals (LCP, CLS, INP), static font delivery, and WCAG 2.2 AA accessibility compliance.',
+          'Website performance audits and WCAG accessibility audits with hands-on code fixes. Optimize LCP, CLS, INP, and WCAG 2.2 AA without diluting visual identity.',
         serviceType: 'Web Performance & Accessibility Engineering',
         chapterLabel: 'CHAPTER I · SERVICE IV // PERFORMANCE & ACCESSIBILITY',
+        definition:
+          'Web performance optimization diagnoses and fixes real-user bottlenecks across Core Web Vitals—Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Interaction to Next Paint (INP). Web accessibility engineering ensures websites meet WCAG 2.2 AA standards for keyboard navigation, semantic HTML, screen-reader support, and readable contrast.',
+        linkLabel: 'Explore Core Web Vitals & WCAG optimization',
+        heroCtaLabel: 'Request a performance & WCAG audit',
         whatItIs: [
-          'Atmosphere and visual craft should never come at the cost of legibility or speed. We run forensic performance and accessibility audits—and more importantly, we write the pull requests that actually fix what we find.',
+          'Atmosphere and visual craft should never come at the cost of legibility or speed. We run forensic website performance audits and WCAG accessibility audits—and more importantly, we write the pull requests that actually fix what we find.',
           'From eliminating Largest Contentful Paint delays and font-driven layout shifts to fixing keyboard traps, focus management, ARIA roles, and contrast ratios, we leave production sites measurably leaner and usable by everyone.',
         ],
         whoItIsFor: [
@@ -554,24 +595,33 @@ export const enDictionary: Dictionary = {
         relatedWorkId: 'static-font-cdn',
         faq: [
           {
-            question: 'Do you only deliver an audit report, or do you implement the fixes too?',
+            question:
+              'Targeted performance and accessibility audit vs. full rebuild — how do you decide which makes sense?',
             answer:
-              'We prefer to implement the fixes directly via pull requests alongside your team. If you only need an independent diagnostic first, we can scope that as Act I before engineering work.',
+              'Most slow or inaccessible sites do not need a rewrite. Targeted refactoring makes sense when the underlying stack is sound and bottlenecks live in font loading, unoptimized hero media, render-blocking scripts, or component semantics. A rebuild only makes sense when a legacy template system prevents fixing structural rendering and DOM barriers cleanly.',
           },
           {
-            question: 'Will WCAG AA accessibility force us to abandon our dark visual identity?',
+            question:
+              'What does a website performance and WCAG accessibility audit cover—and do you ship the fixes?',
             answer:
-              'Not at all. High contrast, visible focus indicators, and semantic markup fit dark editorial interfaces naturally—this site itself is built to WCAG AA on a near-black ink canvas.',
+              'We pair network waterfall and main-thread profiling for LCP, CLS, and INP with manual keyboard traversal, zoom, contrast, and screen-reader checks against WCAG 2.2 AA. We prefer to implement the remediation directly via pull requests, or scope the diagnostic first as Act I if your internal team will execute.',
           },
           {
-            question: 'What tools and real-world checks do you use for accessibility?',
+            question:
+              'How does optimization run without breaking our visual identity or active releases?',
             answer:
-              'Automated scanners catch only a fraction of real barriers. We pair automated contrast and landmark checks with manual keyboard-only traversal, zoom testing, reduced-motion checks, and screen-reader verification.',
+              'We work in small, reviewable pull requests grouped by impact—starting with fonts, media pipelines, script scheduling, and shared UI primitives. High contrast, visible focus states, and semantic HTML reinforce dark or editorial brand systems rather than flattening them.',
           },
           {
-            question: 'Can you optimize third-party scripts and custom web fonts?',
+            question:
+              'What determines the scope and cost of a Core Web Vitals and WCAG engagement?',
             answer:
-              'Yes. Font delivery pipelines, script scheduling, and image sizing are among the highest-impact levers we routinely refactor.',
+              'Scope depends on the number of unique page templates and interactive widgets, whether third-party tags or legacy CMS constraints are involved, the depth of accessibility remediation needed, and whether you want a standalone diagnostic or end-to-end engineering fixes.',
+          },
+          {
+            question: 'What do you need from us to start an audit?',
+            answer:
+              'Share your production URLs, key user journeys, and (if available) Search Console or field CrUX data through our contact page or contato@grimmdev.com. Repository access is only needed once we move into code-level inspection and pull requests.',
           },
         ],
       },
@@ -588,7 +638,7 @@ export const enDictionary: Dictionary = {
     plate: {
       caption: "FIG. 06 — THE ARCHITECT'S DESK",
       badge: 'PLATE VI',
-      alt: "Woodcut engraving of a craftsman's drafting table with a brass compass, architectural ruler, bound folio, and an amber-lit iron lantern",
+      alt: "Woodcut engraving of a drafting table with brass compass, ruler, bound folio, and lit iron lantern, illustrating Grimm's web architecture and software engineering services",
       noteEyebrow: 'FIELD NOTE // CLEAN SCOPE',
       noteBody:
         'We do not ship slideware or throwaway prototypes. Every architectural decision is made for long-term maintainability, verified accessibility, and calm operation under real traffic.',
@@ -767,7 +817,7 @@ export const enDictionary: Dictionary = {
       stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
       imageAlt:
-        'Woodcut engraving of an armillary sphere and gothic arches symbolizing global web architecture',
+        'Woodcut engraving of an armillary sphere framed by stone arches, illustrating multi-region Adobe Experience Manager (AEM) and Edge Delivery Services architecture',
       detail: {
         metaTitle: 'Global AEM Platform Case Study — Grimm',
         metaDescription:
@@ -823,7 +873,7 @@ export const enDictionary: Dictionary = {
       stack: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
       image: '/images/plates/plate-commerce-scale.webp',
       imageAlt:
-        'Woodcut engraving of a merchant balance scale and precision gears symbolizing headless commerce',
+        'Woodcut engraving of a merchant balance scale and precision gears, illustrating headless commerce architecture over the Shopify Storefront API',
       detail: {
         metaTitle: 'Headless Commerce Storefront Case Study — Grimm',
         metaDescription:
@@ -872,7 +922,7 @@ export const enDictionary: Dictionary = {
       stack: 'Edge CDN, WOFF2, immutable Cache-Control, HTTP/3.',
       image: '/images/plates/plate-fonts-compass.webp',
       imageAlt:
-        'Woodcut engraving of movable printing type and a compass rose symbolizing global font distribution',
+        'Woodcut engraving of movable printing type and a compass rose, illustrating global static WOFF2 font CDN delivery and Core Web Vitals optimization',
       detail: {
         metaTitle: 'Static Font CDN Case Study — Grimm',
         metaDescription:
@@ -971,6 +1021,10 @@ export const enDictionary: Dictionary = {
     emptyState: 'No articles published in this language yet.',
     publishedOn: 'Published on',
     tagsLabel: 'Topics',
+    relatedEyebrow: 'FURTHER READING',
+    relatedHeading: 'Related service & architecture case',
+    relatedServiceLabel: 'RELATED SERVICE',
+    relatedWorkLabel: 'RELATED CASE STUDY',
     closingEyebrow: 'NEXT STEP',
     closingTitle: 'Want to apply these patterns to your product?',
     closingCta: 'Talk to Grimm',

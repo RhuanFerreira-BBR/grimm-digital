@@ -144,12 +144,20 @@ export function buildWorkPageMetadata(locale: Locale, workKey: WorkKey): Metadat
 
 export function buildOrganizationJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
+  // TODO: Populate with official Grimm social profiles (GitHub, LinkedIn, etc.) once live.
+  const sameAs: string[] = [];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: dict.brand.name,
     url: SITE_URL,
-    logo: absoluteUrl('/logo/grimm-seal-wax.svg'),
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl('/icon-512.png'),
+      width: 512,
+      height: 512,
+    },
     email: CONTACT_EMAIL,
     description: dict.meta.home.description,
     address: {
@@ -165,20 +173,22 @@ export function buildOrganizationJsonLd(locale: Locale) {
       },
       {
         '@type': 'Place',
-        name: 'Worldwide (Remote)',
+        name: 'Worldwide',
       },
     ],
     knowsAbout: [
-      'Adobe Experience Manager (AEM)',
+      'AEM',
+      'Adobe Experience Manager',
+      'AEM Edge Delivery Services',
       'Shopify',
       'Headless Commerce',
       'React',
       'TypeScript',
+      'Next.js',
       'Web Performance',
       'Web Accessibility (WCAG AA)',
     ],
-    // TODO: Populate with official Grimm social profiles (GitHub, LinkedIn, etc.) once live.
-    sameAs: [] as string[],
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
@@ -258,6 +268,24 @@ export function buildFaqPageJsonLd(items: ServiceFaqItem[]) {
         '@type': 'Answer',
         text: item.answer,
       },
+    })),
+  };
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  pathname: string;
+}
+
+export function buildBreadcrumbListJsonLd(items: BreadcrumbItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: entry.name,
+      item: absoluteUrl(entry.pathname),
     })),
   };
 }

@@ -18,11 +18,14 @@ export interface ServiceDetailContent {
   metaDescription: string;
   serviceType: string;
   chapterLabel: string;
+  definition: string;
+  linkLabel: string;
+  heroCtaLabel: string;
   whatItIs: [string, string];
   whoItIsFor: string[];
   deliverables: string[];
   process: MethodAct[];
-  relatedWorkId: string;
+  relatedWorkId: WorkKey;
   faq: ServiceFaqItem[];
 }
 
@@ -349,6 +352,10 @@ export interface Dictionary {
     emptyState: string;
     publishedOn: string;
     tagsLabel: string;
+    relatedEyebrow: string;
+    relatedHeading: string;
+    relatedServiceLabel: string;
+    relatedWorkLabel: string;
     closingEyebrow: string;
     closingTitle: string;
     closingCta: string;

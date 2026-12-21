@@ -3,21 +3,20 @@ import { ArrowRight } from 'lucide-react';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, getServiceRoute, type Locale, type ServiceItem } from '@/lib/i18n';
+import {
+  getDictionary,
+  getRoute,
+  getServiceRoute,
+  type Locale,
+  type ServiceItem,
+} from '@/lib/i18n';
+import { buildBreadcrumbListJsonLd } from '@/lib/seo';
 
 interface ServicesViewProps {
   locale: Locale;
 }
 
-function ServiceChapter({
-  locale,
-  service,
-  readChapterCta,
-}: {
-  locale: Locale;
-  service: ServiceItem;
-  readChapterCta: string;
-}) {
+function ServiceChapter({ locale, service }: { locale: Locale; service: ServiceItem }) {
   const href = getServiceRoute(locale, service.id);
 
   return (
@@ -42,10 +41,10 @@ function ServiceChapter({
             className="group inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-bone hover:text-candle transition-colors duration-200 w-fit mt-2"
           >
             <span className="border-b border-hairline group-hover:border-candle pb-0.5 transition-colors duration-200">
-              {readChapterCta}
+              {service.detail.linkLabel}
             </span>
             <ArrowRight
-              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0"
               strokeWidth={1.5}
               aria-hidden="true"
             />
@@ -79,9 +78,18 @@ export function ServicesView({ locale }: ServicesViewProps) {
   const dict = getDictionary(locale);
   const firstHalf = dict.services.slice(0, 2);
   const secondHalf = dict.services.slice(2);
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: dict.nav.home, pathname: getRoute(locale, 'home') },
+    { name: dict.nav.services, pathname: getRoute(locale, 'services') },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+
       {/* Page Header (intentionally without repeating the terminal) */}
       <section className="py-12 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col gap-4">
@@ -101,12 +109,7 @@ export function ServicesView({ locale }: ServicesViewProps) {
 
       {/* Services I & II */}
       {firstHalf.map((service) => (
-        <ServiceChapter
-          key={service.id}
-          locale={locale}
-          service={service}
-          readChapterCta={dict.servicesPage.readChapterCta}
-        />
+        <ServiceChapter key={service.id} locale={locale} service={service} />
       ))}
 
       {/* Framed Engraving Plate Interlude */}
@@ -146,12 +149,7 @@ export function ServicesView({ locale }: ServicesViewProps) {
 
       {/* Services III & IV */}
       {secondHalf.map((service) => (
-        <ServiceChapter
-          key={service.id}
-          locale={locale}
-          service={service}
-          readChapterCta={dict.servicesPage.readChapterCta}
-        />
+        <ServiceChapter key={service.id} locale={locale} service={service} />
       ))}
 
       {/* Closing Epilogue CTA with Wax Seal */}

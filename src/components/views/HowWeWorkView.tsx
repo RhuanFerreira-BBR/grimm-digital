@@ -1,8 +1,8 @@
 import { Check, ChevronDown } from 'lucide-react';
 import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
-import { getDictionary, type Locale } from '@/lib/i18n';
-import { buildFaqPageJsonLd } from '@/lib/seo';
+import { getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { buildBreadcrumbListJsonLd, buildFaqPageJsonLd } from '@/lib/seo';
 
 interface HowWeWorkViewProps {
   locale: Locale;
@@ -12,12 +12,20 @@ export function HowWeWorkView({ locale }: HowWeWorkViewProps) {
   const dict = getDictionary(locale);
   const t = dict.howWeWorkPage;
   const faqJsonLd = buildFaqPageJsonLd(t.faq.items);
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: dict.nav.home, pathname: getRoute(locale, 'home') },
+    { name: dict.nav.howWeWork, pathname: getRoute(locale, 'howWeWork') },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Hero */}

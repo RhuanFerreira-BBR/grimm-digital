@@ -6,11 +6,13 @@ import {
   getDictionary,
   getRoute,
   getServiceByKey,
+  getServiceRoute,
+  getWorkByKey,
   getWorkRoute,
   type Locale,
   type ServiceKey,
 } from '@/lib/i18n';
-import { buildServiceJsonLd } from '@/lib/seo';
+import { buildBreadcrumbListJsonLd, buildFaqPageJsonLd, buildServiceJsonLd } from '@/lib/seo';
 import { assetPath } from '@/lib/site';
 
 interface ServiceDetailViewProps {
@@ -26,16 +28,29 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
 
   const servicesRoute = getRoute(locale, 'services');
   const contactRoute = getRoute(locale, 'contact');
-  const relatedWork =
-    dict.workCases.find((c) => c.id === detail.relatedWorkId) ?? dict.workCases[0];
+  const relatedWork = getWorkByKey(locale, detail.relatedWorkId);
 
   const serviceJsonLd = buildServiceJsonLd(locale, serviceKey);
+  const faqJsonLd = buildFaqPageJsonLd(detail.faq);
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: dict.nav.home, pathname: getRoute(locale, 'home') },
+    { name: dict.nav.services, pathname: servicesRoute },
+    { name: service.titlePlain, pathname: getServiceRoute(locale, serviceKey) },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Hero with chapter label */}
@@ -78,14 +93,23 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
               href={contactRoute}
               className="group inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-candle text-on-candle text-sm font-medium rounded-sm transition-colors duration-200 hover:bg-candle-bright"
             >
-              <span>{labels.heroCta}</span>
+              <span>{detail.heroCtaLabel}</span>
               <ArrowRight
-                className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-1"
+                className="w-[18px] h-[18px] transition-transform duration-200 group-hover:translate-x-1 shrink-0"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Editorial Definition Lead (GEO) */}
+      <section className="border-t border-hairline py-8 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+          <p className="border-l-2 border-candle pl-5 md:pl-7 font-headline text-xl md:text-2xl leading-[1.5] text-bone max-w-[68ch] text-pretty">
+            {detail.definition}
+          </p>
         </div>
       </section>
 
@@ -245,9 +269,11 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
                   {relatedWork.architecture}
                 </p>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-candle pt-1">
-                  <span>{labels.relatedWorkCta}</span>
+                  <span>
+                    {labels.relatedWorkCta}: {relatedWork.title}
+                  </span>
                   <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -259,13 +285,16 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
       )}
 
       {/* FAQ */}
-      <section className="border-t border-hairline py-12 md:py-24">
+      <section aria-labelledby="faq-heading" className="border-t border-hairline py-12 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4 flex flex-col gap-2">
             <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">
               {labels.faqEyebrow}
             </span>
-            <h2 className="font-headline text-[30px] leading-[1.12] md:text-[40px] md:leading-[1.1] font-medium text-bone">
+            <h2
+              id="faq-heading"
+              className="font-headline text-[30px] leading-[1.12] md:text-[40px] md:leading-[1.1] font-medium text-bone"
+            >
               {labels.faqTitle}
             </h2>
           </div>
@@ -299,7 +328,7 @@ export function ServiceDetailView({ locale, serviceKey }: ServiceDetailViewProps
         titleEmphasis={labels.closingTitleEmphasis}
         titleEnd={labels.closingTitleEnd}
         body={labels.closingBody}
-        ctaLabel={labels.closingCta}
+        ctaLabel={detail.heroCtaLabel}
       />
     </>
   );

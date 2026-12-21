@@ -16,6 +16,8 @@ const frontmatterSchema = z.object({
   coverAlt: z.string().optional(),
   coverCaption: z.string().optional(),
   translationSlug: z.string().optional(),
+  relatedService: z.enum(['web', 'headless', 'aem', 'performance']).optional(),
+  relatedWork: z.enum(['aem-platform', 'headless-commerce', 'static-font-cdn']).optional(),
 });
 
 export type BlogFrontmatter = z.infer<typeof frontmatterSchema>;
@@ -133,6 +135,8 @@ export function getAllPosts(locale: Locale): BlogPostSummary[] {
         coverAlt: post.coverAlt,
         coverCaption: post.coverCaption,
         translationSlug: post.translationSlug,
+        relatedService: post.relatedService,
+        relatedWork: post.relatedWork,
         readingTimeMinutes: post.readingTimeMinutes,
       };
     })

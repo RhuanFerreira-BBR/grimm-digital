@@ -1,0 +1,78 @@
+# Grimm
+
+> Independent software engineering studio based in Porto Alegre, Brazil (UTC-3). Grimm builds Adobe Experience Manager (AEM) platforms, Shopify headless storefronts, React and TypeScript web applications, and Core Web Vitals / WCAG 2.2 AA performance and accessibility engineering for teams in Brazil and worldwide.
+
+- Website (English): https://grimmdev.com/
+- Website (Portuguese): https://grimmdev.com/pt-br/
+- Contact email: contato@grimmdev.com
+- Location & timezone: Porto Alegre, RS, Brazil (UTC-3 — full overlap with US Eastern working hours and afternoon overlap with Europe)
+- Working languages: English and Portuguese
+- Invoicing: BRL, USD, EUR (bank transfer or Wise)
+
+## What Grimm Does
+
+Grimm pairs systems engineering with editorial frontend craft. Clients work directly with the engineers who architect and build the software—without account management layers. Engagement models include milestone-scoped projects, dedicated weekly engineering capacity (minimum 10 hours/week), and focused technical audits.
+
+## Services (English)
+
+- [Services Overview](https://grimmdev.com/services/): Full catalog of Grimm's engineering chapters.
+- [Adobe Experience Manager (AEM) Development](https://grimmdev.com/services/adobe-experience-manager/): AEM as a Cloud Service migrations, AEM Edge Delivery Services development, Universal Editor authoring models, reusable block libraries, and multi-site editorial governance.
+- [Headless Commerce & Shopify Storefronts](https://grimmdev.com/services/headless-commerce/): Shopify headless storefront development on the Shopify Storefront GraphQL API, custom Shopify Liquid themes, faceted catalog search, webhook-driven cache invalidation, ERP integrations, and native Shopify checkout handoff.
+- [React & TypeScript Web Development](https://grimmdev.com/services/web-development/): Custom React, TypeScript, and Next.js development, bilingual institutional websites, static exports and server-rendered apps, and token-driven design systems.
+- [Core Web Vitals & Accessibility Optimization](https://grimmdev.com/services/performance-accessibility/): Forensic website performance audits (LCP, CLS, INP), static WOFF2 font pipelines, WCAG 2.2 AA accessibility audits, and direct code remediation via pull requests.
+
+## Selected Work Cases (English)
+
+Architectural case studies documented by technical problem, architecture decisions, and production stack (no client names, no inflated metrics):
+
+- [Work Index](https://grimmdev.com/work/)
+- [Global AEM Platform](https://grimmdev.com/work/global-aem-platform/): Unifying multi-region web properties under a single reusable AEM Edge Delivery Services block library with accessibility, performance budgets, and editorial governance.
+- [Headless Commerce Storefront](https://grimmdev.com/work/headless-commerce-storefront/): Decoupled storefront on the Shopify Storefront GraphQL API with React, TypeScript, Node.js integrations, taxonomy-driven faceted search, and independent campaign publishing.
+- [Static Font CDN](https://grimmdev.com/work/static-font-cdn/): Dedicated edge CDN serving 80 WOFF2 font faces across 26 families with unicode-range subsetting, immutable one-year caching, and zero layout shift.
+
+## How We Work
+
+- [How We Work](https://grimmdev.com/how-we-work/): Studio location (Porto Alegre, UTC-3), engagement models (project-based, dedicated capacity min. 10h/week, technical audit), four-act delivery method (Listen & Cut, Architecture, Forge & Code, Delivery), async-first communication with weekly live checkpoints, code ownership, and FAQ.
+
+## Engineering Blog
+
+- [Blog Index](https://grimmdev.com/blog/)
+- [Static Font CDN Architecture: Serving Typefaces Without Blocking First Paint](https://grimmdev.com/blog/static-font-cdn-architecture/): Self-hosted WOFF2 subsetting, hash-versioned immutable edge caching, metric-adjusted fallbacks, and selective font preloading.
+
+## Contact
+
+- [Contact Page](https://grimmdev.com/contact/)
+- Email: contato@grimmdev.com
+
+---
+
+## Português (PT-BR)
+
+> Estúdio independente de engenharia de software sediado em Porto Alegre, RS, Brasil (UTC-3). A Grimm desenvolve plataformas Adobe Experience Manager (AEM), lojas Shopify headless, aplicações web em React, TypeScript e Next.js, além de auditoria e otimização de Core Web Vitals e acessibilidade WCAG 2.2 AA.
+
+- Site em português: https://grimmdev.com/pt-br/
+- E-mail de contato: contato@grimmdev.com
+- Sede e fuso horário: Porto Alegre, Brasil (UTC-3), atendimento remoto em português e inglês para Brasil e exterior.
+- Modelos de contratação: projeto fechado por marcos, capacidade dedicada (mínimo 10h/semana) e auditoria técnica.
+
+### Serviços (PT-BR)
+
+- [Todos os Serviços](https://grimmdev.com/pt-br/servicos/)
+- [Desenvolvimento AEM — Adobe Experience Manager](https://grimmdev.com/pt-br/servicos/adobe-experience-manager/): Consultoria AEM, migração para AEM as a Cloud Service, blocos em Edge Delivery Services, Universal Editor e governança multi-região.
+- [Shopify Headless — E-commerce Headless](https://grimmdev.com/pt-br/servicos/commerce-headless/): Desenvolvimento Shopify headless sobre a Storefront GraphQL API, loja Shopify personalizada, busca facetada, integração com ERP e checkout nativo.
+- [Desenvolvimento Web React e Next.js — Porto Alegre](https://grimmdev.com/pt-br/servicos/desenvolvimento-web/): Criação de sites em Porto Alegre e para todo o Brasil, site institucional bilíngue, aplicações React/TypeScript/Next.js e design systems vivos.
+- [Otimização de Performance e Acessibilidade de Sites](https://grimmdev.com/pt-br/servicos/performance-acessibilidade/): Auditoria Core Web Vitals (LCP, CLS, INP), entrega estática de fontes WOFF2 e acessibilidade WCAG 2.2 AA com correções diretas no código.
+
+### Trabalhos (PT-BR)
+
+- [Índice de Trabalhos](https://grimmdev.com/pt-br/trabalhos/)
+- [Plataforma Global AEM](https://grimmdev.com/pt-br/trabalhos/plataforma-global-aem/)
+- [Storefront Commerce Headless](https://grimmdev.com/pt-br/trabalhos/storefront-commerce-headless/)
+- [CDN Estática de Fontes](https://grimmdev.com/pt-br/trabalhos/cdn-estatica-de-fontes/)
+
+### Como Trabalhamos, Blog e Contato (PT-BR)
+
+- [Como Trabalhamos](https://grimmdev.com/pt-br/como-trabalhamos/)
+- [Blog Técnico](https://grimmdev.com/pt-br/blog/)
+- [Arquitetura de Commerce Headless com Shopify sem Complexidade Artificial](https://grimmdev.com/pt-br/blog/arquitetura-commerce-headless/)
+- [Contato](https://grimmdev.com/pt-br/contato/) — contato@grimmdev.com

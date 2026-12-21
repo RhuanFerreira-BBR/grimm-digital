@@ -140,7 +140,7 @@ export function WorkCatalog({ dict }: WorkCatalogProps) {
                       className="group inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-bone hover:text-candle transition-colors duration-200 w-fit"
                     >
                       <span className="border-b border-hairline group-hover:border-candle pb-0.5 transition-colors duration-200">
-                        {dict.workPage.labels.readCaseCta}
+                        {dict.workPage.labels.readCaseCta}: {work.title}
                       </span>
                       <ArrowRight
                         className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"

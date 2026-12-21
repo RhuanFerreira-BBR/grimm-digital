@@ -9,10 +9,11 @@ import {
   getServiceByKey,
   getServiceRoute,
   getWorkByKey,
+  getWorkRoute,
   type Locale,
   type WorkKey,
 } from '@/lib/i18n';
-import { buildWorkCaseJsonLd } from '@/lib/seo';
+import { buildBreadcrumbListJsonLd, buildWorkCaseJsonLd } from '@/lib/seo';
 
 interface WorkDetailViewProps {
   locale: Locale;
@@ -29,12 +30,21 @@ export function WorkDetailView({ locale, workKey }: WorkDetailViewProps) {
   const relatedService = getServiceByKey(locale, detail.relatedServiceKey);
   const relatedServiceRoute = getServiceRoute(locale, detail.relatedServiceKey);
   const jsonLd = buildWorkCaseJsonLd(locale, workKey);
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: dict.nav.home, pathname: getRoute(locale, 'home') },
+    { name: dict.nav.work, pathname: workRoute },
+    { name: work.title, pathname: getWorkRoute(locale, workKey) },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       {/* Hero: Plate Label, Tags, Headline + Framed Engraving Plate */}
@@ -241,9 +251,9 @@ export function WorkDetailView({ locale, workKey }: WorkDetailViewProps) {
             </div>
 
             <span className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-candle shrink-0">
-              <span>{labels.relatedServiceCta}</span>
+              <span>{relatedService.detail.linkLabel}</span>
               <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />

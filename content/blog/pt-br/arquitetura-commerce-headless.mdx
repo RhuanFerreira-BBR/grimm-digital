@@ -5,15 +5,17 @@ date: '2026-04-10'
 locale: 'pt-br'
 tags: ['Headless', 'Shopify', 'Arquitetura']
 cover: '/images/plates/plate-commerce-scale.webp'
-coverAlt: 'Gravura de balança de mercador e engrenagens de precisão representando comércio headless'
+coverAlt: 'Gravura em madeira de balança de mercador e engrenagens de precisão, ilustrando arquitetura de e-commerce headless sobre a Shopify Storefront API'
 coverCaption: 'FIG. 04 — ENGENHARIA DE COMMERCE HEADLESS'
+relatedService: 'headless'
+relatedWork: 'headless-commerce'
 ---
 
 Desacoplar uma operação de e-commerce nunca deveria nascer de modismo técnico. Temas bem construídos em Shopify Liquid resolvem grande parte das lojas de varejo com menos peças móveis, menor custo de manutenção e atualização direta pela plataforma. O ponto de virada aparece quando o negócio passa a enfrentar limites estruturais reais: direção editorial própria que não cabe em templates rígidos, catálogos com variantes multidimensionais, busca facetada instantânea ou sincronização complexa com ERPs e regras comerciais regionais.
 
 Quando esse ponto chega, construir uma storefront desacoplada sem disciplina arquitetural apenas troca um problema por outro. O time ganha liberdade visual, mas herda latência de API, cache inconsistente, regressões de acessibilidade e um bundle JavaScript pesado demais para dispositivos móveis comuns.
 
-Neste texto, documentamos os princípios que aplicamos em projetos de [e-commerce e commerce headless](/pt-br/servicos/commerce-headless/) e no recorte técnico da nossa [Storefront Commerce Headless](/pt-br/trabalhos/storefront-commerce-headless/): separação clara entre leitura editorial e estado transacional, consultas GraphQL enxutas, invalidação seletiva orientada a webhooks e fronteira rígida no checkout nativo.
+Neste texto, documentamos os princípios que aplicamos em projetos de [desenvolvimento Shopify headless e e-commerce headless](/pt-br/servicos/commerce-headless/) e no recorte técnico do nosso [estudo de caso de Storefront Commerce Headless](/pt-br/trabalhos/storefront-commerce-headless/): separação clara entre leitura editorial e estado transacional, consultas GraphQL enxutas, invalidação seletiva orientada a webhooks e fronteira rígida no checkout nativo.
 
 ## Separando Leitura Editorial de Estado Transacional
 
@@ -28,7 +30,7 @@ Quando a arquitetura separa explicitamente essas duas superfícies, o HTML estru
 
 A flexibilidade do GraphQL cobra caro quando queries crescem sem governança. É comum encontrar projetos onde um componente de card de coleção busca dezenas de metafields, imagens em resolução bruta e listas inteiras de variantes que sequer aparecem na listagem. Isso aumenta o custo de consulta, infla o payload serializado no HTML e pressiona limites de taxa da API em dias de campanha.
 
-Na prática, tratamos cada contrato de dados com tipagem estrita em TypeScript—a mesma base que adotamos em [desenvolvimento web e produtos digitais](/pt-br/servicos/desenvolvimento-web/)—isolando fragmentos mínimos por componente e validando a resposta na borda antes de entregá-la à interface:
+Na prática, tratamos cada contrato de dados com tipagem estrita em TypeScript—a mesma base que adotamos em [desenvolvimento web em React e Next.js](/pt-br/servicos/desenvolvimento-web/)—isolando fragmentos mínimos por componente e validando a resposta na borda antes de entregá-la à interface:
 
 ```ts
 export interface ProductCardNode {
@@ -83,7 +85,7 @@ Nesses cenários, introduzimos uma camada dedicada de indexação alimentada de 
 
 ### Navegação por Teclado e Semântica no Seletor de Variantes
 
-Liberdade visual em React não significa abrir mão de acessibilidade. Seletores de cor, tamanho e disponibilidade frequentemente quebram leitores de tela quando implementados com `<div>` clicáveis sem estado semântico. Construímos esses controles com botões reais, `aria-pressed`, indicação clara de itens indisponíveis sem depender apenas de cor e foco de teclado visível—critérios centrais do nosso trabalho em [performance e acessibilidade](/pt-br/servicos/performance-acessibilidade/).
+Liberdade visual em React não significa abrir mão de acessibilidade. Seletores de cor, tamanho e disponibilidade frequentemente quebram leitores de tela quando implementados com `<div>` clicáveis sem estado semântico. Construímos esses controles com botões reais, `aria-pressed`, indicação clara de itens indisponíveis sem depender apenas de cor e foco de teclado visível—critérios centrais do nosso trabalho em [otimização de performance e acessibilidade WCAG](/pt-br/servicos/performance-acessibilidade/).
 
 ## Mantendo o Checkout no Fluxo Nativo
 

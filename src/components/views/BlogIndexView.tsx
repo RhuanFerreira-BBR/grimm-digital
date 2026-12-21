@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { getAllPosts } from '@/lib/blog';
 import { formatDate, getBlogPostRoute, getDictionary, getRoute, type Locale } from '@/lib/i18n';
+import { buildBreadcrumbListJsonLd } from '@/lib/seo';
 import { assetPath } from '@/lib/site';
 
 interface BlogIndexViewProps {
@@ -12,9 +13,17 @@ export function BlogIndexView({ locale }: BlogIndexViewProps) {
   const dict = getDictionary(locale);
   const posts = getAllPosts(locale);
   const contactRoute = getRoute(locale, 'contact');
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: dict.nav.home, pathname: getRoute(locale, 'home') },
+    { name: dict.nav.blog, pathname: getRoute(locale, 'blog') },
+  ]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="py-12 md:py-24">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col gap-4">
           <span className="font-mono text-xs uppercase tracking-[0.14em] text-candle">

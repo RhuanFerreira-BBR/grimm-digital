@@ -35,19 +35,19 @@ export const ptBrDictionary: Dictionary = {
   },
   meta: {
     home: {
-      title: 'Grimm — Contos sombrios, código luminoso',
+      title: 'Grimm — Estúdio de AEM, Commerce Headless e Engenharia Web',
       description:
-        'Grimm é um estúdio independente de engenharia de software em Porto Alegre, Brasil. Desenvolvemos plataformas web, e-commerce headless, Shopify, Adobe Experience Manager (AEM) e aplicações React/TypeScript.',
+        'Estúdio independente de software em Porto Alegre. Desenvolvimento AEM, Shopify headless, aplicações React/Next.js e otimização de performance e WCAG AA.',
     },
     services: {
-      title: 'Serviços — Grimm',
+      title: 'Serviços — AEM, Shopify Headless e Engenharia Web | Grimm',
       description:
-        'Serviços da Grimm: desenvolvimento web em React e TypeScript, e-commerce headless com Shopify, Adobe Experience Manager (AEM) e auditoria de performance e acessibilidade.',
+        'Consultoria AEM e Edge Delivery, desenvolvimento Shopify headless, criação de sites em React e Next.js e auditoria Core Web Vitals e acessibilidade WCAG.',
     },
     howWeWork: {
-      title: 'Como Trabalhamos — Grimm',
+      title: 'Como Trabalhamos — Estúdio Remoto em Porto Alegre | Grimm',
       description:
-        'Remoto por desenho, direto por padrão. Conheça os modelos de contratação da Grimm, processo em quatro atos, fuso de Porto Alegre (UTC-3), comunicação e perguntas frequentes.',
+        'Estúdio remoto em Porto Alegre (UTC-3) com trabalho direto com engenheiros. Projetos fechados, capacidade dedicada ou auditorias em português e inglês.',
     },
     work: {
       title: 'Trabalhos — Grimm',
@@ -83,7 +83,7 @@ export const ptBrDictionary: Dictionary = {
     heroPlate: {
       caption: 'FIG. 01 — A TORRE NA FLORESTA',
       badge: 'PRANCHA I',
-      alt: 'Gravura em madeira de um caminho por floresta sombria levando a uma torre de pedra com uma janela iluminada por luz âmbar',
+      alt: 'Gravura em madeira de um caminho por floresta levando a uma torre de pedra com janela iluminada em âmbar, ilustrando o estúdio de engenharia de software Grimm',
     },
     chapterServices: {
       eyebrow: 'CAPÍTULO I — SERVIÇOS',
@@ -96,7 +96,8 @@ export const ptBrDictionary: Dictionary = {
     chapterCraft: {
       plateCaption: 'FIG. 02 — A CHAVE E A VELA',
       plateBadge: 'PRANCHA II',
-      plateAlt: 'Gravura de uma chave de ferro antiga e uma vela acesa sobre um manuscrito aberto',
+      plateAlt:
+        'Gravura em madeira de uma chave de ferro antiga e vela acesa ao lado de um manuscrito aberto, representando o ofício de engenharia web em React e TypeScript da Grimm',
       aboutLabel: 'SOBRE A GRIMM · PORTO ALEGRE, BR',
       aboutBody:
         'Somos um estúdio independente de software sediado em Porto Alegre, Brasil. Unimos engenharia e direção editorial para construir produtos web, e-commerce headless, plataformas AEM, lojas Shopify e aplicações em React e TypeScript com foco em performance.',
@@ -201,24 +202,29 @@ export const ptBrDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Desenvolvimento Web & Produtos Digitais — Grimm',
+        metaTitle: 'Desenvolvimento Web React e Next.js — Porto Alegre | Grimm',
         metaDescription:
-          'Aplicações sob medida em React, Next.js e TypeScript e design systems vivos desenvolvidos em Porto Alegre para times de produto no Brasil e no exterior.',
+          'Criação de sites em Porto Alegre, site institucional bilíngue, aplicações React, Next.js e TypeScript e design systems vivos para times no Brasil e fora.',
         serviceType: 'Desenvolvimento Web e Engenharia Frontend',
         chapterLabel: 'CAPÍTULO I · SERVIÇO I // DESENVOLVIMENTO WEB',
+        definition:
+          'A engenharia web moderna com React, TypeScript e Next.js separa componentes de interface, contratos de dados tipados e estratégia de renderização—seja exportação estática ou servidor—para que aplicações web e sites institucionais bilíngues continuem previsíveis de evoluir à medida que o produto cresce.',
+        linkLabel: 'Conhecer desenvolvimento web React e Next.js',
+        heroCtaLabel: 'Conversar sobre desenvolvimento React e Next.js',
         whatItIs: [
-          'Projetamos e desenvolvemos aplicações web, plataformas institucionais e interfaces de produto em React, Next.js e TypeScript estrito. Em vez de empilhar templates inchados, estruturamos cada repositório com fronteiras claras, contratos de dados tipados e renderização previsível.',
+          'Projetamos e desenvolvemos aplicações web, sites institucionais bilíngues e interfaces de produto em React, Next.js e TypeScript estrito a partir de Porto Alegre para empresas no Brasil e no exterior. Em vez de empilhar templates inchados, estruturamos cada repositório com fronteiras claras, contratos de dados tipados e renderização previsível.',
           'Quando direção visual e rigor técnico precisam andar juntos, unimos arquitetura frontend a um design system orientado por tokens—garantindo tipografia consistente, contraste verificado e ergonomia de teclado em cada tela futura.',
         ],
         whoItIsFor: [
           'Times de produto lançando uma nova aplicação web ou modernizando um frontend legado.',
-          'Empresas e estúdios que buscam acabamento editorial sem abrir mão de velocidade e manutenibilidade.',
+          'Empresas em Porto Alegre, no Brasil ou no exterior que precisam de site institucional bilíngue com acabamento editorial e velocidade.',
           'Equipes de engenharia travadas por componentes duplicados que precisam de um design system prático.',
           'Operações que preferem parceria direta com engenharia sênior, sem camadas intermediárias.',
         ],
         deliverables: [
           'Aplicação completa em React / Next.js / TypeScript com tipagem estrita e linting configurado.',
           'Biblioteca de componentes e tokens de design alinhados com o Figma.',
+          'Estrutura bilíngue ou multilíngue com canonicals, hreflang e metadados localizados.',
           'Camada limpa de integração com APIs, validação de schema e tratamento claro de erros.',
           'Pipeline de CI automatizado (typecheck, lint, build) e deploy estático ou na borda.',
           'Documentação objetiva de entrega para autonomia total do seu time.',
@@ -252,25 +258,34 @@ export const ptBrDictionary: Dictionary = {
         relatedWorkId: 'headless-commerce',
         faq: [
           {
-            question: 'Vocês trabalham em bases React existentes ou apenas projetos do zero?',
+            question:
+              'Exportação estática em Next.js vs. aplicação renderizada no servidor — como escolher?',
             answer:
-              'Nos dois cenários. Atuamos tanto em lançamentos do zero quanto em repositórios maduros para reorganizar estado, introduzir TypeScript estrito de forma gradual ou extrair um design system compartilhado.',
-          },
-          {
-            question: 'Vocês se integram diretamente ao nosso time interno de design e backend?',
-            answer:
-              'Sim. Trabalhamos direto no repositório, no Figma e no fluxo de tarefas do seu time para que decisões técnicas e visuais aconteçam sem telefone sem fio.',
+              'Exportação estática atende muito bem sites institucionais bilíngues, portais editoriais e documentação, servindo HTML pronto na borda sem custo de servidor. Renderização no servidor ou APIs desacopladas fazem sentido para painéis autenticados e fluxos transacionais. Escolhemos a opção mais enxuta para o uso real.',
           },
           {
             question:
-              'Quando vocês recomendam exportação estática versus renderização no servidor?',
+              'Quando faz sentido investir em desenvolvimento React e Next.js sob medida em vez de um template pronto?',
             answer:
-              'Escolhemos conforme o uso real. Portais editoriais, sites institucionais e documentação rendem muito melhor como exportação estática pura; aplicações autenticadas ou transacionais usam servidor ou APIs desacopladas.',
+              'Faz sentido quando o site ou produto exige identidade visual própria, arquitetura bilíngue bem indexada, Core Web Vitals rigorosos, design system reutilizável ou propriedade total do código no Git. Se uma ferramenta pronta resolver bem a fase atual do negócio, avisamos com franqueza.',
           },
           {
-            question: 'Como evitar que um design system vire documentação parada?',
+            question:
+              'Como funciona o processo de desenvolvimento do início até a entrega em produção?',
             answer:
-              'Mantemos o conjunto de tokens enxuto, construímos componentes a partir de telas reais do produto e reforçamos as convenções com TypeScript e linting para que o caminho correto seja o mais rápido.',
+              'Trabalhamos em quatro atos: no Ato I fechamos escopo e contratos de API; no Ato II desenhamos rotas, tokens e fronteiras técnicas; no Ato III entregamos incrementos revisáveis com demos semanais e checagem de acessibilidade; no Ato IV publicamos com CI configurado e documentação para autonomia do seu time.',
+          },
+          {
+            question:
+              'O que mais influencia o escopo e o investimento de um projeto web em React e Next.js?',
+            answer:
+              'O esforço varia conforme o número de templates e fluxos interativos, suporte a mais de um idioma, integrações com APIs ou CMS, profundidade do design system e se o projeto já parte de um design fechado no Figma ou envolve construção conjunta dos componentes.',
+          },
+          {
+            question:
+              'Como começar um projeto novo ou trazer a Grimm para um repositório React existente?',
+            answer:
+              'Envie o contexto do produto, stack atual e objetivos pela página de contato ou por contato@grimmdev.com. Avaliamos o escopo diretamente com você—sem intermediários—e propomos projeto fechado por marcos ou capacidade dedicada semanal.',
           },
         ],
       },
@@ -299,13 +314,17 @@ export const ptBrDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'E-commerce & Commerce Headless com Shopify — Grimm',
+        metaTitle: 'Shopify Headless — E-commerce Headless | Grimm',
         metaDescription:
-          'Storefronts desacopladas em Shopify Plus, Storefront GraphQL API, busca facetada de catálogo e engenharia de e-commerce de alta velocidade.',
+          'Desenvolvimento Shopify headless e loja Shopify personalizada sobre a Storefront API. Catálogo rápido em React, busca facetada e checkout nativo seguro.',
         serviceType: 'E-commerce e Arquitetura Commerce Headless',
         chapterLabel: 'CAPÍTULO I · SERVIÇO II // COMMERCE HEADLESS',
+        definition:
+          'O commerce headless separa a storefront voltada ao cliente do motor de e-commerce, conectando as duas camadas por APIs como a Shopify Storefront API. Essa arquitetura permite controlar renderização, busca de catálogo e layout editorial de forma independente enquanto estoque, preço e checkout seguem ancorados no backend.',
+        linkLabel: 'Conhecer desenvolvimento Shopify headless',
+        heroCtaLabel: 'Conversar sobre Shopify headless',
         whatItIs: [
-          'Projetamos e construímos lojas Shopify—tanto temas sob medida quanto storefronts totalmente desacopladas em React e TypeScript sobre a Shopify Storefront GraphQL API. Separamos conteúdo editorial estável de estado volátil de estoque e preço para manter a navegação rápida sem dessincronização.',
+          'Projetamos e construímos lojas Shopify personalizadas—tanto temas Liquid sob medida quanto storefronts totalmente desacopladas em React e TypeScript sobre a Shopify Storefront GraphQL API. Separamos conteúdo editorial estável de estado volátil de estoque e preço para manter a navegação rápida sem dessincronização.',
           'Salvo exigências muito específicas, mantemos o checkout ancorado na infraestrutura nativa do Shopify, concentrando o investimento de engenharia onde a marca se destaca: descoberta, catálogo complexo, performance real e integração confiável com ERP.',
         ],
         whoItIsFor: [
@@ -350,24 +369,34 @@ export const ptBrDictionary: Dictionary = {
         relatedWorkId: 'headless-commerce',
         faq: [
           {
-            question: 'Toda loja Shopify precisa virar headless?',
+            question:
+              'Tema Shopify personalizado vs. loja Shopify headless — quando o headless realmente compensa?',
             answer:
-              'Não. Se um tema Liquid bem engenheirado atende à sua operação, dizemos isso logo na conversa inicial. Headless compensa quando catálogo, busca, múltiplos canais ou direção editorial ultrapassam os limites de um tema.',
+              'Um tema Liquid bem engenheirado tem menos peças móveis e manutenção mais simples para catálogos diretos. O desenvolvimento Shopify headless compensa quando variantes complexas, busca facetada instantânea, múltiplos canais ou liberdade editorial superam os limites de um tema. Se um tema sob medida for melhor para o seu caso, dizemos isso logo na primeira conversa.',
           },
           {
-            question: 'Como funciona o checkout em uma loja headless?',
+            question:
+              'O que envolve uma storefront sobre a Shopify Storefront API e como fica o checkout?',
             answer:
-              'Delegamos o pagamento ao checkout nativo do Shopify via Storefront API. Isso preserva conformidade PCI, antifraude, meios de pagamento e estabilidade sob picos de tráfego.',
+              'Construímos o frontend em React e TypeScript consumindo consultas GraphQL tipadas, com cache seletivo na borda e invalidação via webhooks para manter preço e estoque corretos. O checkout continua no fluxo nativo do Shopify, preservando conformidade PCI, antifraude, frete e meios de pagamento.',
           },
           {
-            question: 'Como manter preço e estoque corretos com cache na borda?',
+            question:
+              'Como funciona o processo de migração para headless sem perder posicionamento orgânico?',
             answer:
-              'Combinamos invalidação seletiva disparada por webhooks do Shopify com hidratação leve dos dados voláteis de disponibilidade e carrinho, sem derrubar o cache inteiro da loja.',
+              'Preservamos a estrutura de URLs sempre que possível, montamos mapa completo de redirects 301 para rotas alteradas, validamos canonicals e dados estruturados antes da publicação e testamos todo o fluxo de carrinho e pedido antes da virada de DNS.',
           },
           {
-            question: 'É possível migrar de um tema atual sem perder posicionamento orgânico?',
+            question:
+              'Quais fatores mais influenciam o escopo e o custo de um projeto de e-commerce headless?',
             answer:
-              'Sim. Mantemos as estruturas de URL sempre que possível, configuramos redirects 301 completos para rotas alteradas e validamos canonicals e dados estruturados antes da publicação.',
+              'Os principais direcionadores são a complexidade de catálogo e variantes, necessidade de indexação para busca facetada, integrações com ERP ou substituição de apps de terceiros, camada editorial para campanhas, suporte a múltiplos idiomas ou moedas e complexidade da migração atual.',
+          },
+          {
+            question:
+              'Como começar se ainda não temos certeza se a nossa loja precisa virar headless?',
+            answer:
+              'Envie a URL da loja atual, estrutura do catálogo e principais gargalos pela página de contato ou por contato@grimmdev.com. Começamos pelo diagnóstico arquitetural no Ato I para definir o caminho mais racional antes de escrever código.',
           },
         ],
       },
@@ -396,18 +425,22 @@ export const ptBrDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Adobe Experience Manager (AEM) e Edge Delivery — Grimm',
+        metaTitle: 'Desenvolvimento AEM — Adobe Experience Manager | Grimm',
         metaDescription:
-          'AEM Cloud Service, Edge Delivery Services, bibliotecas de blocos multi-região e governança editorial para portais corporativos.',
+          'Consultoria AEM, migração para AEM as a Cloud Service, blocos em Edge Delivery Services e governança multi-região para portais editoriais corporativos.',
         serviceType: 'Engenharia Adobe Experience Manager (AEM)',
         chapterLabel: 'CAPÍTULO I · SERVIÇO III // ADOBE EXPERIENCE MANAGER',
+        definition:
+          'O Adobe Experience Manager (AEM) é a plataforma corporativa de gestão de conteúdo da Adobe para portais multi-região e multilíngues. O Edge Delivery Services é sua camada de entrega na borda baseada em documentos, combinando fluxos simples de autoria com HTML enxuto e baixa latência.',
+        linkLabel: 'Conhecer consultoria e desenvolvimento AEM',
+        heroCtaLabel: 'Conversar sobre desenvolvimento AEM',
         whatItIs: [
-          'Construímos e evoluímos plataformas em Adobe Experience Manager—cobrindo AEM as a Cloud Service, Universal Editor e Edge Delivery Services. Nosso foco é transformar ecossistemas multi-região fragmentados em bibliotecas unificadas de blocos que times editoriais publicam com autonomia.',
+          'Oferecemos consultoria AEM e engenharia contínua cobrindo migração para AEM as a Cloud Service, Universal Editor e Edge Delivery Services. Nosso foco é transformar ecossistemas multi-região fragmentados em bibliotecas unificadas de blocos que times editoriais publicam com autonomia.',
           'Com vivência em grandes portais internacionais de marcas globais de consumo, desenhamos contratos de componentes, governança de blueprints e pipelines de entrega na borda que mantêm a autoria simples e o HTML enxuto.',
         ],
         whoItIsFor: [
           'Times digitais que operam portais multi-país e multilíngues sobre AEM.',
-          'Empresas migrando templates legados para Edge Delivery Services e frontend moderno.',
+          'Empresas planejando migração para AEM as a Cloud Service ou adoção de Edge Delivery Services.',
           'Operações editoriais travadas por código duplicado entre mercados e publicação lenta.',
           'Líderes de plataforma que precisam garantir acessibilidade e Core Web Vitals em escala.',
         ],
@@ -448,26 +481,32 @@ export const ptBrDictionary: Dictionary = {
         faq: [
           {
             question:
-              'Vocês atendem tanto AEM Cloud Service clássico quanto Edge Delivery Services?',
+              'AEM as a Cloud Service clássico vs. Edge Delivery Services — qual faz mais sentido?',
             answer:
-              'Sim. Atuamos tanto em bibliotecas de componentes no AEM Cloud Service quanto em blocos de Edge Delivery Services e fluxos híbridos com Universal Editor.',
+              'O AEM as a Cloud Service clássico atende fluxos editoriais complexos, integração intensa com DAM e personalização no servidor onde os times já dependem dos diálogos do AEM Sites. O Edge Delivery Services se destaca em portais editoriais de alto tráfego e marcas multi-região que priorizam Core Web Vitals, autoria baseada em documentos ou Universal Editor e frontend enxuto. Arquiteturas híbridas também funcionam bem em migrações graduais.',
           },
           {
             question:
-              'Como evitar que dezenas de sites regionais se tornem bases de código separadas?',
+              'Quando vale unificar sites regionais em uma biblioteca compartilhada de blocos AEM?',
             answer:
-              'Com uma biblioteca central compartilhada, tokens bem delimitados e schemas de autoria claros que dão flexibilidade editorial local sem duplicar código por país.',
-          },
-          {
-            question: 'Dá para melhorar Core Web Vitals em um portal AEM sem refazer tudo?',
-            answer:
-              'Na maioria dos casos, sim. Auditorias costumam revelar clientlibs excessivas, imagens de hero sem dimensionamento, tags bloqueantes e carregamento de fontes que podem ser corrigidos de forma incremental.',
+              'Compensa assim que mercados locais passam a duplicar componentes ou abrir chamados de desenvolvimento para ajustes rotineiros de página. Uma biblioteca central com governança multi-região preserva tokens de marca e acessibilidade enquanto dá autonomia de publicação para cada país.',
           },
           {
             question:
-              'Como garantir que páginas editadas pelo time de conteúdo continuem acessíveis?',
+              'Como funciona um projeto de consultoria AEM, biblioteca de blocos ou migração?',
             answer:
-              'Embutimos semântica HTML, guardrails de hierarquia de títulos, navegação por teclado e campos obrigatórios de texto alternativo direto nos blocos e diálogos de autoria.',
+              'Começamos pela auditoria dos templates atuais, blocos duplicados e gargalos de autoria (Ato I), definimos o catálogo de blocos e regras de governança (Ato II), implementamos com orçamento de acessibilidade e velocidade (Ato III) e documentamos o rollout junto aos times locais (Ato IV).',
+          },
+          {
+            question:
+              'O que determina o escopo e o custo de um projeto de desenvolvimento ou migração AEM?',
+            answer:
+              'O escopo depende da quantidade de blocos e modelos de autoria, número de sites regionais e idiomas no blueprint, dívida técnica de clientlibs legadas, volume e estrutura de migração de conteúdo e integrações externas com DAM, analytics ou APIs de commerce.',
+          },
+          {
+            question: 'Como iniciar uma conversa—e a Grimm atua junto a times internos de AEM?',
+            answer:
+              'Sim. Envie o cenário da sua plataforma AEM e os principais gargalos pela página de contato ou por contato@grimmdev.com. Atuamos tanto em projetos fechados por marcos quanto como capacidade frontend dedicada remota em português e inglês.',
           },
         ],
       },
@@ -496,13 +535,17 @@ export const ptBrDictionary: Dictionary = {
         },
       ],
       detail: {
-        metaTitle: 'Auditoria de Performance Web & Acessibilidade WCAG AA — Grimm',
+        metaTitle: 'Otimização de Performance e Acessibilidade de Sites | Grimm',
         metaDescription:
-          'Diagnóstico técnico e refatoração prática para Core Web Vitals (LCP, CLS, INP), entrega estática de fontes e conformidade WCAG 2.2 AA.',
+          'Auditoria Core Web Vitals e acessibilidade WCAG 2.2 AA com correções diretas no código. Melhore LCP, CLS, INP e contraste sem sacrificar sua identidade.',
         serviceType: 'Performance Web e Acessibilidade Digital',
         chapterLabel: 'CAPÍTULO I · SERVIÇO IV // PERFORMANCE & ACESSIBILIDADE',
+        definition:
+          'A otimização de performance web mede e reduz gargalos reais nos Core Web Vitals—Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS) e Interaction to Next Paint (INP). Já a engenharia de acessibilidade garante conformidade com a WCAG 2.2 AA em navegação por teclado, semântica HTML, leitores de tela e contraste legível.',
+        linkLabel: 'Conhecer otimização de Core Web Vitals e WCAG',
+        heroCtaLabel: 'Solicitar auditoria de performance e WCAG',
         whatItIs: [
-          'Atmosfera visual nunca pode custar leitura nem velocidade. Conduzimos diagnósticos forenses de performance e acessibilidade—e, principalmente, abrimos os pull requests que corrigem de verdade os gargalos encontrados.',
+          'Atmosfera visual nunca pode custar leitura nem velocidade. Conduzimos auditoria Core Web Vitals e auditoria de acessibilidade WCAG—e, principalmente, abrimos os pull requests que corrigem de verdade os gargalos encontrados.',
           'De atrasos de Largest Contentful Paint e saltos de layout causados por fontes até armadilhas de teclado, gestão de foco, atributos ARIA e contraste de cores, entregamos sites mais leves e acessíveis sem descaracterizar a marca.',
         ],
         whoItIsFor: [
@@ -548,24 +591,32 @@ export const ptBrDictionary: Dictionary = {
         faq: [
           {
             question:
-              'Vocês entregam apenas o diagnóstico ou também aplicam as correções no código?',
+              'Auditoria e refatoração pontual vs. reconstrução completa — quando cada caminho faz sentido?',
             answer:
-              'Preferimos implementar as correções diretamente via pull requests junto ao seu time. Se precisarem apenas de um diagnóstico independente inicial, fechamos isso como Ato I.',
+              'A maioria dos sites lentos ou com falhas de acessibilidade não precisa ser refeita do zero. A refatoração direcionada faz sentido quando a base técnica é saudável e os gargalos estão em fontes, mídia de hero, scripts bloqueantes ou semântica de componentes. Reconstruir só compensa quando um template legado impede corrigir a estrutura de renderização e DOM.',
           },
           {
-            question: 'Conformidade WCAG AA exige abrir mão de interfaces escuras ou editoriais?',
+            question:
+              'O que cobre uma auditoria Core Web Vitals e WCAG 2.2 AA—e vocês aplicam as correções?',
             answer:
-              'De forma alguma. Contraste alto, foco visível e HTML semântico combinam perfeitamente com estética escura—este próprio site opera em WCAG AA sobre fundo Ink quase preto.',
+              'Combinamos análise de waterfalls de rede e thread principal para LCP, CLS e INP com testes manuais de navegação só por teclado, zoom, contraste e leitor de tela segundo a WCAG 2.2 AA. Preferimos entregar as correções direto em pull requests, ou fechar apenas o diagnóstico inicial como Ato I.',
           },
           {
-            question: 'Como vocês validam acessibilidade além de ferramentas automáticas?',
+            question:
+              'Como o processo roda sem alterar a identidade visual nem travar entregas do time?',
             answer:
-              'Scanners automáticos encontram apenas parte dos problemas. Combinamos checagens automatizadas com navegação completa só por teclado, testes de zoom, prefers-reduced-motion e leitura em leitores de tela.',
+              'Atuamos em pull requests curtos ordenados por impacto—começando por entrega de fontes, pipeline de imagens, agendamento de scripts e componentes compartilhados. Contraste alto, foco visível e HTML semântico valorizam identidades escuras e editoriais sem descaracterizá-las.',
           },
           {
-            question: 'Vocês também otimizam scripts de terceiros e fontes proprietárias?',
+            question:
+              'O que influencia o escopo e o custo de um trabalho de performance e acessibilidade?',
             answer:
-              'Sim. Entrega estática de fontes WOFF2, agendamento de scripts externos e pipeline de imagens estão entre as alavancas de maior retorno que refatoramos.',
+              'O escopo varia conforme o número de templates e componentes interativos, peso de scripts de terceiros ou restrições de CMS legado, volume de correções WCAG necessárias e se a contratação inclui apenas a auditoria ou também a implementação no código.',
+          },
+          {
+            question: 'O que precisamos enviar para iniciar uma auditoria técnica?',
+            answer:
+              'Basta compartilhar as URLs em produção, jornadas principais e, se tiver, dados de campo do Search Console pela página de contato ou por contato@grimmdev.com. O acesso ao repositório só entra quando avançamos para inspeção de código e pull requests.',
           },
         ],
       },
@@ -582,7 +633,7 @@ export const ptBrDictionary: Dictionary = {
     plate: {
       caption: 'FIG. 06 — A MESA DO ARQUITETO',
       badge: 'PRANCHA VI',
-      alt: 'Gravura em madeira de uma mesa de desenho com compasso de latão, régua arquitetônica, manuscrito encadernado e lanterna de ferro acesa em âmbar',
+      alt: 'Gravura em madeira de mesa de desenho com compasso de latão, régua, manuscrito encadernado e lanterna de ferro acesa, ilustrando os serviços de arquitetura e engenharia web da Grimm',
       noteEyebrow: 'NOTA DE OFÍCIO // ESCOPO LIMPO',
       noteBody:
         'Não entregamos apresentações vazias nem protótipos descartáveis. Cada decisão de arquitetura nasce pensando em manutenção real, acessibilidade verificada e operação estável sob carga.',
@@ -759,7 +810,8 @@ export const ptBrDictionary: Dictionary = {
       problem: 'Código duplicado entre mercados e publicação lenta para times locais.',
       stack: 'AEM Cloud Service, Edge Delivery Services, TypeScript, Web Components, GraphQL.',
       image: '/images/plates/plate-aem-armillary.webp',
-      imageAlt: 'Gravura de esfera armilar e arcos góticos representando arquitetura web global',
+      imageAlt:
+        'Gravura em madeira de uma esfera armilar entre arcos de pedra, ilustrando arquitetura multi-região em Adobe Experience Manager (AEM) e Edge Delivery Services',
       detail: {
         metaTitle: 'Estudo de Caso: Plataforma Global AEM — Grimm',
         metaDescription:
@@ -814,7 +866,7 @@ export const ptBrDictionary: Dictionary = {
       stack: 'Shopify, Storefront GraphQL API, React, TypeScript, Node.js.',
       image: '/images/plates/plate-commerce-scale.webp',
       imageAlt:
-        'Gravura de balança de mercador e engrenagens de precisão representando comércio headless',
+        'Gravura em madeira de balança de mercador e engrenagens de precisão, ilustrando arquitetura de e-commerce headless sobre a Shopify Storefront API',
       detail: {
         metaTitle: 'Estudo de Caso: Storefront Commerce Headless — Grimm',
         metaDescription:
@@ -862,7 +914,7 @@ export const ptBrDictionary: Dictionary = {
       stack: 'Edge CDN, WOFF2, Cache-Control imutável, HTTP/3.',
       image: '/images/plates/plate-fonts-compass.webp',
       imageAlt:
-        'Gravura de tipos móveis de impressão e rosa dos ventos representando distribuição global de fontes',
+        'Gravura em madeira de tipos móveis de impressão e rosa dos ventos, ilustrando entrega global em CDN estática de fontes WOFF2 e otimização de Core Web Vitals',
       detail: {
         metaTitle: 'Estudo de Caso: CDN Estática de Fontes — Grimm',
         metaDescription:
@@ -961,6 +1013,10 @@ export const ptBrDictionary: Dictionary = {
     emptyState: 'Ainda não há artigos publicados neste idioma.',
     publishedOn: 'Publicado em',
     tagsLabel: 'Tópicos',
+    relatedEyebrow: 'LEITURA RELACIONADA',
+    relatedHeading: 'Serviço e estudo de caso relacionados',
+    relatedServiceLabel: 'SERVIÇO RELACIONADO',
+    relatedWorkLabel: 'ESTUDO DE CASO RELACIONADO',
     closingEyebrow: 'PRÓXIMO PASSO',
     closingTitle: 'Quer aprofundar um desses temas no seu projeto?',
     closingCta: 'Falar com a Grimm',
