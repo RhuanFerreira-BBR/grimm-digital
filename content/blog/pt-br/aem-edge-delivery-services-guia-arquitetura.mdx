@@ -101,6 +101,8 @@ Uma biblioteca global de blocos só escala quando performance e acessibilidade s
 - **Zero layout shift (CLS):** proporções explícitas em imagens, vídeo e embeds, além de tipografia entregue com subsetting e fallbacks de métrica ajustada (como detalhamos em [arquitetura de CDN estática de fontes](/pt-br/blog/arquitetura-cdn-estatica-de-fontes/)).
 - **SEO & GEO nativos:** HTML inicial já contendo título, texto principal, links internos e JSON-LD (`Organization`, `Article`, `FAQPage`, `BreadcrumbList`) sem depender de hidratação client-side — garantindo leitura íntegra tanto para Googlebot e Bingbot quanto para crawlers de IA (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`).
 
+Mantemos esses padrões publicados em código aberto na nossa biblioteca [`grimmdevbr/aem-eds-wcag-blocks`](https://github.com/grimmdevbr/aem-eds-wcag-blocks) (licença MIT, zero dependências), incluindo blocos prontos de **Accordion com `FAQPage` JSON-LD**, **Tabs WAI-ARIA APG**, **Comparison Table**, **Modal `<dialog>`** e **Breadcrumb com `BreadcrumbList` JSON-LD**.
+
 ## Estratégia de Migração Incremental (Sem Reescrita Big-Bang)
 
 Migrar dezenas de mercados de AEM 6.5 ou AEM Sites legado para Edge Delivery Services de uma única vez quase sempre gera risco desnecessário de queda de tráfego orgânico. O caminho seguro usa **roteamento por path na CDN** (Cloudflare, Fastly ou Akamai) para migrar por fatias de negócio:

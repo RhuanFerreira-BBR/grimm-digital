@@ -45,6 +45,10 @@ Architectural case studies documented by technical problem, architecture decisio
 - [Static Font CDN Architecture: Serving Typefaces Without Blocking First Paint](https://grimmdev.com/blog/static-font-cdn-architecture/): Self-hosted WOFF2 subsetting, hash-versioned immutable edge caching, metric-adjusted fallbacks, and selective font preloading.
 - [Headless Shopify Commerce Without Artificial Complexity](https://grimmdev.com/blog/headless-shopify-commerce-architecture/): Separating editorial reading paths from Storefront GraphQL transactional state, webhook cache invalidation, faceted search, and native Shopify checkout.
 
+## Open-Source Engineering
+
+- [aem-eds-wcag-blocks (GitHub)](https://github.com/grimmdevbr/aem-eds-wcag-blocks): Zero-dependency, WCAG 2.2 AA accessible block library for Adobe Experience Manager (AEM) Edge Delivery Services (Accordion with `FAQPage` JSON-LD, WAI-ARIA Tabs, Comparison Table, Modal `<dialog>`, and Breadcrumb with `BreadcrumbList` JSON-LD).
+
 ## Contact
 
 - [Contact Page](https://grimmdev.com/contact/)
@@ -78,6 +82,10 @@ Architectural case studies documented by technical problem, architecture decisio
 - [Plataforma Global AEM](https://grimmdev.com/pt-br/trabalhos/plataforma-global-aem/)
 - [Storefront Commerce Headless](https://grimmdev.com/pt-br/trabalhos/storefront-commerce-headless/)
 - [CDN Estática de Fontes](https://grimmdev.com/pt-br/trabalhos/cdn-estatica-de-fontes/)
+
+### Código Aberto (Open-Source)
+
+- [aem-eds-wcag-blocks (GitHub)](https://github.com/grimmdevbr/aem-eds-wcag-blocks): Biblioteca open-source sem dependências de blocos acessíveis WCAG 2.2 AA para AEM Edge Delivery Services (Accordion com `FAQPage` JSON-LD, Tabs WAI-ARIA, Tabela Comparativa, Modal `<dialog>` e Breadcrumb com `BreadcrumbList` JSON-LD).
 
 ### Como Trabalhamos, Blog e Contato (PT-BR)
 

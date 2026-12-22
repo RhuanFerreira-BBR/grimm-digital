@@ -101,6 +101,8 @@ A multi-region block library only scales when accessibility and performance are 
 - **Zero layout shift (CLS):** explicit media dimensions and subsetted web fonts with metric-adjusted fallbacks (covered in depth in [Static Font CDN Architecture](/blog/static-font-cdn-architecture/)).
 - **Built-in SEO and GEO readiness:** initial HTML carries the complete body copy, internal links, and JSON-LD (`Organization`, `Article`, `FAQPage`, `BreadcrumbList`) without client hydration gates—ensuring full readability for Googlebot, Bingbot, and AI search crawlers (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`).
 
+We publish these patterns as open source in [`grimmdevbr/aem-eds-wcag-blocks`](https://github.com/grimmdevbr/aem-eds-wcag-blocks) (MIT licensed, zero runtime dependencies), including ready-to-use **Accordion with `FAQPage` JSON-LD**, **WAI-ARIA APG Tabs**, **Comparison Table**, **Native `<dialog>` Modal**, and **Breadcrumb with `BreadcrumbList` JSON-LD** blocks.
+
 ## Incremental Migration Strategy (No Big-Bang Rewrites)
 
 Migrating dozens of locales from AEM 6.5 or legacy AEM Sites in one single cutover introduces avoidable organic traffic risk. The reliable path uses **path-based CDN routing** (Cloudflare, Fastly, or Akamai) to roll out incrementally:
