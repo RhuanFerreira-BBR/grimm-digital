@@ -40,6 +40,7 @@ Architectural case studies documented by technical problem, architecture decisio
 ## Engineering Blog
 
 - [Blog Index](https://grimmdev.com/blog/)
+- [Shopify Liquid vs. Headless Storefront: Engineering Trade-offs](https://grimmdev.com/blog/shopify-liquid-vs-headless-storefront-guide/): Direct comparison of custom Liquid themes vs. headless storefronts (Hydrogen, Next.js), 24-month TCO, native checkout boundaries, ERP sync, and Core Web Vitals.
 - [AEM Edge Delivery Services: Architecture and Migration Guide](https://grimmdev.com/blog/aem-edge-delivery-services-architecture-guide/): Comparing classic AEM Sites vs. Edge Delivery Services, Document-Based Authoring vs. Universal Editor, three-phase loading, WCAG 2.2 AA block contracts, and phased CDN migration.
 - [Static Font CDN Architecture: Serving Typefaces Without Blocking First Paint](https://grimmdev.com/blog/static-font-cdn-architecture/): Self-hosted WOFF2 subsetting, hash-versioned immutable edge caching, metric-adjusted fallbacks, and selective font preloading.
 - [Headless Shopify Commerce Without Artificial Complexity](https://grimmdev.com/blog/headless-shopify-commerce-architecture/): Separating editorial reading paths from Storefront GraphQL transactional state, webhook cache invalidation, faceted search, and native Shopify checkout.
@@ -82,6 +83,7 @@ Architectural case studies documented by technical problem, architecture decisio
 
 - [Como Trabalhamos](https://grimmdev.com/pt-br/como-trabalhamos/)
 - [Blog Técnico](https://grimmdev.com/pt-br/blog/)
+- [Shopify Liquid vs. Shopify Headless: Guia Técnico para o Brasil](https://grimmdev.com/pt-br/blog/shopify-liquid-vs-shopify-headless-brasil/)
 - [AEM Edge Delivery Services: Guia de Arquitetura e Migração](https://grimmdev.com/pt-br/blog/aem-edge-delivery-services-guia-arquitetura/)
 - [Arquitetura de CDN Estática de Fontes sem Bloquear o First Paint](https://grimmdev.com/pt-br/blog/arquitetura-cdn-estatica-de-fontes/)
 - [Commerce Headless com Shopify sem Complexidade Artificial](https://grimmdev.com/pt-br/blog/arquitetura-commerce-headless/)
