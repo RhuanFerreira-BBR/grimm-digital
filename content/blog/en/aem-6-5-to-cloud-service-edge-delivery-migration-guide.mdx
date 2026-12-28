@@ -1,0 +1,96 @@
+---
+title: 'Migrating AEM 6.5 to Cloud Service & Edge Delivery Services'
+metaTitle: 'AEM 6.5 to Cloud Service & EDS Migration Guide | Grimm'
+description: 'Engineering blueprint for migrating AEM 6.5 to AEM as a Cloud Service or Edge Delivery Services: BPA, CAM, CTT, refactoring, and zero-drop SEO.'
+date: '2026-12-28'
+locale: 'en'
+tags: ['AEM', 'AEMaaCS', 'Edge Delivery Services', 'Migration']
+cover: '/images/plates/plate-services-lantern.webp'
+coverAlt: 'Woodcut engraving of an architectural blueprint, brass compass, ruler, and lantern on a workbench representing AEM 6.5 cloud migration planning'
+coverCaption: 'FIG. 05 — AEM 6.5 TO CLOUD & EDGE MIGRATION BLUEPRINT'
+translationSlug: 'migracao-aem-6-5-cloud-service-edge-delivery'
+relatedService: 'aem'
+relatedWork: 'aem-platform'
+---
+
+## Why AEM 6.5 to AEM as a Cloud Service Is an Architectural Shift
+
+Migrating from **Adobe Experience Manager (AEM) 6.5** (on-premise or Adobe Managed Services) to **AEM as a Cloud Service (AEMaaCS)** is not a Service Pack upgrade—it is a structural transition to an immutable, auto-scaling cloud runtime. Because AEMaaCS separates immutable code (`/apps`, `/libs`) from mutable content (`/content`, `/conf`), replaces legacy replication agents with Sling Content Distribution, and enforces Cloud Manager quality gates on every deployment, legacy 6.5 customizations cannot simply be lifted and dropped into the cloud.
+
+That architectural inflection point creates an important strategic decision: **modernize legacy HTL/Sling components into AEMaaCS Sites, or use the migration to move public marketing and editorial surfaces directly onto AEM Edge Delivery Services (EDS)?**
+
+In this blueprint, we share the phased migration discipline we apply in our [Adobe Experience Manager (AEM) development services](/services/adobe-experience-manager/) and our [Global AEM Platform case study](/work/global-aem-platform/): comparing target architectures, sequencing Adobe's official migration toolchain (**BPA, CAM, Modernization Tools, and CTT**), eliminating 6.5 anti-patterns, and protecting organic SEO and GEO visibility through cutover.
+
+## Choosing Your Target Architecture: 3 Migration Paths
+
+Before refactoring a single Maven module, engineering and business stakeholders should align on which destination fits each property in the portfolio:
+
+| Criterion                        | Path A: AEMaaCS Sites (HTL / Sling)                                   | Path B: Hybrid AEMaaCS + Universal Editor + EDS                                              | Path C: Document-Based EDS (Selective Split)                                    |
+| :------------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| **Best fit**                     | Portals with deep OSGi/JCR integrations and complex backend workflows | Multi-region brand portfolios needing AEM Assets (DAM), MSM Live Copies, and top CWV         | High-velocity editorial hubs, blogs, campaign microsites, and SEO landing pages |
+| **Frontend refactoring scope**   | Refactor legacy Core Components, Clientlibs, and Dispatcher configs   | Rebuild public templates as lean EDS blocks while keeping AEM Cloud as the governed backbone | Author directly in Docs/SharePoint/DA with minimal vanilla JS/CSS blocks        |
+| **Authoring governance**         | Classic Cloud Page Editor with dialogs and policies                   | Visual WYSIWYG Universal Editor backed by AEM Cloud ACLs, DAM, and Blueprints                | Document conventions plus lightweight editorial checklists                      |
+| **Core Web Vitals ceiling**      | Good with strict Clientlib & Dispatcher caching discipline            | Designed for Lighthouse 100 via three-phase loading (Eager, Lazy, Delayed)                   | Designed for Lighthouse 100 with minimal runtime overhead                       |
+| **Migration effort vs. payback** | Moderate code refactor; preserves existing component debt if rushed   | Higher upfront block build, lowest long-term frontend maintenance and fastest page delivery  | Fastest pilot timeline when strict AEM DAM/MSM coupling is not required         |
+
+For a deep technical comparison between classic Sites and Edge Delivery Services—including block contracts and three-phase loading—see our [AEM Edge Delivery Services Architecture and Migration Guide](/blog/aem-edge-delivery-services-architecture-guide/).
+
+## Adobe's Official Migration Toolchain (In the Right Order)
+
+Adobe provides a structured set of assessment and transfer tools. Running them in sequence eliminates guesswork before timelines are locked:
+
+### 1. Best Practices Analyzer (BPA)
+
+Run **BPA** directly against your AEM 6.5 Author and Publish instances as early as possible. BPA scans repository structure, custom OSGi bundles, Classic UI usage, legacy workflows, and deprecated APIs, exporting a structured CSV report that exposes hidden technical debt before sprint planning begins.
+
+### 2. Cloud Acceleration Manager (CAM)
+
+Upload the BPA CSV into **Cloud Acceleration Manager (CAM)** inside Adobe Experience Cloud. CAM turns raw findings into a phased readiness assessment across **Readiness, Refactoring, Execution, and Validation**, giving architects and project leads a shared inventory of incompatible patterns and effort drivers.
+
+### 3. Code Refactoring and Modernization Tools
+
+Legacy 6.5 repositories almost always require structural refactoring to pass Cloud Manager build pipelines:
+
+- **Repository Modernizer:** splits monolithic packages into strict immutable (`ui.apps`, `ui.apps.structure`) and mutable (`ui.content`, `ui.config`) Maven modules with JSON-based OSGi configurations.
+- **Dispatcher Converter:** translates legacy Apache/Dispatcher rewrite rules, farm files, and cache headers into the rigid Cloud Service Dispatcher SDK structure.
+- **Oak Index Converter:** migrates custom Lucene index definitions to AEMaaCS naming and deployment conventions so queries do not degrade after cutover.
+
+### 4. Content Transfer Tool (CTT)
+
+Once the target code deploys cleanly to Cloud Manager, configure **Content Transfer Tool (CTT)** migration sets to extract and ingest pages, DAM assets, tags, and Experience Fragments from AEM 6.5 into AEMaaCS:
+
+1. **Prune before extracting:** audit the DAM and archive obsolete renditions, orphaned drafts, and unused locales so you do not pay migration time for years of repository bloat.
+2. **Run Proof of Migrations (PoMs):** execute timed test runs into Stage to measure extraction throughput, heap stability, and ingestion bottlenecks early.
+3. **Plan Delta Top-Ups:** because live teams keep publishing on AEM 6.5 during development, schedule incremental **top-up** extractions during a short, rehearsed content freeze immediately before DNS cutover.
+
+## 6 Legacy AEM 6.5 Patterns That Break in AEMaaCS
+
+Most migration delays come from six recurring 6.5 assumptions that fail under Cloud Service's immutable, containerized architecture:
+
+1. **Runtime writes to `/apps` or `/libs`:** code paths are read-only at runtime in AEMaaCS; dynamic configuration must move to `/conf` or environment variables.
+2. **Custom DAM Update Asset workflows:** heavy on-JVM image/video processing must migrate to **Asset Microservices** and Processing Profiles rather than blocking AEM authoring nodes.
+3. **Legacy Replication Agents and custom flush logic:** AEMaaCS uses Sling Content Distribution; custom replication listeners and manual Dispatcher flush servlets need architectural replacement.
+4. **Classic UI dialogs and Coral 2 overrides:** remaining Classic UI components must be retired or rebuilt on Touch UI / Core Components—or replaced by Universal Editor models if moving to EDS.
+5. **Stateful in-memory caching or local filesystem temp files:** containers recycle and scale horizontally without warning; any state must live in external services or cloud-safe persistence.
+6. **Heavy synchronous OSGi schedulers:** long-running cron jobs inside Author/Publish should move to Sling Jobs or external serverless workers (such as Adobe App Builder or edge workers) with idempotent retries.
+
+## Protecting SEO, Core Web Vitals, and GEO Through Cutover
+
+Platform migrations routinely lose 20–40% of organic traffic—not because the new stack is slower, but because URL equity, redirects, and crawler access get overlooked in the final week. Apply four non-negotiable engineering gates:
+
+1. **Full Pre-Migration Crawl Baseline:** crawl 100% of production URLs before touching routing. Record HTTP status codes, canonicals, `hreflang` pairings, internal links, and top organic landing pages.
+2. **1:1 `301` Redirect Matrix (Zero Chains):** map every legacy URL pattern that changes in Dispatcher or your edge CDN (`Cloudflare`, `Fastly`, or `Akamai`) in a single hop—never `301 -> 301` chains and never soft `404` redirects to the homepage.
+3. **Search and AI Crawler Verification:** verify that CDN/WAF rules never return `403` or `429` to `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, or `ClaudeBot`, and confirm complete server/edge HTML delivery with intact JSON-LD (`Organization`, `Article`, `BreadcrumbList`, `FAQPage`).
+4. **Incremental Path-Based Rollout:** when adopting **Edge Delivery Services**, route one controlled section (such as `/blog/` or a single regional locale) at the CDN layer first, compare pre- and post-cutover crawls and field Core Web Vitals, and then expand market by market.
+
+If your migration includes rebuilding public templates on Edge Delivery Services, start from production-ready accessible blocks rather than porting bloated Clientlibs—our open-source [`grimmdevbr/aem-eds-wcag-blocks`](https://github.com/grimmdevbr/aem-eds-wcag-blocks) library provides zero-dependency WCAG 2.2 AA patterns backed by our [Core Web Vitals and accessibility engineering](/services/performance-accessibility/) standards.
+
+## Pre-Migration Readiness Checklist
+
+1. **Run BPA on AEM 6.5** and import findings into **Cloud Acceleration Manager (CAM)** before estimating sprint budgets.
+2. **Decide per property** between Path A (AEMaaCS Sites), Path B (Hybrid Universal Editor + EDS), or Path C (Document-Based EDS).
+3. **Audit third-party integrations and DAM hygiene**—retire unused assets, legacy workflows, and dead locales before running CTT.
+4. **Validate Cloud Manager pipelines early** with Repository Modernizer, Dispatcher Converter, and Oak Index Converter passing all quality gates.
+5. **Rehearse the full cutover on Stage**—including CTT delta top-up, content freeze window, `301` redirect verification, and automated before/after SEO crawl diff.
+
+A disciplined AEM 6.5 migration treats the transition as an opportunity to shed years of frontend and operational debt—leaving editorial teams with faster publishing workflows and giving engineering a clean, observable platform built for the edge.

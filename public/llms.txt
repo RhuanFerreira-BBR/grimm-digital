@@ -40,6 +40,7 @@ Architectural case studies documented by technical problem, architecture decisio
 ## Engineering Blog
 
 - [Blog Index](https://grimmdev.com/blog/)
+- [Migrating AEM 6.5 to Cloud Service & Edge Delivery Services](https://grimmdev.com/blog/aem-6-5-to-cloud-service-edge-delivery-migration-guide/): Engineering blueprint comparing 3 AEM 6.5 migration paths (AEMaaCS Sites, Hybrid Universal Editor + EDS, Document-Based EDS), Adobe's BPA/CAM/Modernization Tools/CTT workflow, legacy anti-patterns, and zero-drop SEO cutovers.
 - [Shopify Liquid vs. Headless Storefront: Engineering Trade-offs](https://grimmdev.com/blog/shopify-liquid-vs-headless-storefront-guide/): Direct comparison of custom Liquid themes vs. headless storefronts (Hydrogen, Next.js), 24-month TCO, native checkout boundaries, ERP sync, and Core Web Vitals.
 - [AEM Edge Delivery Services: Architecture and Migration Guide](https://grimmdev.com/blog/aem-edge-delivery-services-architecture-guide/): Comparing classic AEM Sites vs. Edge Delivery Services, Document-Based Authoring vs. Universal Editor, three-phase loading, WCAG 2.2 AA block contracts, and phased CDN migration.
 - [Static Font CDN Architecture: Serving Typefaces Without Blocking First Paint](https://grimmdev.com/blog/static-font-cdn-architecture/): Self-hosted WOFF2 subsetting, hash-versioned immutable edge caching, metric-adjusted fallbacks, and selective font preloading.
@@ -91,6 +92,7 @@ Architectural case studies documented by technical problem, architecture decisio
 
 - [Como Trabalhamos](https://grimmdev.com/pt-br/como-trabalhamos/)
 - [Blog Técnico](https://grimmdev.com/pt-br/blog/)
+- [Migração AEM 6.5 para Cloud Service e Edge Delivery Services](https://grimmdev.com/pt-br/blog/migracao-aem-6-5-cloud-service-edge-delivery/)
 - [Shopify Liquid vs. Shopify Headless: Guia Técnico para o Brasil](https://grimmdev.com/pt-br/blog/shopify-liquid-vs-shopify-headless-brasil/)
 - [AEM Edge Delivery Services: Guia de Arquitetura e Migração](https://grimmdev.com/pt-br/blog/aem-edge-delivery-services-guia-arquitetura/)
 - [Arquitetura de CDN Estática de Fontes sem Bloquear o First Paint](https://grimmdev.com/pt-br/blog/arquitetura-cdn-estatica-de-fontes/)

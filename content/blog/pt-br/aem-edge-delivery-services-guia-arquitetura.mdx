@@ -105,7 +105,7 @@ Mantemos esses padrões publicados em código aberto na nossa biblioteca [`grimm
 
 ## Estratégia de Migração Incremental (Sem Reescrita Big-Bang)
 
-Migrar dezenas de mercados de AEM 6.5 ou AEM Sites legado para Edge Delivery Services de uma única vez quase sempre gera risco desnecessário de queda de tráfego orgânico. O caminho seguro usa **roteamento por path na CDN** (Cloudflare, Fastly ou Akamai) para migrar por fatias de negócio:
+Migrar dezenas de mercados de AEM 6.5 ou AEM Sites legado para Edge Delivery Services de uma única vez quase sempre gera risco desnecessário de queda de tráfego orgânico (veja também nosso [Guia de Migração AEM 6.5 para Cloud Service e Edge Delivery Services](/pt-br/blog/migracao-aem-6-5-cloud-service-edge-delivery/) com a sequência de BPA, CAM e CTT). O caminho seguro usa **roteamento por path na CDN** (Cloudflare, Fastly ou Akamai) para migrar por fatias de negócio:
 
 1. **Inventário & Baseline de SEO:** rastreie 100% do portal atual mapeando status codes, canonicals, `hreflang`, templates, URLs de maior tráfego e regras de redirect existentes.
 2. **Biblioteca Mínima Viável de Blocos:** construa primeiro os 8–12 blocos que cobrem ~80% das páginas editoriais (hero, cards, colunas, abas, acordeão/FAQ, tabela, embed e CTA), com testes automatizados de acessibilidade e performance.

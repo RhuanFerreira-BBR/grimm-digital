@@ -105,7 +105,7 @@ We publish these patterns as open source in [`grimmdevbr/aem-eds-wcag-blocks`](h
 
 ## Incremental Migration Strategy (No Big-Bang Rewrites)
 
-Migrating dozens of locales from AEM 6.5 or legacy AEM Sites in one single cutover introduces avoidable organic traffic risk. The reliable path uses **path-based CDN routing** (Cloudflare, Fastly, or Akamai) to roll out incrementally:
+Migrating dozens of locales from AEM 6.5 or legacy AEM Sites in one single cutover introduces avoidable organic traffic risk (see our dedicated [AEM 6.5 to Cloud Service & Edge Delivery Migration Guide](/blog/aem-6-5-to-cloud-service-edge-delivery-migration-guide/) for BPA, CAM, and CTT sequencing). The reliable path uses **path-based CDN routing** (Cloudflare, Fastly, or Akamai) to roll out incrementally:
 
 1. **Full SEO Crawl Baseline:** audit 100% of the existing property to catalog status codes, canonicals, `hreflang` pairings, templates, highest-value organic URLs, and legacy redirect rules.
 2. **Minimum Viable Block Library:** build the first 8–12 blocks that cover ~80% of editorial templates (hero, cards, columns, tabs, FAQ accordion, comparison table, embed, and CTA), backed by automated accessibility and CWV checks.

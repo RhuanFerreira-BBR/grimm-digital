@@ -1,0 +1,96 @@
+---
+title: 'Migração AEM 6.5 para Cloud Service e Edge Delivery Services'
+metaTitle: 'Migração AEM 6.5 para Cloud Service e EDS | Grimm'
+description: 'Guia técnico de migração AEM 6.5 para AEM as a Cloud Service e Edge Delivery Services: BPA, CAM, CTT, refatoração e SEO sem queda.'
+date: '2026-12-28'
+locale: 'pt-br'
+tags: ['AEM', 'AEMaaCS', 'Edge Delivery Services', 'Migração']
+cover: '/images/plates/plate-services-lantern.webp'
+coverAlt: 'Gravura em madeira de planta arquitetônica, compasso, régua e lanterna sobre bancada representando planejamento de migração AEM 6.5 para nuvem'
+coverCaption: 'FIG. 05 — PLANO DE MIGRAÇÃO AEM 6.5 PARA NUVEM E BORDA'
+translationSlug: 'aem-6-5-to-cloud-service-edge-delivery-migration-guide'
+relatedService: 'aem'
+relatedWork: 'aem-platform'
+---
+
+## Por Que Migrar do AEM 6.5 para AEM as a Cloud Service É uma Mudança Arquitetural
+
+Migrar do **Adobe Experience Manager (AEM) 6.5** (on-premise ou Adobe Managed Services) para o **AEM as a Cloud Service (AEMaaCS)** não é uma simples atualização de Service Pack — é uma transformação arquitetural para um runtime imutável e autoescalável em nuvem. Como o AEMaaCS separa estritamente código imutável (`/apps`, `/libs`) de conteúdo mutável (`/content`, `/conf`), substitui agentes legados de replicação pelo Sling Content Distribution e aplica gates automatizados no Cloud Manager em todo deploy, customizações legadas de 6.5 não podem ser simplesmente copiadas para a nuvem.
+
+Esse ponto de inflexão cria uma decisão estratégica importante: **modernizar componentes HTL/Sling legados dentro do AEMaaCS Sites, ou aproveitar a migração para levar as páginas públicas e editoriais diretamente para o AEM Edge Delivery Services (EDS)?**
+
+Neste guia técnico, reunimos o plano de migração em fases que aplicamos nos nossos projetos de [desenvolvimento e consultoria Adobe Experience Manager (AEM)](/pt-br/servicos/adobe-experience-manager/) e no [estudo de caso de Plataforma Global AEM](/pt-br/trabalhos/plataforma-global-aem/): comparação dos três caminhos possíveis, sequência correta das ferramentas oficiais da Adobe (**BPA, CAM, Modernization Tools e CTT**), eliminação de anti-padrões do 6.5 e proteção total de SEO e GEO durante a virada.
+
+## Escolhendo a Arquitetura de Destino: 3 Caminhos de Migração
+
+Antes de refatorar um único módulo Maven, engenharia e negócio precisam alinhar qual destino faz sentido para cada propriedade digital do portfólio:
+
+| Critério                        | Caminho A: AEMaaCS Sites (HTL / Sling)                                   | Caminho B: Híbrido AEMaaCS + Universal Editor + EDS                                            | Caminho C: EDS Document-Based (Fatia Isolada)                                  |
+| :------------------------------ | :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
+| **Melhor encaixe**              | Portais com alto acoplamento em OSGi/JCR e fluxos complexos de backend   | Portfólios multi-região que exigem AEM Assets (DAM), MSM Live Copies e CWV de ponta            | Hubs editoriais ágeis, blogs, campanhas e landing pages focadas em SEO/GEO     |
+| **Escopo de refatoração**       | Refatorar Core Components, Clientlibs legados e configurações Dispatcher | Reconstruir templates públicos como blocos EDS leves mantendo governança no AEM Cloud          | Autoria em Docs/SharePoint/DA com blocos enxutos em HTML, CSS e JS vanilla     |
+| **Governança editorial**        | Page Editor clássico na nuvem com diálogos e policies                    | Universal Editor visual (WYSIWYG) apoiado em ACLs, DAM e Blueprints do AEM Cloud               | Convenções de documento combinadas a checklists editoriais objetivos           |
+| **Teto de Core Web Vitals**     | Bom com disciplina rigorosa em Clientlibs e cache de Dispatcher          | Projetado para Lighthouse 100 com carregamento em 3 fases (Eager, Lazy, Delayed)               | Projetado para Lighthouse 100 com sobrecarga mínima de runtime                 |
+| **Esforço vs. retorno técnico** | Refatoração moderada; corre risco de carregar dívida de frontend se apressada | Construção inicial de blocos maior, mas menor manutenção de frontend e entrega mais rápida     | Piloto mais rápido quando não há dependência rígida de DAM ou MSM do AEM       |
+
+Para uma comparação detalhada entre o AEM Sites clássico e o Edge Delivery Services — incluindo contratos de blocos e carregamento em três fases — consulte o nosso [Guia de Arquitetura e Migração AEM Edge Delivery Services](/pt-br/blog/aem-edge-delivery-services-guia-arquitetura/).
+
+## Ferramentas Oficiais de Migração da Adobe (Na Ordem Certa)
+
+A Adobe oferece um conjunto padronizado de ferramentas de diagnóstico e transferência. Executá-las na sequência correta elimina achismos antes de fechar cronograma:
+
+### 1. Best Practices Analyzer (BPA)
+
+Execute o **BPA** diretamente nas suas instâncias AEM 6.5 (Author e Publish) logo no início do diagnóstico. Ele varre a estrutura do repositório, bundles OSGi customizados, restos de Classic UI, workflows legados e APIs depreciadas, exportando um CSV que expõe a dívida técnica real antes do planejamento de sprints.
+
+### 2. Cloud Acceleration Manager (CAM)
+
+Suba o CSV do BPA no **Cloud Acceleration Manager (CAM)** dentro do Adobe Experience Cloud. O CAM converte os achados técnicos em um mapa estruturado pelas fases de **Readiness, Refactoring, Execution e Validation**, dando a arquitetos e líderes de projeto uma visão única de complexidade e bloqueios.
+
+### 3. Ferramentas de Refatoração e Modernização de Código
+
+Repositórios legados em AEM 6.5 quase sempre precisam ser reestruturados para passar nos pipelines do Cloud Manager:
+
+- **Repository Modernizer:** separa pacotes monolíticos na divisão obrigatória entre código imutável (`ui.apps`, `ui.apps.structure`) e conteúdo mutável (`ui.content`, `ui.config`), além de migrar configurações OSGi para formato JSON.
+- **Dispatcher Converter:** traduz regras Apache/Dispatcher legadas, arquivos de farm e cabeçalhos de cache para o formato rígido do Dispatcher SDK da nuvem.
+- **Oak Index Converter:** adapta definições customizadas de índices Lucene às convenções do AEMaaCS para evitar degradação de queries após a virada.
+
+### 4. Content Transfer Tool (CTT)
+
+Com o código passando limpo no Cloud Manager, configure os _migration sets_ no **Content Transfer Tool (CTT)** para extrair e ingerir páginas, ativos do DAM, tags e Experience Fragments do AEM 6.5 para o AEMaaCS:
+
+1. **Faça limpeza no DAM antes de extrair:** audite renditions obsoletas, rascunhos órfãos e mercados desativados para não desperdiçar janela de transferência migrando anos de lixo de repositório.
+2. **Execute Provas de Migração (PoMs):** rode extrações de teste no ambiente de Stage para medir largura de banda, estabilidade de heap e tempo real de ingestão com antecedência.
+3. **Planeje Top-Ups incrementais (Deltas):** como o time editorial continua publicando no 6.5 durante o projeto, agende extrações incrementais (_top-up_) dentro de uma janela curta e ensaiada de congelamento de conteúdo imediatamente antes da virada de DNS.
+
+## 6 Anti-Padrões do AEM 6.5 Que Quebram no AEMaaCS
+
+Grande parte dos atrasos de migração nasce de seis premissas comuns do 6.5 que falham na arquitetura imutável em contêineres do Cloud Service:
+
+1. **Escrita em tempo de execução em `/apps` ou `/libs`:** caminhos de código são somente leitura em produção no AEMaaCS; configurações dinâmicas devem migrar para `/conf` ou variáveis de ambiente.
+2. **Workflows customizados de DAM Update Asset:** processamento pesado de imagem/vídeo na JVM do Author precisa migrar para **Asset Microservices** e Processing Profiles para não travar a autoria.
+3. **Agentes legados de replicação e flush manual:** o AEMaaCS opera com Sling Content Distribution; listeners de replicação legados e servlets manuais de invalidação do Dispatcher precisam ser redesenhados.
+4. **Diálogos em Classic UI e overrides de Coral 2:** componentes remanescentes em Classic UI precisam ser aposentados ou reescritos sobre Touch UI / Core Components — ou substituídos por modelos do Universal Editor no EDS.
+5. **Cache stateful em memória ou arquivos temporários em disco local:** contêineres sobem, reciclam e escalam horizontalmente sem aviso; qualquer estado compartilhado precisa viver em serviço externo ou persistência compatível com nuvem.
+6. **Schedulers OSGi síncronos e pesados:** tarefas agendadas longas dentro do Author/Publish devem migrar para Sling Jobs ou workers externos (como Adobe App Builder ou edge workers) com retentativa idempotente.
+
+## Protegendo SEO, Core Web Vitals e GEO Durante a Virada
+
+Migrações de plataforma costumam derrubar 20% a 40% do tráfego orgânico — não porque o novo stack seja lento, mas porque equidade de URLs, redirecionamentos e acesso de crawlers ficam para a última semana. Aplique quatro gates inegociáveis:
+
+1. **Baseline completo de crawl pré-migração:** rastreie 100% das URLs em produção antes de tocar no roteamento. Registre códigos HTTP, canonicals, pares de `hreflang`, links internos e páginas de maior entrada orgânica.
+2. **Matriz 1:1 de redirects `301` (zero cadeias):** mapeie toda URL alterada no Dispatcher ou na CDN de borda (`Cloudflare`, `Fastly` ou `Akamai`) em salto único — nunca cadeias `301 -> 301` nem _soft 404_ jogando tudo para a home.
+3. **Verificação de crawlers de busca e IA:** valide que nenhuma regra de WAF/CDN devolva `403` ou `429` para `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot` ou `ClaudeBot`, garantindo HTML íntegro com JSON-LD (`Organization`, `Article`, `BreadcrumbList`, `FAQPage`).
+4. **Virada incremental por path na CDN:** ao adotar **Edge Delivery Services**, roteie primeiro uma seção controlada (como `/blog/` ou um único país) na camada de CDN, compare o crawl antes/depois e os Core Web Vitals em campo, e só então avance para os demais mercados.
+
+Se a sua migração inclui reconstruir templates públicos em Edge Delivery Services, comece por blocos acessíveis prontos para produção em vez de portar Clientlibs inchados — nossa biblioteca open-source [`grimmdevbr/aem-eds-wcag-blocks`](https://github.com/grimmdevbr/aem-eds-wcag-blocks) reúne padrões WCAG 2.2 AA sem dependências alinhados à nossa prática de [otimização de Core Web Vitals e acessibilidade](/pt-br/servicos/performance-acessibilidade/).
+
+## Checklist de Prontidão Antes de Iniciar a Migração
+
+1. **Execute o BPA no AEM 6.5** e importe o CSV no **Cloud Acceleration Manager (CAM)** antes de fechar estimativa de sprints.
+2. **Defina por propriedade** entre Caminho A (AEMaaCS Sites), Caminho B (Híbrido Universal Editor + EDS) ou Caminho C (EDS Document-Based).
+3. **Audite integrações de terceiros e higiene do DAM** — aposente ativos obsoletos, workflows legados e idiomas inativos antes de rodar o CTT.
+4. **Valide os pipelines do Cloud Manager cedo** com Repository Modernizer, Dispatcher Converter e Oak Index Converter passando limpos nos quality gates.
+5. **Ensaie a virada completa em Stage** — incluindo _top-up_ delta do CTT, janela de freeze editorial, teste automatizado de redirects `301` e diff comparativo de crawl SEO antes/depois.
+
+Uma migração disciplinada do AEM 6.5 usa a mudança de plataforma para eliminar anos de dívida técnica de frontend e operação — devolvendo agilidade aos times editoriais e entregando uma base limpa, observável e pronta para a borda.
