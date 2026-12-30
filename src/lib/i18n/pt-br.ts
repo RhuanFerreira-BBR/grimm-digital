@@ -50,9 +50,9 @@ export const ptBrDictionary: Dictionary = {
         'Estúdio remoto em Porto Alegre (UTC-3) com trabalho direto com engenheiros. Projetos fechados, capacidade dedicada ou auditorias em português e inglês.',
     },
     work: {
-      title: 'Estudos de Caso — AEM, Commerce Headless & Edge | Grimm',
+      title: 'Estudos de Caso — AEM, Commerce Headless & Web | Grimm',
       description:
-        'Trabalhos da Grimm: plataforma global AEM, storefront commerce headless e CDN estática de fontes. Problema, arquitetura e stack real.',
+        'Trabalhos da Grimm: plataforma global AEM, storefront commerce headless, CDN estática de fontes e portal jurídico trilíngue. Problema, arquitetura e stack real.',
     },
     blog: {
       title: 'Diário Técnico & Blog de Engenharia Web | Grimm',
@@ -255,7 +255,7 @@ export const ptBrDictionary: Dictionary = {
               'Deploy limpo, validação em produção e documentação clara para evolução contínua.',
           },
         ],
-        relatedWorkId: 'headless-commerce',
+        relatedWorkId: 'trilingual-legal-portal',
         faq: [
           {
             question:
@@ -950,6 +950,65 @@ export const ptBrDictionary: Dictionary = {
         ctaButton: 'Falar com a Grimm',
       },
     },
+    {
+      id: 'trilingual-legal-portal',
+      category: 'web',
+      fig: 'FIG. 06',
+      plateCaption: 'PRANCHA VI — PORTAL TRILÍNGUE',
+      eyebrow: 'ASTRO · TRILÍNGUE (PT/EN/RU) · SEO & GEO',
+      shortEyebrow: 'WEB · ASTRO · I18N',
+      title: 'Portal Jurídico Trilíngue',
+      summary:
+        'Portal jurídico editorial de Mateus Szczepanski em português, inglês e russo — 48 rotas estáticas, tipografia latina e cirílica e triagem interativa.',
+      architecture:
+        'Arquitetura estática em Astro e Tailwind CSS sem peso de hidratação, hreflang bidirecional em 48 rotas localizadas (PT-BR, EN, RU), fontes WOFF2 self-hosted com suporte latino e cirílico, JSON-LD @graph estruturado e roteador de triagem inicial em conformidade com a OAB.',
+      problem:
+        'Atender estrangeiros, profissionais remotos e famílias binacionais em três idiomas e dois alfabetos sem peso de CMS nem atrito ético.',
+      stack: 'Astro, Tailwind CSS, TypeScript, WOFF2 self-hosted, JSON-LD @graph, Cloudflare.',
+      image: '/images/plates/plate-legal-codex.webp',
+      imageAlt:
+        'Gravura em madeira de códice aberto sob balança clássica e meridianos cartográficos representando portal jurídico editorial trilíngue em alfabetos latino e cirílico',
+      liveUrl: 'https://mateusszczepanski.com.br/',
+      detail: {
+        metaTitle: 'Estudo de Caso: Portal Jurídico Trilíngue (Mateus Szczepanski) — Grimm',
+        metaDescription:
+          'Como a Grimm arquitetou o portal estático trilíngue (PT-BR, EN, RU) em Astro de Mateus Szczepanski com 48 URLs, tipografia latina/cirílica, triagem interativa e SEO/GEO.',
+        headlineStart: 'Três idiomas, dois alfabetos, ',
+        headlineEmphasis: 'zero',
+        headlineEnd: ' excesso.',
+        context:
+          'O advogado autônomo Mateus Szczepanski (OAB/RS 117.903, Porto Alegre) atende estrangeiros, profissionais remotos, famílias binacionais e empreendedores no Brasil e no exterior — exigindo presença digital editorial em português, inglês e russo sob estrita conformidade com o Provimento 205/2021 da OAB.',
+        problemFull:
+          'Demandas jurídicas transfronteiriças chegam em português, inglês e russo, distribuídas em seis frentes distintas — de imigração a contratos, imobiliário e trabalho remoto. Temas genéricos costumam quebrar tipografia cirílica, desalinhar URLs traduzidas, carregar JavaScript pesado no cliente ou depender de apelos comerciais incompatíveis com a ética da advocacia.',
+        architectureFull:
+          'Construímos um portal 100% estático em Astro e Tailwind CSS gerando 48 rotas localizadas (16 páginas distintas em PT-BR, EN e RU) sem ilhas de hidratação pesadas. Um Roteador de Triagem Inicial em JavaScript enxuto permite selecionar a frente jurídica e avançar direto para a página de escopo ou iniciar o atendimento contextualizado, sem backend desnecessário.',
+        decisions: [
+          'Saída estática em Astro sem ilhas de hidratação, usando JavaScript mínimo no roteador de triagem do hero e accordions nativos <details> nas perguntas frequentes.',
+          'Sistema tipográfico WOFF2 self-hosted (Brygada 1918, Golos Text e JetBrains Mono) escolhido para renderização nítida em alfabetos latino e cirílico sem salto visual.',
+          'Base completa de SEO internacional e GEO: canonical + hreflang bidirecional (pt-BR, en, ru e x-default), slugs e imagens OG por idioma, sitemap.xml estilizado com XSLT, JSON-LD @graph (WebSite, Attorney e LegalService com alternateName em cirílico) e diretivas explícitas para crawlers de busca e IA no robots.txt.',
+          'UX e conteúdo estruturados sob o Provimento 205/2021 da OAB — guias técnicos práticos, glossário jurídico e triagem objetiva sem promessas comerciais.',
+        ],
+        stackFull:
+          'Astro (build estático), Tailwind CSS, TypeScript/JS enxuto, WOFF2 self-hosted (latino + cirílico), ativos WebP, JSON-LD @graph, Cloudflare Edge & Web Analytics.',
+        stackTags: [
+          'Astro',
+          'Tailwind CSS',
+          'i18n Trilíngue (PT/EN/RU)',
+          'WOFF2 Self-hosted',
+          'JSON-LD & GEO',
+          'Cloudflare',
+        ],
+        outcome:
+          'Um portal em produção verificável em mateusszczepanski.com.br com carregamento estático instantâneo, hierarquia editorial consistente em latino e cirílico, indexação completa em buscadores e motores de IA nas 48 rotas e fluxo de triagem alinhado à ética profissional.',
+        relatedServiceKey: 'web',
+        ctaTitleStart: 'Planejando um portal editorial ',
+        ctaTitleEmphasis: 'multilíngue',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Conte os idiomas, a arquitetura de conteúdo e os objetivos do seu projeto. Construímos sites estáticos e aplicações web pensados para busca, acessibilidade e longevidade.',
+        ctaButton: 'Falar com a Grimm',
+      },
+    },
   ],
   workPage: {
     eyebrow: 'CAPÍTULO IV — TRABALHOS',
@@ -957,12 +1016,13 @@ export const ptBrDictionary: Dictionary = {
     titleEmphasis: 'produção',
     titleEnd: '.',
     intro:
-      'Cada trabalho é contado pelo problema técnico, pela arquitetura escolhida e pela stack em operação. Sem nomes de clientes nem métricas infladas.',
+      'Cada trabalho é contado pelo problema técnico, pela arquitetura escolhida e pela stack em operação. Projetos sob NDA permanecem anônimos; entregas públicas incluem link em produção.',
     filterAriaLabel: 'Filtrar trabalhos por especialidade',
     filters: {
       all: 'Todos',
       aem: 'AEM',
       headless: 'Headless',
+      web: 'Web',
       performance: 'Performance',
     },
     labels: {
@@ -970,9 +1030,11 @@ export const ptBrDictionary: Dictionary = {
       architecture: 'ARQUITETURA',
       stack: 'STACK',
       readCaseCta: 'Ler estudo de caso completo',
+      liveSiteCta: 'Ver em produção',
     },
     detailLabels: {
       backToWork: 'Todos os trabalhos',
+      visitLiveSite: 'Visitar site em produção',
       contextEyebrow: '01 // CONTEXTO',
       contextTitle: 'Contexto',
       problemEyebrow: '02 // PROBLEMA',

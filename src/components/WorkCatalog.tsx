@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { getWorkRoute, type Dictionary, type WorkCategory } from '@/lib/i18n';
 import { EngravingPlate } from './EngravingPlate';
 
@@ -10,7 +10,7 @@ interface WorkCatalogProps {
   dict: Dictionary;
 }
 
-const FILTER_ORDER: WorkCategory[] = ['all', 'aem', 'headless', 'performance'];
+const FILTER_ORDER: WorkCategory[] = ['all', 'aem', 'headless', 'web', 'performance'];
 
 export function WorkCatalog({ dict }: WorkCatalogProps) {
   const [activeFilter, setActiveFilter] = useState<WorkCategory>('all');
@@ -134,7 +134,7 @@ export function WorkCatalog({ dict }: WorkCatalogProps) {
                     </div>
                   </div>
 
-                  <div className="pt-1">
+                  <div className="pt-1 flex flex-wrap items-center gap-6">
                     <Link
                       href={caseHref}
                       className="group inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-bone hover:text-candle transition-colors duration-200 w-fit"
@@ -148,6 +148,24 @@ export function WorkCatalog({ dict }: WorkCatalogProps) {
                         aria-hidden="true"
                       />
                     </Link>
+
+                    {work.liveUrl && (
+                      <a
+                        href={work.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 min-h-[44px] font-mono text-xs uppercase tracking-[0.14em] text-candle hover:text-candle-bright transition-colors duration-200 w-fit"
+                      >
+                        <span className="border-b border-candle/50 group-hover:border-candle pb-0.5 transition-colors duration-200">
+                          {dict.workPage.labels.liveSiteCta}
+                        </span>
+                        <ExternalLink
+                          className="w-3.5 h-3.5"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

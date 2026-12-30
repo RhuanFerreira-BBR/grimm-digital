@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
 import { EngravingPlate } from '@/components/EngravingPlate';
 import { EpilogueCta } from '@/components/EpilogueCta';
 import { Reveal } from '@/components/Reveal';
@@ -87,6 +87,20 @@ export function WorkDetailView({ locale, workKey }: WorkDetailViewProps) {
             <p className="text-lg text-bone-muted max-w-[60ch] leading-relaxed text-pretty">
               {work.summary}
             </p>
+
+            {work.liveUrl && (
+              <div className="pt-1">
+                <a
+                  href={work.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2.5 bg-transparent text-bone border border-bone/30 text-sm font-medium rounded-sm transition-colors duration-200 hover:border-candle hover:text-candle w-fit"
+                >
+                  <span>{labels.visitLiveSite}</span>
+                  <ExternalLink className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-5">

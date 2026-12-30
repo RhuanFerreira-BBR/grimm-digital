@@ -309,7 +309,7 @@ export function HomeView({ locale }: HomeViewProps) {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {dict.workCases.map((work) => (
               <Link
                 key={work.id}

@@ -36,6 +36,7 @@ export const WORK_KEYS: readonly WorkKey[] = [
   'aem-platform',
   'headless-commerce',
   'static-font-cdn',
+  'trilingual-legal-portal',
 ] as const;
 
 export const ROUTES: Record<Locale, Record<RouteKey, string>> = {
@@ -77,11 +78,13 @@ export const WORK_SLUGS: Record<Locale, Record<WorkKey, string>> = {
     'aem-platform': 'global-aem-platform',
     'headless-commerce': 'headless-commerce-storefront',
     'static-font-cdn': 'static-font-cdn',
+    'trilingual-legal-portal': 'trilingual-legal-portal',
   },
   'pt-br': {
     'aem-platform': 'plataforma-global-aem',
     'headless-commerce': 'storefront-commerce-headless',
     'static-font-cdn': 'cdn-estatica-de-fontes',
+    'trilingual-legal-portal': 'portal-juridico-trilingue',
   },
 };
 

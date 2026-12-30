@@ -50,9 +50,9 @@ export const enDictionary: Dictionary = {
         'Hire remote AEM developers and nearshore frontend developers in Porto Alegre, Brazil (UTC-3). Full US Eastern overlap, direct engineering, clear milestones.',
     },
     work: {
-      title: 'Case Studies — AEM, Headless Commerce & Edge | Grimm',
+      title: 'Case Studies — AEM, Headless Commerce & Web | Grimm',
       description:
-        'Selected work by Grimm: global AEM platform, headless commerce storefront, and static font CDN. Problem, architecture, and stack with no inflated metrics.',
+        'Selected work by Grimm: global AEM platform, headless commerce storefront, static font CDN, and trilingual editorial web portal. Problem, architecture, and real stack.',
     },
     blog: {
       title: 'Engineering Journal & Blog — Grimm',
@@ -261,7 +261,7 @@ export const enDictionary: Dictionary = {
               'Production rollout, CI verification, and clear technical notes for long-term autonomy.',
           },
         ],
-        relatedWorkId: 'headless-commerce',
+        relatedWorkId: 'trilingual-legal-portal',
         faq: [
           {
             question:
@@ -958,6 +958,65 @@ export const enDictionary: Dictionary = {
         ctaButton: 'Talk to Grimm',
       },
     },
+    {
+      id: 'trilingual-legal-portal',
+      category: 'web',
+      fig: 'FIG. 06',
+      plateCaption: 'PLATE VI — TRILINGUAL PORTAL',
+      eyebrow: 'ASTRO · TRILINGUAL I18N · SEO & GEO',
+      shortEyebrow: 'WEB · ASTRO · I18N',
+      title: 'Trilingual Legal Portal',
+      summary:
+        'Editorial legal portal for Mateus Szczepanski in Portuguese, English, and Russian—48 static routes, Latin and Cyrillic typography, and interactive matter triage.',
+      architecture:
+        'Static Astro and Tailwind CSS architecture with zero framework hydration overhead, bidirectional hreflang across 48 localized routes (PT-BR, EN, RU), self-hosted WOFF2 Latin/Cyrillic typography, JSON-LD @graph structured data, and an OAB-compliant initial triage router.',
+      problem:
+        'Serving foreign nationals, remote professionals, and binational clients across three languages and two scripts without CMS bloat or compliance friction.',
+      stack: 'Astro, Tailwind CSS, TypeScript, Self-hosted WOFF2, JSON-LD @graph, Cloudflare.',
+      image: '/images/plates/plate-legal-codex.webp',
+      imageAlt:
+        'Woodcut engraving of an open folio codex beneath a classical balance scale and meridian rings, illustrating a trilingual legal web portal across Latin and Cyrillic scripts',
+      liveUrl: 'https://mateusszczepanski.com.br/',
+      detail: {
+        metaTitle: 'Trilingual Legal Portal Case Study (Mateus Szczepanski) — Grimm',
+        metaDescription:
+          'How Grimm engineered a 48-route trilingual (PT-BR, EN, RU) static Astro web portal for attorney Mateus Szczepanski with Latin/Cyrillic typography, interactive triage, and structured SEO/GEO.',
+        headlineStart: 'Three languages, two scripts, ',
+        headlineEmphasis: 'zero',
+        headlineEnd: ' bloat.',
+        context:
+          'Independent legal counsel Mateus Szczepanski (OAB/RS 117.903, Porto Alegre) advises foreign nationals, remote professionals, binational families, and entrepreneurs in Brazil and abroad—requiring an authoritative web presence across Portuguese, English, and Russian under strict OAB Provimento 205/2021 ethics guidelines.',
+        problemFull:
+          'Cross-border legal inquiries arrive in Portuguese, English, and Russian, spanning six distinct practice areas from immigration to real estate and remote work. Generic agency themes either break Cyrillic typography, duplicate unaligned translations across URLs, ship heavy client-side JavaScript, or rely on aggressive marketing patterns incompatible with Brazilian bar regulations.',
+        architectureFull:
+          'We built a fully static Astro and Tailwind CSS portal generating 48 localized routes (16 distinct pages across PT-BR, EN, and RU) with zero client-side framework hydration. An interactive vanilla-JS Initial Triage Router lets visitors select their legal track and jump straight into contextual scope pages or pre-filled direct intake without backend forms or tracking bloat.',
+        decisions: [
+          'Static Astro output with zero framework islands and minimal vanilla JS for the hero triage router and native <details> FAQ accordions.',
+          'Self-hosted WOFF2 type system (Brygada 1918, Golos Text, JetBrains Mono) chosen specifically for clean Latin and Cyrillic rendering with zero font-loading flicker.',
+          'Complete international SEO and GEO foundation: canonical + bidirectional hreflang (pt-BR, en, ru, x-default), localized slugs and OG cards, XSLT-styled sitemap.xml, JSON-LD @graph (WebSite, Attorney, LegalService with Cyrillic alternateName), and explicit AI crawler rules in robots.txt.',
+          'UX and copy designed around OAB Provimento 205/2021 compliance—informative legal guides, a structured glossary, and factual scope triage instead of promotional claims.',
+        ],
+        stackFull:
+          'Astro (static build), Tailwind CSS, Vanilla TypeScript/JS, Self-hosted WOFF2 (Latin + Cyrillic), WebP assets, JSON-LD @graph, Cloudflare Edge & Web Analytics.',
+        stackTags: [
+          'Astro',
+          'Tailwind CSS',
+          'Trilingual i18n (PT/EN/RU)',
+          'Self-hosted WOFF2',
+          'JSON-LD & GEO',
+          'Cloudflare',
+        ],
+        outcome:
+          'A live, verifiable production portal at mateusszczepanski.com.br with instant static delivery, crisp editorial hierarchy across Latin and Cyrillic scripts, full search and AI-engine discoverability across 48 localized URLs, and a structured triage flow aligned with legal ethics.',
+        relatedServiceKey: 'web',
+        ctaTitleStart: 'Planning a multilingual editorial ',
+        ctaTitleEmphasis: 'platform',
+        ctaTitleEnd: '?',
+        ctaBody:
+          'Share your languages, content architecture, and performance goals. We build fast static and React web platforms engineered for search, accessibility, and longevity.',
+        ctaButton: 'Talk to Grimm',
+      },
+    },
   ],
   workPage: {
     eyebrow: 'CHAPTER IV — WORK',
@@ -965,12 +1024,13 @@ export const enDictionary: Dictionary = {
     titleEmphasis: 'production',
     titleEnd: '.',
     intro:
-      'Each case is told through the technical problem, the chosen architecture, and the stack in operation. No client names, no inflated metrics.',
+      'Each case is told through the technical problem, the chosen architecture, and the stack in operation. NDA engagements remain anonymized; public launches include a live production link.',
     filterAriaLabel: 'Filter work by discipline',
     filters: {
       all: 'All',
       aem: 'AEM',
       headless: 'Headless',
+      web: 'Web',
       performance: 'Performance',
     },
     labels: {
@@ -978,9 +1038,11 @@ export const enDictionary: Dictionary = {
       architecture: 'ARCHITECTURE',
       stack: 'STACK',
       readCaseCta: 'Read full case study',
+      liveSiteCta: 'View live site',
     },
     detailLabels: {
       backToWork: 'All work',
+      visitLiveSite: 'Visit live site',
       contextEyebrow: '01 // CONTEXT',
       contextTitle: 'Context',
       problemEyebrow: '02 // PROBLEM',

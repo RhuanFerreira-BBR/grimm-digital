@@ -4,9 +4,10 @@ export type RouteKey = 'home' | 'services' | 'howWeWork' | 'work' | 'blog' | 'co
 
 export type ServiceKey = 'web' | 'headless' | 'aem' | 'performance';
 
-export type WorkKey = 'aem-platform' | 'headless-commerce' | 'static-font-cdn';
+export type WorkKey =
+  'aem-platform' | 'headless-commerce' | 'static-font-cdn' | 'trilingual-legal-portal';
 
-export type WorkCategory = 'all' | 'aem' | 'headless' | 'performance';
+export type WorkCategory = 'all' | 'aem' | 'headless' | 'web' | 'performance';
 
 export interface ServiceFaqItem {
   question: string;
@@ -93,6 +94,7 @@ export interface WorkCase {
   stack: string;
   image: string;
   imageAlt: string;
+  liveUrl?: string;
   detail: WorkCaseDetail;
 }
 
@@ -309,9 +311,11 @@ export interface Dictionary {
       architecture: string;
       stack: string;
       readCaseCta: string;
+      liveSiteCta: string;
     };
     detailLabels: {
       backToWork: string;
+      visitLiveSite: string;
       contextEyebrow: string;
       contextTitle: string;
       problemEyebrow: string;

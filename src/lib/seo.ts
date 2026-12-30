@@ -360,6 +360,15 @@ export function buildWorkCaseJsonLd(locale: Locale, workKey: WorkKey) {
       url: SITE_URL,
       email: CONTACT_EMAIL,
     },
+    ...(work.liveUrl
+      ? {
+          workExample: {
+            '@type': 'WebSite',
+            name: work.title,
+            url: work.liveUrl,
+          },
+        }
+      : {}),
   };
 }
 

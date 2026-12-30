@@ -26,12 +26,13 @@ Grimm pairs systems engineering with editorial frontend craft. Clients work dire
 
 ## Selected Work Cases (English)
 
-Architectural case studies documented by technical problem, architecture decisions, and production stack (no client names, no inflated metrics):
+Architectural case studies documented by technical problem, architecture decisions, and production stack (NDA engagements anonymized; public launches linked live, no inflated metrics):
 
 - [Work Index](https://grimmdev.com/work/)
 - [Global AEM Platform](https://grimmdev.com/work/global-aem-platform/): Unifying multi-region web properties under a single reusable AEM Edge Delivery Services block library with accessibility, performance budgets, and editorial governance.
 - [Headless Commerce Storefront](https://grimmdev.com/work/headless-commerce-storefront/): Decoupled storefront on the Shopify Storefront GraphQL API with React, TypeScript, Node.js integrations, taxonomy-driven faceted search, and independent campaign publishing.
 - [Static Font CDN](https://grimmdev.com/work/static-font-cdn/): Dedicated edge CDN serving 80 WOFF2 font faces across 26 families with unicode-range subsetting, immutable one-year caching, and zero layout shift.
+- [Trilingual Legal Portal — Mateus Szczepanski](https://grimmdev.com/work/trilingual-legal-portal/) (Live: https://mateusszczepanski.com.br/): Static Astro and Tailwind CSS portal with 48 localized routes across Portuguese, English, and Russian, self-hosted Latin/Cyrillic WOFF2 typography, OAB-compliant interactive triage router, and structured JSON-LD/GEO.
 
 ## How We Work
 
@@ -83,6 +84,7 @@ Architectural case studies documented by technical problem, architecture decisio
 - [Plataforma Global AEM](https://grimmdev.com/pt-br/trabalhos/plataforma-global-aem/)
 - [Storefront Commerce Headless](https://grimmdev.com/pt-br/trabalhos/storefront-commerce-headless/)
 - [CDN Estática de Fontes](https://grimmdev.com/pt-br/trabalhos/cdn-estatica-de-fontes/)
+- [Portal Jurídico Trilíngue — Mateus Szczepanski](https://grimmdev.com/pt-br/trabalhos/portal-juridico-trilingue/) (Em produção: https://mateusszczepanski.com.br/)
 
 ### Código Aberto (Open-Source)
 
